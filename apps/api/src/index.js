@@ -1,5 +1,5 @@
 import Fastify from 'fastify';
-import cors from 'fastify-cors';
+import cors from '@fastify/cors';
 import fs from 'fs';
 import path from 'path';
 import axios from 'axios';
@@ -80,4 +80,4 @@ app.post('/repo/fix', async (req, res) => {
 });
 
 const port = process.env.PORT || 3001;
-app.listen({ port }, ()=> app.log.info(`Agent API listening on ${port}`));
+app.listen({ port, host: 'localhost' }, ()=> app.log.info(`Agent API listening on ${port}`));

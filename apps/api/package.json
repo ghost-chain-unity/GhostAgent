@@ -2,13 +2,14 @@
   "name": "api",
   "private": true,
   "version": "0.0.1",
+  "type": "module",
   "scripts": {
     "dev": "node src/index.js",
     "start": "node src/index.js"
   },
   "dependencies": {
     "fastify": "^4.20.2",
-    "fastify-cors": "^8.3.0",
+    "@fastify/cors": "^8.3.0",
     "axios": "^1.4.0",
     "adm-zip": "^0.5.9",
     "uuid": "^9.0.0",
