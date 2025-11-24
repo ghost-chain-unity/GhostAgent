@@ -1,0 +1,16 @@
+{
+  "models": [
+    {
+      "id": "deepseek-coder-7b",
+      "path": "/data/models/deepseek-coder-7b"
+    },
+    {
+      "id": "qwen2.5-coder-7b",
+      "path": "/data/models/qwen2.5-coder-7b"
+    },
+    {
+      "id": "starcoder2",
+      "path": "/data/models/starcoder2"
+    }
+  ]
+}

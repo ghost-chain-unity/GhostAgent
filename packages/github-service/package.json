@@ -1,0 +1,11 @@
+{
+  "name": "github-service",
+  "private": true,
+  "version": "0.0.1",
+  "main": "src/github.js",
+  "scripts": {},
+  "dependencies": {
+    "jsonwebtoken": "^9.0.0",
+    "axios": "^1.4.0"
+  }
+}

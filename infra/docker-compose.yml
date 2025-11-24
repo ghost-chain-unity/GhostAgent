@@ -1,0 +1,25 @@
+version: '3.8'
+services:
+  llm:
+    build: ../services/tgi
+    image: llm-local:dev
+    environment:
+      - MODEL_ID=${MODEL_ID}
+      - HUGGING_FACE_HUB_TOKEN=${HUGGING_FACE_HUB_TOKEN}
+    ports:
+      - "8080:8080"
+    volumes:
+      - llm_models:/models
+
+  agent:
+    build: ../apps/api
+    image: agent-local:dev
+    environment:
+      - LLM_ENDPOINT=http://llm:8080
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./storage:/workspace/storage
+
+volumes:
+  llm_models:

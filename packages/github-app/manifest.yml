@@ -1,0 +1,13 @@
+# Minimal GitHub App manifest template
+name: llm-builder-app
+url: https://your-domain.example.com
+hook_attributes:
+  url: https://your-domain.example.com/api/github/webhook
+public: false
+redirect_url: https://your-domain.example.com/api/auth/github/callback
+default_permissions:
+  contents: write
+  pull_requests: write
+default_events:
+  - push
+  - pull_request

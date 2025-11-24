@@ -1,0 +1,8 @@
+{
+  "name": "self-update",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "update": "sh ../../scripts/self_update.sh"
+  }
+}

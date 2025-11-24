@@ -1,0 +1,12 @@
+{
+  "name": "fix-dockerfile",
+  "description": "Analyzes Dockerfile and proposes safer, smaller images and caching steps.",
+  "entry": "index.js",
+  "inputs": [
+    "Dockerfile"
+  ],
+  "outputs": [
+    "Dockerfile",
+    "report.md"
+  ]
+}
