@@ -8,13 +8,14 @@
 ## 📋 Table of Contents
 1. [Project Overview](#project-overview)
 2. [Current Status](#current-status)
-3. [Phase 1: Foundation & Setup](#phase-1-foundation--setup)
-4. [Phase 2: Core Features](#phase-2-core-features)
-5. [Phase 3: Advanced Features](#phase-3-advanced-features)
-6. [Phase 4: Enterprise Features](#phase-4-enterprise-features)
-7. [Phase 5: Optimization & Scale](#phase-5-optimization--scale)
-8. [Deployment Strategy](#deployment-strategy)
-9. [Tech Stack](#tech-stack)
+3. [Phase 0: Architecture & Design](#phase-0-architecture--design)
+4. [Phase 1: Foundation & Setup](#phase-1-foundation--setup)
+5. [Phase 2: Core Features](#phase-2-core-features)
+6. [Phase 3: Advanced Features](#phase-3-advanced-features)
+7. [Phase 4: Enterprise Features](#phase-4-enterprise-features)
+8. [Phase 5: Optimization & Scale](#phase-5-optimization--scale)
+9. [Deployment Strategy](#deployment-strategy)
+10. [Tech Stack](#tech-stack)
 
 ---
 
@@ -46,17 +47,140 @@
 - [x] Replit development environment setup
 
 ### ⚠️ Minimal/Incomplete
+- [ ] Architecture Decision Records (ADR)
 - [ ] TGI model configuration (only skeleton)
 - [ ] GitHub App integration (helpers only, not fully wired)
 - [ ] Sandbox security & isolation
 - [ ] Plugin system (skeleton only)
-- [ ] Storage solution (local only, no R2/S3)
+- [ ] Storage solution (local only, no IPFS)
+- [ ] Caching solution (no Dragonfly)
 - [ ] Testing (no tests written)
 - [ ] CI/CD (no workflows)
 - [ ] Monitoring & logging
 - [ ] Error handling & validation
 - [ ] Rate limiting & security
 - [ ] Documentation (partial only)
+
+---
+
+## 📐 Phase 0: Architecture & Design
+**Timeline**: Week 0 (Pre-development)  
+**Goal**: Document architectural decisions untuk consistency dan maintainability
+
+### 0.1 Architecture Decision Records (ADR)
+- [ ] Setup ADR structure
+  - [ ] Create `/docs/adr` directory
+  - [ ] Setup ADR template (MADR format)
+  - [ ] Create ADR index file
+  - [ ] Document ADR workflow
+- [ ] Core Architecture Decisions
+  - [ ] **ADR-001**: Monorepo Strategy (Turborepo + pnpm)
+    - Document why monorepo vs polyrepo
+    - Justify Turborepo over Nx/Lerna
+    - Document workspace organization
+  - [ ] **ADR-002**: Frontend Framework (Next.js)
+    - Document Next.js vs alternatives (Remix, SvelteKit, etc)
+    - Justify SSR/SSG requirements
+    - Document routing strategy
+  - [ ] **ADR-003**: Backend Framework (Fastify)
+    - Document Fastify vs Express/Koa/Hono
+    - Justify performance requirements
+    - Document plugin architecture
+  - [ ] **ADR-004**: Database Selection (PostgreSQL)
+    - Document PostgreSQL vs alternatives
+    - Justify relational vs NoSQL
+    - Document schema strategy
+  - [ ] **ADR-005**: Caching Strategy (Dragonfly)
+    - **Document Dragonfly vs Redis vs Memcached**
+    - **Justify memory efficiency & performance**
+    - **Document multi-threaded advantage**
+    - **Plan migration path from Redis**
+  - [ ] **ADR-006**: Storage Strategy (IPFS)
+    - **Document IPFS vs S3/R2/traditional storage**
+    - **Justify decentralized storage benefits**
+    - **Document content-addressable strategy**
+    - **Plan pinning & persistence strategy**
+  - [ ] **ADR-007**: Authentication (NextAuth + GitHub)
+    - Document NextAuth vs alternatives
+    - Justify GitHub OAuth strategy
+    - Document session management
+  - [ ] **ADR-008**: LLM Strategy (TGI + Multi-Model)
+    - Document TGI vs alternatives (vLLM, ollama)
+    - Justify model selection criteria
+    - Document model switching strategy
+  - [ ] **ADR-009**: Deployment Strategy (Railway + Vercel)
+    - Document Railway vs alternatives (Render, Fly.io)
+    - Justify Vercel for frontend
+    - Document cost optimization
+
+### 0.2 System Design Documentation
+- [ ] High-Level Architecture
+  - [ ] Create system architecture diagram
+  - [ ] Document component interactions
+  - [ ] Define service boundaries
+  - [ ] Document data flow
+  - [ ] Create sequence diagrams untuk core flows
+- [ ] API Design
+  - [ ] Design RESTful API conventions
+  - [ ] Document API versioning strategy
+  - [ ] Create API schema (OpenAPI/Swagger)
+  - [ ] Document authentication flow
+  - [ ] Design error response format
+- [ ] Database Schema Design
+  - [ ] Design entity-relationship diagram
+  - [ ] Document table structures
+  - [ ] Define migration strategy
+  - [ ] Plan indexing strategy
+  - [ ] Document data retention policies
+
+### 0.3 Technology Standards
+- [ ] Code Standards
+  - [ ] Define coding conventions (naming, structure)
+  - [ ] Document Git workflow (branching, commits)
+  - [ ] Create PR template dan review guidelines
+  - [ ] Define documentation standards
+- [ ] Security Standards
+  - [ ] Document security best practices
+  - [ ] Define secrets management strategy
+  - [ ] Create security review checklist
+  - [ ] Document OWASP compliance
+- [ ] Performance Standards
+  - [ ] Define performance budgets (API < 2s, UI < 3s)
+  - [ ] Document caching strategy
+  - [ ] Define monitoring metrics
+  - [ ] Create performance testing plan
+
+### 0.4 Dragonfly Integration Planning
+- [ ] Research & POC
+  - [ ] Study Dragonfly architecture
+  - [ ] Compare performance dengan Redis
+  - [ ] Test compatibility dengan existing code
+  - [ ] Document migration strategy
+- [ ] Design Dragonfly Setup
+  - [ ] Plan cluster configuration
+  - [ ] Document persistence strategy
+  - [ ] Design key naming conventions
+  - [ ] Plan TTL policies
+  - [ ] Design cache invalidation strategy
+
+### 0.5 IPFS Integration Planning
+- [ ] Research & POC
+  - [ ] Study IPFS concepts (CID, pinning, gateways)
+  - [ ] Test IPFS nodes (Kubo, js-ipfs)
+  - [ ] Evaluate pinning services (Pinata, Web3.Storage, Filebase)
+  - [ ] Document performance characteristics
+- [ ] Design IPFS Architecture
+  - [ ] Choose IPFS implementation (dedicated node vs service)
+  - [ ] Design content addressing strategy
+  - [ ] Plan garbage collection
+  - [ ] Document retrieval optimization (IPFS gateway, CDN)
+  - [ ] Design metadata storage (CID mapping to project info)
+- [ ] IPFS Service Integration
+  - [ ] Select pinning service provider
+  - [ ] Design upload/download flow
+  - [ ] Plan content versioning
+  - [ ] Document access control strategy
+  - [ ] Design fallback mechanisms
 
 ---
 
@@ -154,7 +278,7 @@
   - [ ] Implement proper error handling middleware
   - [ ] Add request validation dengan Zod/Joi
   - [ ] Setup API versioning (v1, v2, etc)
-  - [ ] Add rate limiting dengan Redis
+  - [ ] Add rate limiting dengan Dragonfly
   - [ ] Implement request logging
   - [ ] Add API key authentication
   - [ ] Setup CORS properly
@@ -166,7 +290,7 @@
   - [ ] Support multiple programming languages
   - [ ] Add template customization options
 - [ ] File Management
-  - [ ] Implement proper file storage dengan R2/S3
+  - [ ] Implement proper file storage dengan IPFS
   - [ ] Add file upload/download endpoints
   - [ ] Setup file cleanup cron jobs
   - [ ] Add file size limits
@@ -216,7 +340,65 @@
   - [ ] Add user repository listing
   - [ ] Create installation management UI
 
-### 2.4 Sandbox Service
+### 2.4 Dragonfly Caching Implementation
+- [ ] Dragonfly Setup
+  - [ ] Deploy Dragonfly instance (Railway/self-hosted)
+  - [ ] Configure persistence settings (snapshot + AOF)
+  - [ ] Setup cluster mode untuk high availability
+  - [ ] Configure memory limits dan eviction policies
+  - [ ] Test Dragonfly performance vs baseline
+- [ ] Caching Layer Development
+  - [ ] Create Dragonfly client wrapper
+  - [ ] Implement connection pooling
+  - [ ] Add retry logic dan error handling
+  - [ ] Create caching middleware untuk API
+  - [ ] Implement cache key generation strategy
+- [ ] Cache Strategies
+  - [ ] **Session caching** (user sessions, tokens)
+  - [ ] **Rate limiting** (API quotas, user limits)
+  - [ ] **Model response caching** (LLM outputs)
+  - [ ] **Generated project metadata** (project info, stats)
+  - [ ] **GitHub API responses** (repo data, user info)
+- [ ] Cache Invalidation
+  - [ ] Implement TTL-based expiration
+  - [ ] Add manual cache invalidation API
+  - [ ] Create cache warming strategies
+  - [ ] Implement cache tags untuk bulk invalidation
+  - [ ] Add cache analytics dan monitoring
+
+### 2.5 IPFS Storage Implementation
+- [ ] IPFS Service Setup
+  - [ ] Choose pinning service (Pinata/Web3.Storage/Filebase)
+  - [ ] Setup IPFS API credentials
+  - [ ] Configure IPFS gateway (public/private)
+  - [ ] Test upload/download performance
+  - [ ] Setup CDN untuk IPFS gateway
+- [ ] Storage Layer Development
+  - [ ] Create IPFS client library
+  - [ ] Implement file upload dengan chunking
+  - [ ] Add progress tracking untuk large files
+  - [ ] Implement file download dengan retry
+  - [ ] Create CID-to-metadata mapping (PostgreSQL)
+- [ ] Content Management
+  - [ ] **Project files storage** (generated code, assets)
+  - [ ] **Zip archive storage** (full project packages)
+  - [ ] **Template storage** (reusable project templates)
+  - [ ] **Plugin storage** (plugin bundles)
+  - [ ] **Version control** (file history dengan IPFS)
+- [ ] IPFS Optimization
+  - [ ] Implement content deduplication
+  - [ ] Add garbage collection strategy
+  - [ ] Create pinning management (pin/unpin logic)
+  - [ ] Setup IPFS cluster untuk redundancy
+  - [ ] Implement IPFS analytics (storage usage, CIDs)
+- [ ] Hybrid Storage Strategy
+  - [ ] Hot storage: Recent files (IPFS + cache)
+  - [ ] Warm storage: Older files (IPFS only)
+  - [ ] Cold storage: Archive (IPFS + optional backup)
+  - [ ] Implement migration between tiers
+  - [ ] Add cost optimization logic
+
+### 2.6 Sandbox Service
 - [ ] Sandbox Core Features
   - [ ] Implement secure code execution
   - [ ] Add multiple language runtime support (Node, Python, Go, Rust)
@@ -236,7 +418,7 @@
   - [ ] Add real-time execution logs
   - [ ] Setup execution timeout handling
 
-### 2.5 Frontend Enhancement
+### 2.7 Frontend Enhancement
 - [ ] UI/UX Improvements
   - [ ] Redesign landing page
   - [ ] Create project dashboard
@@ -398,8 +580,8 @@
   - [ ] Add connection pooling
   - [ ] Implement read replicas
 - [ ] Caching Strategy
-  - [ ] Setup Redis caching
-  - [ ] Add CDN integration
+  - [ ] Setup Dragonfly caching cluster
+  - [ ] Add CDN integration untuk IPFS gateway
   - [ ] Implement cache invalidation
   - [ ] Create cache warming
   - [ ] Add edge caching
@@ -591,8 +773,9 @@
 └────────┬────────┘   └─────────────────┘
          │
          ├──→ PostgreSQL (Railway)
-         ├──→ Redis (Railway/Upstash)
-         └──→ R2/S3 (Cloudflare/AWS)
+         ├──→ Dragonfly (Railway/Self-hosted)
+         ├──→ IPFS Node (Pinata/Web3.Storage)
+         └──→ IPFS Gateway (CDN)
 ```
 
 ### Environment Setup
@@ -622,9 +805,11 @@ cd services/sandbox && pnpm start
   PORT=3001
   NODE_ENV=production
   LLM_ENDPOINT=<TGI_URL>
-  STORAGE_TYPE=r2
+  STORAGE_TYPE=ipfs
+  IPFS_API_URL=<pinata_or_web3storage_url>
+  IPFS_GATEWAY_URL=<gateway_url>
   DATABASE_URL=<postgres_url>
-  REDIS_URL=<redis_url>
+  DRAGONFLY_URL=<dragonfly_url>
   GITHUB_APP_ID=<id>
   GITHUB_PRIVATE_KEY=<key>
   GITHUB_WEBHOOK_SECRET=<secret>
@@ -668,9 +853,9 @@ cd services/sandbox && pnpm start
 - **Framework**: Fastify
 - **Language**: TypeScript (migrating from JavaScript)
 - **Database**: PostgreSQL (Railway)
-- **Cache**: Redis (Railway/Upstash)
-- **Storage**: Cloudflare R2 / AWS S3
-- **Queue**: BullMQ (Redis-based)
+- **Cache**: Dragonfly (Railway/Self-hosted)
+- **Storage**: IPFS (Pinata/Web3.Storage/Filebase)
+- **Queue**: BullMQ (Dragonfly-compatible)
 - **Testing**: Jest, Supertest
 
 ### AI/ML
@@ -736,7 +921,8 @@ cd services/sandbox && pnpm start
 - Multi-model support
 - GitHub App integration
 - Sandbox security
-- Storage dengan R2/S3
+- Storage dengan IPFS
+- Caching dengan Dragonfly
 - Testing infrastructure
 
 ### P2 (Medium - Phase 3)

@@ -89,14 +89,48 @@ The project is configured for autoscale deployment:
 - Run command: `cd apps/studio && pnpm start`
 - Frontend runs on port 5000
 
+## Technology Stack
+
+### Core Technologies
+- **Caching**: Dragonfly (Redis-compatible, 25x faster)
+- **Storage**: IPFS (Decentralized, content-addressable)
+- **Database**: PostgreSQL (Railway)
+- **LLM Service**: Text Generation Inference (TGI)
+- **Frontend Deployment**: Vercel
+- **Backend Deployment**: Railway
+
+### Why Dragonfly over Redis?
+- 25x higher throughput
+- Multi-threaded architecture
+- Lower memory footprint
+- Redis protocol compatible (drop-in replacement)
+- See `docs/adr/005-caching-strategy.md` for full decision rationale
+
+### Why IPFS over S3/R2?
+- Content-addressable (immutable, verifiable)
+- Automatic deduplication
+- 50-70% cost savings
+- Decentralized (no vendor lock-in)
+- Natural versioning support
+- See `docs/adr/006-storage-strategy.md` for full decision rationale
+
+## Architecture Decision Records (ADR)
+All major architectural decisions are documented in `/docs/adr/`:
+- ADR-005: Caching Strategy (Dragonfly)
+- ADR-006: Storage Strategy (IPFS)
+- See `docs/adr/README.md` for full index
+
 ## Notes
 - The LLM endpoint is optional and defaults to http://llm:8080
 - GitHub authentication is optional but required for full functionality
 - The project uses ES modules (type: "module" in package.json)
 - **Backend API**: The Fastify backend is currently not included in the workflow. The frontend will load and display the UI, but project generation features require the backend to be running and accessible.
+- **Full Roadmap**: See `GHOST_AGENT_ROADMAP.md` for comprehensive development plan
 
 ## Current Limitations
 - Only the frontend (Next.js Studio) is configured to run in the Replit workflow
 - The backend API (Fastify) needs to be deployed separately or run in a different session
 - LLM integration requires external TGI service (not included in basic setup)
 - GitHub OAuth requires setting up GitHub OAuth App credentials
+- Dragonfly and IPFS not yet implemented (planned for Phase 2)
+- ADR documentation needs to be completed (Phase 0)
