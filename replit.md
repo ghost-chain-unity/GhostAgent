@@ -63,15 +63,25 @@ cd apps/studio && pnpm dev
 ```
 
 ### Running the Backend (Optional)
-If you need the API backend:
+The frontend is functional without the backend, but project generation requires the API backend.
+
+**Note**: The backend API is currently configured for localhost:3001. In Replit, you have two options:
+1. Run the backend in a separate terminal/session (not recommended for preview)
+2. Use an external backend deployment
+
+To run the backend locally:
 ```bash
 cd apps/api && pnpm dev
 ```
 
+For full integration, update `NEXT_PUBLIC_AGENT_URL` in `apps/studio/.env.local` to point to your deployed backend.
+
 ### Running Everything
 ```bash
-pnpm dev  # Runs all apps using Turborepo
+pnpm dev  # Runs all apps using Turborepo (both frontend and backend)
 ```
+
+**Important**: Only the frontend is configured in the Replit workflow. The backend will need to be run separately or deployed independently.
 
 ## Deployment
 The project is configured for autoscale deployment:
@@ -83,3 +93,10 @@ The project is configured for autoscale deployment:
 - The LLM endpoint is optional and defaults to http://llm:8080
 - GitHub authentication is optional but required for full functionality
 - The project uses ES modules (type: "module" in package.json)
+- **Backend API**: The Fastify backend is currently not included in the workflow. The frontend will load and display the UI, but project generation features require the backend to be running and accessible.
+
+## Current Limitations
+- Only the frontend (Next.js Studio) is configured to run in the Replit workflow
+- The backend API (Fastify) needs to be deployed separately or run in a different session
+- LLM integration requires external TGI service (not included in basic setup)
+- GitHub OAuth requires setting up GitHub OAuth App credentials
