@@ -1,4 +1,5 @@
-import { FastifyInstance } from 'fastify';
+import type { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
+import type { SQL } from 'drizzle-orm';
 import { eq, desc } from 'drizzle-orm';
 import { getDb } from '../db/index.js';
 import { projects, projectFiles } from '../db/schema.js';
@@ -14,7 +15,7 @@ export async function projectRoutes(app: FastifyInstance) {
   // List projects
   app.get<{ Querystring: ListProjectsQuery }>(
     '/api/v1/projects',
-    async (request, _reply) => {
+    async (request: FastifyRequest<{ Querystring: ListProjectsQuery }>, _reply: FastifyReply) => {
       const db = getDb();
       const limit = Math.min(parseInt(request.query.limit || '10'), 100);
       const offset = parseInt(request.query.offset || '0');
@@ -40,7 +41,7 @@ export async function projectRoutes(app: FastifyInstance) {
   // Get project details
   app.get<{ Params: { id: string } }>(
     '/api/v1/projects/:id',
-    async (request, reply) => {
+    async (request: FastifyRequest<{ Params: { id: string } }>, reply: FastifyReply) => {
       const db = getDb();
       const projectId = request.params.id;
 
@@ -77,7 +78,7 @@ export async function projectRoutes(app: FastifyInstance) {
   // Delete project
   app.delete<{ Params: { id: string } }>(
     '/api/v1/projects/:id',
-    async (request, reply) => {
+    async (request: FastifyRequest<{ Params: { id: string } }>, reply: FastifyReply) => {
       const db = getDb();
       const projectId = request.params.id;
 

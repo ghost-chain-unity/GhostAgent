@@ -1,6 +1,10 @@
 /// <reference types="vitest" />
+/// <reference types="node" />
 import { defineConfig } from 'vitest/config';
-import path from 'path';
+import { fileURLToPath } from 'url';
+import { dirname } from 'path';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   test: {
@@ -18,12 +22,12 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
-      '@db': path.resolve(__dirname, './src/db'),
-      '@types': path.resolve(__dirname, './src/types'),
-      '@middleware': path.resolve(__dirname, './src/middleware'),
-      '@routes': path.resolve(__dirname, './src/routes'),
-      '@services': path.resolve(__dirname, './src/services'),
+      '@': __dirname + '/src',
+      '@db': __dirname + '/src/db',
+      '@types': __dirname + '/src/types',
+      '@middleware': __dirname + '/src/middleware',
+      '@routes': __dirname + '/src/routes',
+      '@services': __dirname + '/src/services',
     },
   },
 });

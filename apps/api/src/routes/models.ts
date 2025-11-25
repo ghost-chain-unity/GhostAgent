@@ -1,7 +1,7 @@
-import { FastifyInstance } from 'fastify';
+import type { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
 
 export async function modelRoutes(app: FastifyInstance) {
-  app.get('/api/v1/models', async (_request, _reply) => {
+  app.get('/api/v1/models', async (_request: FastifyRequest, _reply: FastifyReply) => {
     return {
       models: [
         {

@@ -11,8 +11,8 @@
     "test:coverage": "vitest run --coverage",
     "lint": "eslint src --ext .ts --ignore-pattern node_modules",
     "type-check": "tsc --noEmit",
-    "db:migrate": "drizzle-kit migrate:mysql",
-    "db:studio": "drizzle-kit studio"
+    "db:migrate": "drizzle-kit migrate --config ./drizzle.config.ts",
+    "db:studio": "drizzle-kit studio --config ./drizzle.config.ts"
   },
   "dependencies": {
     "fastify": "^4.20.2",
