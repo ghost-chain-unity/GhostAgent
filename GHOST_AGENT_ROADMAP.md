@@ -171,46 +171,22 @@
   - [x] Create performance testing plan - Vitest (70% coverage) + E2E with Playwright
 
 ### 0.4 Dragonfly Integration Planning ✅ COMPLETED
-- [x] Research & POC
-  - [x] Study Dragonfly architecture - Multi-threaded, Redis-compatible, 25x throughput
-  - [x] Compare performance dengan Redis - Dragonfly: 1.2M-1.5M ops/sec vs Redis: 50K-100K
-  - [x] Test compatibility dengan existing code - Full Redis RESP protocol support, ioredis compatible
-  - [x] Document migration strategy - Direct deployment (no existing cache to migrate)
-- [x] Design Dragonfly Setup
-  - [x] Plan cluster configuration - Single instance for MVP, replication for future HA
-  - [x] Document persistence strategy - RDB snapshots + AOF for durability
-  - [x] Design key naming conventions - Hierarchical namespace: domain:entity:id:attribute
-  - [x] Plan TTL policies - 5min (sessions), 60s (rate limits), 1-24h (API cache), 7d (metadata)
-  - [x] Design cache invalidation strategy - Time-based (TTL), Event-based, Pattern-based, Dependency-based
-- [x] Documentation Completed
-  - [x] Comprehensive planning document created: docs/phase-0-4-dragonfly-planning.md
-  - [x] Technical specifications: docs/phase-0-4-technical-specs.md
-  - [x] All architecture decisions documented with rationale
-  - [x] Implementation checklist and success criteria defined
+- [x] Architecture & design documented in ADR-005 with implementation plan
+- [x] Key naming conventions: domain:entity:id:attribute hierarchy
+- [x] TTL policies: sessions (5min), rate limits (60s), API cache (1-24h), metadata (7d)
+- [x] Cache invalidation: 4 strategies (time-based, event-based, pattern-based, dependency-based)
+- [x] Deployment: Dev (1GB) and Production (2GB) with TLS, AOF persistence
+- [x] Performance: <1ms p95 latency, 100K+ concurrent connections, 90%+ hit ratio
+- **See ADR-005 for complete details**
 
 ### 0.5 IPFS Integration Planning ✅ COMPLETED
-- [x] Research & POC
-  - [x] Study IPFS concepts (CID, pinning, gateways) - Content-addressable, immutable, decentralized
-  - [x] Test IPFS nodes (Kubo, js-ipfs) - Kubo recommended for production, js-ipfs for browsers
-  - [x] Evaluate pinning services (Pinata, Web3.Storage, Filebase) - Pinata selected (best DX + reliability)
-  - [x] Document performance characteristics - 10-50MB/s throughput, <500ms CID computation
-- [x] Design IPFS Architecture
-  - [x] Choose IPFS implementation - Kubo (Docker) for backend + ipfs-http-client for Node.js
-  - [x] Design content addressing strategy - Hierarchical CID structure with deduplication
-  - [x] Plan garbage collection - Auto-GC on 80% capacity, Pinata for persistence
-  - [x] Document retrieval optimization - Public gateway (MVP) → Dedicated gateway (prod) + CDN
-  - [x] Design metadata storage - PostgreSQL schema for CID-to-project mapping + version history
-- [x] IPFS Service Integration
-  - [x] Select pinning service provider - Pinata ($20/mo Starter plan, 1TB, unlimited API)
-  - [x] Design upload/download flow - Directory upload → Kubo → Pinata → Gateway + CDN
-  - [x] Plan content versioning - Version table tracks all CIDs, natural IPFS versioning
-  - [x] Document access control strategy - Public gateway for MVP, private gateway future
-  - [x] Design fallback mechanisms - Retry with exponential backoff, error handling
-- [x] Documentation Completed
-  - [x] Comprehensive planning document: docs/phase-0-5-ipfs-planning.md
-  - [x] Technical specifications: docs/phase-0-5-technical-specs.md
-  - [x] Cost analysis: 50-70% savings vs S3, <$5/month MVP costs
-  - [x] Scaling strategy and DR procedures documented
+- [x] Architecture & design documented in ADR-006 with implementation plan
+- [x] Pinning service: Pinata selected ($20/mo Starter - 1TB, best reliability)
+- [x] Content addressing: Hierarchical CID structure with automatic deduplication
+- [x] Version control: Natural IPFS versioning with PostgreSQL tracking
+- [x] Gateway: Public (MVP) → Dedicated (production) + Cloudflare CDN
+- [x] Storage scaling: <$5/month MVP, 50-70% cheaper than S3 at scale
+- **See ADR-006 for complete details**
 
 ### 0.6 Frontend Design System Setup (Based on ADR-010)
 - [ ] Design System Foundation

@@ -188,16 +188,13 @@ All major architectural decisions are documented in `/docs/adr/`:
 - Running tests with Vitest + Playwright E2E setup
 
 ### ✅ Phase 0.4 Complete - Dragonfly Integration Planning
-- ✅ Comprehensive planning document: `docs/phase-0-4-dragonfly-planning.md` (50KB+)
-- ✅ Technical specifications: `docs/phase-0-4-technical-specs.md`
-- ✅ Architecture study: Multi-threaded design, 25x throughput vs Redis
-- ✅ Key naming conventions: Hierarchical namespace (domain:entity:id:attribute)
-- ✅ TTL policies: Configured for sessions (5min), rate limits (60s), API cache (1-24h), metadata (7d)
+- ✅ All architecture decisions documented in **ADR-005: Caching Strategy**
+- ✅ Key naming conventions: domain:entity:id:attribute hierarchy
+- ✅ TTL policies: sessions (5min), rate limits (60s), API cache (1-24h), metadata (7d)
 - ✅ Cache invalidation: 4 strategies (time-based, event-based, pattern-based, dependency-based)
-- ✅ Deployment config: Dev (1GB) and Production (2GB) with persistence (RDB + AOF)
-- ✅ Performance targets: <1ms p95 latency, 100K+ concurrent connections, 90%+ hit ratio
-- ✅ Monitoring & alerting: Comprehensive metrics and alert thresholds defined
-- ✅ Security: TLS, authentication, data isolation, and compliance specifications
+- ✅ Deployment: Dev (1GB) / Prod (2GB) with TLS, AOF persistence
+- ✅ Performance: <1ms p95 latency, 100K+ concurrent, 90%+ hit ratio
+- ✅ Implementation phases: Phase 1-4 (Setup → Integration → Features → Optimization)
 
 ### ✅ Phase 0.4-0.5 Complete - Dragonfly & IPFS Integrated into ADRs
 **ADR-005: Caching Strategy** (Updated with Phase 0.4 planning):
