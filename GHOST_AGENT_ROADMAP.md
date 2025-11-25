@@ -153,22 +153,22 @@
   - [x] Plan indexing strategy (user lookups, project queries, full-text search)
   - [x] Document data retention policies (TTL for sessions, audit log archival)
 
-### 0.3 Technology Standards
-- [ ] Code Standards
-  - [ ] Define coding conventions (naming, structure)
-  - [ ] Document Git workflow (branching, commits)
-  - [ ] Create PR template dan review guidelines
-  - [ ] Define documentation standards
-- [ ] Security Standards
-  - [ ] Document security best practices
-  - [ ] Define secrets management strategy
-  - [ ] Create security review checklist
-  - [ ] Document OWASP compliance
-- [ ] Performance Standards
-  - [ ] Define performance budgets (API < 2s, UI < 3s)
-  - [ ] Document caching strategy
-  - [ ] Define monitoring metrics
-  - [ ] Create performance testing plan
+### 0.3 Technology Standards ✅ COMPLETED
+- [x] Code Standards
+  - [x] Define coding conventions (naming, structure) - ESLint config
+  - [x] Document Git workflow (branching, commits) - Trunk-based + conventional commits
+  - [x] Create PR template dan review guidelines - In CONTRIBUTING.md
+  - [x] Define documentation standards - Code comments, ADR references
+- [x] Security Standards
+  - [x] Document security best practices - SECURITY.md with defense-in-depth
+  - [x] Define secrets management strategy - Environment variables via Railway/Vercel
+  - [x] Create security review checklist - OWASP Top 10 compliance matrix
+  - [x] Document OWASP compliance - All 10 items covered with mitigations
+- [x] Performance Standards
+  - [x] Define performance budgets - API <500ms, health <50ms, generation <60s
+  - [x] Document caching strategy - Referenced from ADR-005 (Dragonfly)
+  - [x] Define monitoring metrics - Pino logging + Sentry integration
+  - [x] Create performance testing plan - Vitest (70% coverage) + E2E with Playwright
 
 ### 0.4 Dragonfly Integration Planning
 - [ ] Research & POC

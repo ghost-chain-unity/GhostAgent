@@ -1,9 +1,9 @@
 import { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
 // @ts-expect-error - uuid has no type declarations
 import { v4 as uuidv4 } from 'uuid';
+import { eq, desc } from 'drizzle-orm';
 import { getDb } from '../db/index.js';
 import { projects, projectFiles } from '../db/schema.js';
-import { eq, desc } from 'drizzle-orm';
 
 interface ListProjectsQuery {
   limit?: string;

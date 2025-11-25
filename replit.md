@@ -159,11 +159,18 @@ All major architectural decisions are documented in `/docs/adr/`:
   - ✅ Production deployment architecture (Railway + Vercel)
   - See `docs/adr/0-2-system-design.md` and `apps/api/src/`
 
-### 🔜 Next: Phase 0.3 - Technology Standards & NextAuth Setup
+- **Phase 0.3**: Technology Standards ✅ COMPLETE
+  - ESLint + Prettier configuration
+  - Trunk-based development workflow (conventional commits)
+  - CONTRIBUTING.md with full development guidelines
+  - SECURITY.md with OWASP Top 10 compliance
+  - Vitest configuration (70% coverage goal)
+  - Husky pre-commit hooks for linting/formatting
+
+### 🔜 Next: Phase 1 - Foundation & Setup
 - NextAuth + GitHub OAuth configuration
 - Database migrations with Drizzle-kit
-- Code style guide (ESLint + Prettier config)
-- Git workflow (trunk-based development)
+- Running tests with Vitest + Playwright E2E setup
 
 ### 📋 Current Limitations
 - Only the frontend (Next.js Studio) is configured to run in the Replit workflow
