@@ -267,7 +267,7 @@ cache.on('connect', () => console.log('Connected to Dragonfly'));
 - [ ] Cache hit ratio > 90%
 - [ ] p95 latency < 1ms for cache operations
 - [ ] Support 100K+ concurrent connections
-- [ ] Memory usage < 50% of Redis baseline
+- [ ] Memory usage < 500MB for typical MVP workload (50%+ savings vs Redis)
 - [ ] Zero data loss during restarts (persistence validation)
 
 ## References

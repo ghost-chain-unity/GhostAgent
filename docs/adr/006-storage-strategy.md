@@ -251,34 +251,107 @@ We will use a **hybrid approach**:
 
 **Future options**: Multi-provider strategy (Pinata + Web3.Storage) for Phase 2+ redundancy
 
+## Implementation Plan
+
+### Phase 1: Infrastructure Setup
+1. Deploy Kubo node on Railway (or self-hosted)
+2. Create Pinata account and get API keys
+3. Configure dedicated gateway (or use public)
+4. Setup Cloudflare CDN in front of gateway
+5. Create environment variables for secrets
+
+### Phase 2: Integration Layer
+1. Create IPFS client wrapper (ipfs-http-client)
+2. Create Pinata pinning wrapper (pinata SDK)
+3. Implement file upload with chunking
+4. Add progress tracking for large uploads
+5. Implement retry logic with exponential backoff
+
+### Phase 3: Application Integration
+1. Implement project upload flow (LLM → IPFS)
+2. Create CID-to-project mapping in PostgreSQL
+3. Implement download flow (CID → gateway URL)
+4. Add version tracking (store all CIDs)
+5. Implement garbage collection (unpin on delete)
+
+### Phase 4: Optimization & Monitoring
+1. Setup gateway caching (CDN cache headers)
+2. Implement content deduplication detection
+3. Add IPFS analytics (storage usage, costs)
+4. Create monitoring & alerting for gateway/pinning
+5. Performance optimization (parallel uploads, optimized CID computation)
+
 ## Database Schema
 
+**IPFS Content Table** (matches Phase 0.5 planning):
 ```sql
 CREATE TABLE ipfs_content (
-  id UUID PRIMARY KEY,
-  cid TEXT NOT NULL UNIQUE,
-  content_type VARCHAR(50) NOT NULL, -- 'project', 'template', 'plugin'
-  project_id UUID REFERENCES projects(id),
-  file_name TEXT,
-  file_size BIGINT,
-  mime_type VARCHAR(100),
-  created_at TIMESTAMP DEFAULT NOW(),
-  pinned BOOLEAN DEFAULT TRUE,
-  pin_expiry TIMESTAMP,
-  version INT DEFAULT 1,
-  previous_cid TEXT REFERENCES ipfs_content(cid)
+  id SERIAL PRIMARY KEY,
+  project_id UUID NOT NULL REFERENCES projects(id),
+  root_cid VARCHAR(256) NOT NULL UNIQUE,
+  pinata_request_id VARCHAR(256),
+  pinning_status ENUM('pending', 'pinned', 'failed', 'unpinned'),
+  size_bytes BIGINT,
+  file_count INT,
+  content_hash VARCHAR(256),  -- SHA256 of entire content
+  uploaded_at TIMESTAMP DEFAULT NOW(),
+  pinned_at TIMESTAMP,
+  unpinned_at TIMESTAMP,
+  metadata JSONB,  -- Custom metadata: template_used, language, framework, etc
+  
+  FOREIGN KEY (project_id) REFERENCES projects(id),
+  INDEX (project_id),
+  INDEX (root_cid),
+  INDEX (pinning_status)
 );
 
-CREATE INDEX idx_ipfs_cid ON ipfs_content(cid);
-CREATE INDEX idx_ipfs_project ON ipfs_content(project_id);
-CREATE INDEX idx_ipfs_type ON ipfs_content(content_type);
+-- Version History Table
+CREATE TABLE ipfs_versions (
+  id SERIAL PRIMARY KEY,
+  ipfs_content_id INT NOT NULL REFERENCES ipfs_content(id),
+  version_number INT NOT NULL,
+  root_cid VARCHAR(256) NOT NULL,
+  created_at TIMESTAMP DEFAULT NOW(),
+  created_by_user_id UUID REFERENCES users(id),
+  change_message TEXT,
+  
+  UNIQUE (ipfs_content_id, version_number),
+  INDEX (ipfs_content_id)
+);
+
+-- Deduplication Tracking
+CREATE TABLE ipfs_dedup_hashes (
+  id SERIAL PRIMARY KEY,
+  content_hash VARCHAR(256) UNIQUE NOT NULL,
+  root_cid VARCHAR(256) NOT NULL,
+  first_seen TIMESTAMP,
+  reference_count INT DEFAULT 1,
+  
+  INDEX (content_hash)
+);
 ```
 
 ## Deployment Strategy
 
 ### Development
-```javascript
-// Use js-ipfs for local development
+```bash
+# Docker Compose - Kubo node for local IPFS operations
+kubo:
+  image: ipfs/kubo:latest
+  container_name: ghost-ipfs-dev
+  ports:
+    - "5001:5001"      # RPC API
+    - "8080:8080"      # HTTP Gateway
+    - "4001:4001/tcp"  # Swarm
+    - "4001:4001/udp"  # Swarm
+  volumes:
+    - ipfs-data:/data/ipfs
+  networks:
+    - ghost-network
+```
+
+**Node.js Client**:
+```typescript
 import { create } from 'ipfs-http-client'
 
 const client = create({
@@ -286,22 +359,39 @@ const client = create({
   port: 5001,
   protocol: 'http'
 })
+
+// Upload to local Kubo
+const result = await client.add(content)
+const cid = result.cid.toString()
 ```
 
-### Production
-```javascript
-// Use pinning service API
-import { Web3Storage } from 'web3.storage'
+### Production (Railway + Pinata)
+```typescript
+// Use Pinata SDK for production pinning
+import pinataSDK from 'pinata'
 
-const client = new Web3Storage({ 
-  token: process.env.WEB3_STORAGE_TOKEN 
+const pinata = new pinataSDK({
+  pinataApiKey: process.env.PINATA_API_KEY,
+  pinataSecretApiKey: process.env.PINATA_API_SECRET
 })
 
-// Upload
-const cid = await client.put(files)
+// Pin to Pinata
+const result = await pinata.pinByHash(cid, {
+  pinataMetadata: { name, keyvalues: { project_id } }
+})
 
-// Retrieve via gateway
-const url = `https://w3s.link/ipfs/${cid}`
+// Retrieve via Pinata gateway
+const url = `https://gateway.pinata.cloud/ipfs/${cid}`
+// Or dedicated gateway:
+const url = `https://ghost-agent-ipfs.gateway.pinata.cloud/ipfs/${cid}`
+```
+
+**Environment Variables**:
+```
+PINATA_API_KEY: Your Pinata API key
+PINATA_API_SECRET: Your Pinata API secret
+IPFS_GATEWAY_URL: https://gateway.pinata.cloud (or dedicated)
+IPFS_UPLOAD_TIMEOUT: 300000 (5 minutes)
 ```
 
 ## Success Metrics
