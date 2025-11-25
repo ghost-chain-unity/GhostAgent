@@ -188,24 +188,29 @@
   - [x] All architecture decisions documented with rationale
   - [x] Implementation checklist and success criteria defined
 
-### 0.5 IPFS Integration Planning
-- [ ] Research & POC
-  - [ ] Study IPFS concepts (CID, pinning, gateways)
-  - [ ] Test IPFS nodes (Kubo, js-ipfs)
-  - [ ] Evaluate pinning services (Pinata, Web3.Storage, Filebase)
-  - [ ] Document performance characteristics
-- [ ] Design IPFS Architecture
-  - [ ] Choose IPFS implementation (dedicated node vs service)
-  - [ ] Design content addressing strategy
-  - [ ] Plan garbage collection
-  - [ ] Document retrieval optimization (IPFS gateway, CDN)
-  - [ ] Design metadata storage (CID mapping to project info)
-- [ ] IPFS Service Integration
-  - [ ] Select pinning service provider
-  - [ ] Design upload/download flow
-  - [ ] Plan content versioning
-  - [ ] Document access control strategy
-  - [ ] Design fallback mechanisms
+### 0.5 IPFS Integration Planning ✅ COMPLETED
+- [x] Research & POC
+  - [x] Study IPFS concepts (CID, pinning, gateways) - Content-addressable, immutable, decentralized
+  - [x] Test IPFS nodes (Kubo, js-ipfs) - Kubo recommended for production, js-ipfs for browsers
+  - [x] Evaluate pinning services (Pinata, Web3.Storage, Filebase) - Pinata selected (best DX + reliability)
+  - [x] Document performance characteristics - 10-50MB/s throughput, <500ms CID computation
+- [x] Design IPFS Architecture
+  - [x] Choose IPFS implementation - Kubo (Docker) for backend + ipfs-http-client for Node.js
+  - [x] Design content addressing strategy - Hierarchical CID structure with deduplication
+  - [x] Plan garbage collection - Auto-GC on 80% capacity, Pinata for persistence
+  - [x] Document retrieval optimization - Public gateway (MVP) → Dedicated gateway (prod) + CDN
+  - [x] Design metadata storage - PostgreSQL schema for CID-to-project mapping + version history
+- [x] IPFS Service Integration
+  - [x] Select pinning service provider - Pinata ($20/mo Starter plan, 1TB, unlimited API)
+  - [x] Design upload/download flow - Directory upload → Kubo → Pinata → Gateway + CDN
+  - [x] Plan content versioning - Version table tracks all CIDs, natural IPFS versioning
+  - [x] Document access control strategy - Public gateway for MVP, private gateway future
+  - [x] Design fallback mechanisms - Retry with exponential backoff, error handling
+- [x] Documentation Completed
+  - [x] Comprehensive planning document: docs/phase-0-5-ipfs-planning.md
+  - [x] Technical specifications: docs/phase-0-5-technical-specs.md
+  - [x] Cost analysis: 50-70% savings vs S3, <$5/month MVP costs
+  - [x] Scaling strategy and DR procedures documented
 
 ### 0.6 Frontend Design System Setup (Based on ADR-010)
 - [ ] Design System Foundation

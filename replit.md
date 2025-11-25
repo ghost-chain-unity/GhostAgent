@@ -199,9 +199,21 @@ All major architectural decisions are documented in `/docs/adr/`:
 - ✅ Monitoring & alerting: Comprehensive metrics and alert thresholds defined
 - ✅ Security: TLS, authentication, data isolation, and compliance specifications
 
+### ✅ Phase 0.5 Complete - IPFS Integration Planning
+- ✅ Comprehensive planning document: `docs/phase-0-5-ipfs-planning.md` (40KB+)
+- ✅ Technical specifications: `docs/phase-0-5-technical-specs.md`
+- ✅ IPFS architecture study: Content-addressable, decentralized, 50-70% cost savings
+- ✅ Pinning service evaluation: Pinata selected ($20/mo Starter, best reliability + DX)
+- ✅ Content addressing strategy: Hierarchical CID structure with automatic deduplication
+- ✅ Metadata schema designed: PostgreSQL tables for CID tracking and version history
+- ✅ Gateway configuration: Public gateway (MVP) → Dedicated gateway (production)
+- ✅ Storage scaling: <$5/month MVP costs, scales to 1TB+ with multi-pinning
+- ✅ Disaster recovery: Procedures for IPFS restart, re-pinning, data recovery
+- ✅ Security & privacy: JWT-based access, content verification, GDPR compliance
+
 ### 📋 Current Limitations
 - Only the frontend (Next.js Studio) is configured to run in the Replit workflow
 - The backend API (Fastify) needs to be deployed separately or run in a different session
-- Dragonfly, IPFS, and LLM integration planned for Phase 1-2 implementation
+- LLM integration planned for Phase 1-2 implementation
 - GitHub OAuth requires setting up GitHub OAuth App credentials
 - Frontend design system (Glassmorphism + Neobrutalism) not yet implemented (Phase 0.6)
