@@ -28,7 +28,22 @@ This is a full-stack application for building web projects using Large Language 
 - **services/tgi** - Text Generation Interface (TGI) Docker service
 - **services/sandbox** - Sandbox environment for code execution
 
-## Recent Changes (Nov 24, 2025)
+## Recent Changes
+
+### Nov 25, 2025 - Phase 0.1 Complete ✅
+- ✅ **Completed 13 Architecture Decision Records (ADRs)**
+  - Infrastructure: Monorepo (Turborepo), Deployment (Railway + Vercel)
+  - Frontend: Next.js 14, Design Strategy (Glassmorphism + Neobrutalism)
+  - Backend: Fastify, PostgreSQL + Drizzle ORM
+  - Performance: Dragonfly caching (25x faster), IPFS storage (50-70% savings)
+  - Auth: NextAuth + GitHub OAuth
+  - AI/ML: TGI + Multi-Model (DeepSeek, Qwen, StarCoder)
+  - Quality: Testing (Vitest + Playwright), Observability, Security (OWASP + GDPR)
+- ✅ Created ADR infrastructure (template, README, workflow guide)
+- ✅ All ADRs architect-reviewed and approved
+- 📊 See `/docs/adr/README.md` for complete ADR catalog
+
+### Nov 24, 2025
 - ✅ Fixed fastify-cors package (replaced with @fastify/cors)
 - ✅ Configured Next.js to run on 0.0.0.0:5000 for Replit proxy
 - ✅ Configured API to bind to localhost:3001
@@ -127,10 +142,24 @@ All major architectural decisions are documented in `/docs/adr/`:
 - **Backend API**: The Fastify backend is currently not included in the workflow. The frontend will load and display the UI, but project generation features require the backend to be running and accessible.
 - **Full Roadmap**: See `GHOST_AGENT_ROADMAP.md` for comprehensive development plan
 
-## Current Limitations
+## Current Status & Next Steps
+
+### ✅ Completed
+- **Phase 0.1**: All 13 ADRs documented and approved
+  - Architecture decisions for all major components
+  - Design strategy: Glassmorphism + Neobrutalism hybrid
+  - Technology choices: Dragonfly, IPFS, Vitest, etc.
+
+### 🔜 Next: Phase 0.2 - System Design Documentation
+- Create architecture diagrams (C4 model, data flow)
+- Design API schema (OpenAPI/Swagger)
+- Create database ERD (entity-relationship diagram)
+- Document core flows and interactions
+
+### 📋 Current Limitations
 - Only the frontend (Next.js Studio) is configured to run in the Replit workflow
 - The backend API (Fastify) needs to be deployed separately or run in a different session
 - LLM integration requires external TGI service (not included in basic setup)
 - GitHub OAuth requires setting up GitHub OAuth App credentials
 - Dragonfly and IPFS not yet implemented (planned for Phase 2)
-- ADR documentation needs to be completed (Phase 0)
+- Frontend design system (Glassmorphism + Neobrutalism) not yet implemented (Phase 0.6)
