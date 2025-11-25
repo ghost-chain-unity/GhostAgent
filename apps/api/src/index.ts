@@ -1,5 +1,5 @@
 import Fastify from 'fastify';
-import dotenv from 'dotenv';
+import 'dotenv/config';
 import { createLogger, setupLogger } from './middleware/logger.js';
 import { setupCors } from './middleware/cors.js';
 import { setupErrorHandler } from './middleware/error.js';
@@ -8,8 +8,6 @@ import { healthRoutes } from './routes/health.js';
 import { projectRoutes } from './routes/projects.js';
 import { generateRoutes } from './routes/generate.js';
 import { modelRoutes } from './routes/models.js';
-
-dotenv.config();
 
 const PORT = parseInt(process.env.PORT || '3001');
 const HOST = process.env.HOST || '127.0.0.1';

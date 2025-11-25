@@ -1,5 +1,5 @@
 import { pgTable, uuid, varchar, text, timestamp, boolean, json, integer, bigint } from 'drizzle-orm/pg-core';
-import { relations } from 'drizzle-orm';
+import { relations, type InferSelectModel } from 'drizzle-orm';
 
 export const users = pgTable('users', {
   id: uuid('id').primaryKey().defaultRandom(),
@@ -72,22 +72,22 @@ export const auditLogs = pgTable('audit_logs', {
 });
 
 // Relations
-export const usersRelations = relations(users, ({ many }) => ({
+export const usersRelations = relations(users, ({ many }: any) => ({
   projects: many(projects),
   sessions: many(sessions),
   auditLogs: many(auditLogs),
 }));
 
-export const projectsRelations = relations(projects, ({ one, many }) => ({
+export const projectsRelations = relations(projects, ({ one, many }: any) => ({
   user: one(users, { fields: [projects.userId], references: [users.id] }),
   files: many(projectFiles),
   ipfsContent: many(ipfsContent),
 }));
 
-export const projectFilesRelations = relations(projectFiles, ({ one }) => ({
+export const projectFilesRelations = relations(projectFiles, ({ one }: any) => ({
   project: one(projects, { fields: [projectFiles.projectId], references: [projects.id] }),
 }));
 
-export const ipfsContentRelations = relations(ipfsContent, ({ one }) => ({
+export const ipfsContentRelations = relations(ipfsContent, ({ one }: any) => ({
   project: one(projects, { fields: [ipfsContent.projectId], references: [projects.id] }),
 }));

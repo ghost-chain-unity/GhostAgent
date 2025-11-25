@@ -3,7 +3,7 @@ import { v4 as uuidv4 } from 'uuid';
 import { z } from 'zod';
 import { getDb } from '../db/index.js';
 import { projects, projectFiles } from '../db/schema.js';
-import { GenerateRequest, GenerateResponse } from '../types/index.js';
+import type { GenerateRequest, GenerateResponse } from '../types/index.js';
 
 const GenerateSchema = z.object({
   prompt: z.string().min(5),

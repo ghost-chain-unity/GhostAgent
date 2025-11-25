@@ -1,7 +1,7 @@
 import { FastifyInstance } from 'fastify';
-import pino from 'pino';
+import pino, { type Logger } from 'pino';
 
-export function createLogger() {
+export function createLogger(): Logger {
   return pino({
     level: process.env.LOG_LEVEL || 'info',
     transport: {
@@ -15,6 +15,6 @@ export function createLogger() {
   });
 }
 
-export async function setupLogger(app: FastifyInstance, logger: pino.Logger) {
+export async function setupLogger(app: FastifyInstance, logger: Logger) {
   app.log = logger;
 }
