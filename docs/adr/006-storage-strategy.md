@@ -134,29 +134,46 @@ We will use a **hybrid approach**:
   - Higher costs for temporary/test projects
   - Need ability to delete old projects (GDPR, user request)
 
-## Pinning Service Selection
+## Implementation Plan
 
-### Pinata ⭐ SELECTED
+### Phase 0.5: Planning & Design ✅ COMPLETED
+
+**Research & Architecture**:
+- IPFS fundamentals: CID (Content Identifier), DAG structure, pinning concepts, immutability
+- Performance comparison: IPFS 50-70% cheaper than AWS S3 ($24/year vs $1,107 for 100GB)
+- Node implementations: Kubo (Go, production-ready) for backend, js-ipfs for browsers
+- Pinning services: **Pinata selected** ($20/mo Starter - best reliability + DX)
+
+**Key Design Decisions**:
+- **Architecture**: Kubo node (Docker) + Pinata (pinning service) + Dedicated gateway + Cloudflare CDN
+- **Content addressing**: CID v1 with SHA2-256 hashing, deterministic, immutable, deduplication-enabled
+- **Version control**: IPFS natural versioning with PostgreSQL tracking (version_number → root_cid mapping)
+- **Gateway strategy**: MVP (public) → Production (dedicated) + Cloudflare CDN
+- **Pinning strategy**: Automatic to Pinata on upload, single provider sufficient for MVP, future multi-provider
+- **Performance targets**: Upload 10-50 MB/s, Download <500ms first + <100ms cached, Storage <$5/mo MVP
+- **Cost analysis**: ~$2/year storage MVP, deduplication 30-50% savings, 50x cheaper than S3
+
+**Pinning Service Selection**:
+
+#### Pinata ⭐ SELECTED
 - **Pricing**: $20/month Starter (1TB, unlimited API calls)
 - **Pros**: Most mature, reliable uptime, best DX, analytics included
 - **Cons**: Higher cost vs alternatives
 - **Decision rationale**: Reliability > cost for MVP phase
 
-### Web3.Storage (Alternative for future)
+#### Web3.Storage (Alternative for future)
 - **Pricing**: Free tier (1TB), then $0.15/GB/month
 - **Pros**: Protocol Labs (IPFS creators), generous free tier
 - **Cons**: Newer service, less battle-tested for production
 - **Decision**: Deferred to Phase 2 for multi-provider redundancy
 
-### Filebase (Alternative for future)
+#### Filebase (Alternative for future)
 - **Pricing**: $5.99/month (100GB/mo)
 - **Pros**: S3-compatible API, cheaper than Pinata
 - **Cons**: Less IPFS-native, less DX compared to Pinata
 - **Decision**: Deferred to Phase 2 for cost optimization phase
 
 **Future Roadmap**: Phase 2+ multi-provider strategy (Pinata primary + Web3.Storage secondary + Filebase tertiary) for geographic redundancy and cost optimization
-
-## Implementation Plan
 
 ### Phase 1: Infrastructure Setup
 1. Deploy Kubo node on Railway (or self-hosted)
