@@ -20,7 +20,6 @@
     "type-check": "turbo run type-check"
   },
   "devDependencies": {
-    "@types/node": "^20.10.0",
     "@typescript-eslint/eslint-plugin": "^6.15.0",
     "@typescript-eslint/parser": "^6.15.0",
     "eslint": "^8.56.0",
@@ -29,10 +28,6 @@
     "eslint-plugin-import": "^2.29.0",
     "prettier": "^3.1.0",
     "turbo": "^1.12.3",
-    "pnpm": "^8.0.0",
-    "typescript": "^5.3.0",
-    "vitest": "^1.0.0",
-    "@vitest/coverage-v8": "^1.0.0",
     "husky": "^8.0.0",
     "lint-staged": "^15.2.0"
   }

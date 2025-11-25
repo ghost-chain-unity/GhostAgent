@@ -10,7 +10,7 @@
     "test:watch": "vitest watch",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "lint": "eslint pages --ext .tsx,.ts",
+    "lint": "eslint . --ext .tsx,.ts --ignore-pattern node_modules --ignore-pattern .next",
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
