@@ -1,7 +1,7 @@
 # ADR-005: Caching Strategy - Dragonfly
 
 ## Status
-Proposed
+Accepted
 
 ## Date
 2025-11-24

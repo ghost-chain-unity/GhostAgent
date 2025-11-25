@@ -1,7 +1,7 @@
 # ADR-006: Storage Strategy - IPFS
 
 ## Status
-Proposed
+Accepted
 
 ## Date
 2025-11-24

@@ -14,23 +14,39 @@ An Architecture Decision Record (ADR) captures an important architectural decisi
 ## ADR Index
 
 ### Infrastructure & Deployment
-- [ADR-001: Monorepo Strategy](./001-monorepo-strategy.md) - Turborepo + pnpm
-- [ADR-009: Deployment Strategy](./009-deployment-strategy.md) - Railway + Vercel
+- ✅ [ADR-001: Monorepo Strategy](./001-monorepo-strategy.md) - Turborepo + pnpm
+- ✅ [ADR-009: Deployment Strategy](./009-deployment-strategy.md) - Railway + Vercel
 
 ### Frontend
-- [ADR-002: Frontend Framework](./002-frontend-framework.md) - Next.js
+- ✅ [ADR-002: Frontend Framework](./002-frontend-framework.md) - Next.js 14 with App Router
+- ✅ [ADR-010: Frontend Design Strategy](./010-frontend-design-strategy.md) - Glassmorphism + Neobrutalism Hybrid
 
 ### Backend
-- [ADR-003: Backend Framework](./003-backend-framework.md) - Fastify
-- [ADR-004: Database Selection](./004-database-selection.md) - PostgreSQL
-- [ADR-005: Caching Strategy](./005-caching-strategy.md) - Dragonfly
-- [ADR-006: Storage Strategy](./006-storage-strategy.md) - IPFS
+- ✅ [ADR-003: Backend Framework](./003-backend-framework.md) - Fastify
+- ✅ [ADR-004: Database Selection](./004-database-selection.md) - PostgreSQL + Drizzle ORM
+- ✅ [ADR-005: Caching Strategy](./005-caching-strategy.md) - Dragonfly (25x faster than Redis)
+- ✅ [ADR-006: Storage Strategy](./006-storage-strategy.md) - IPFS (decentralized, cost-effective)
 
 ### Authentication & Security
-- [ADR-007: Authentication](./007-authentication.md) - NextAuth + GitHub
+- ✅ [ADR-007: Authentication](./007-authentication.md) - NextAuth + GitHub OAuth
 
 ### AI/ML
-- [ADR-008: LLM Strategy](./008-llm-strategy.md) - TGI + Multi-Model
+- 🚧 [ADR-008: LLM Strategy](./008-llm-strategy.md) - TGI + Multi-Model (DeepSeek, Qwen, StarCoder)
+
+### Quality & Operations
+- ✅ [ADR-011: Testing Strategy](./011-testing-strategy.md) - Vitest + Playwright
+- ✅ [ADR-012: Observability & Monitoring](./012-observability-monitoring.md) - Railway Metrics + Vercel Analytics
+- ✅ [ADR-013: Security Baseline](./013-security-baseline.md) - OWASP + GDPR Compliance
+
+**Legend**: ✅ Accepted | 🚧 Proposed | ❌ Deprecated | ♻️ Superseded
+
+---
+
+## Summary
+
+**Total ADRs**: 13  
+**Accepted**: 12  
+**Proposed**: 1 (ADR-008 pending TGI implementation)
 
 ## Creating a New ADR
 
