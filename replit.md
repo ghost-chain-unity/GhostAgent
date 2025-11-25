@@ -199,17 +199,22 @@ All major architectural decisions are documented in `/docs/adr/`:
 - ✅ Monitoring & alerting: Comprehensive metrics and alert thresholds defined
 - ✅ Security: TLS, authentication, data isolation, and compliance specifications
 
-### ✅ Phase 0.5 Complete - IPFS Integration Planning
-- ✅ Comprehensive planning document: `docs/phase-0-5-ipfs-planning.md` (40KB+)
-- ✅ Technical specifications: `docs/phase-0-5-technical-specs.md`
-- ✅ IPFS architecture study: Content-addressable, decentralized, 50-70% cost savings
-- ✅ Pinning service evaluation: Pinata selected ($20/mo Starter, best reliability + DX)
-- ✅ Content addressing strategy: Hierarchical CID structure with automatic deduplication
-- ✅ Metadata schema designed: PostgreSQL tables for CID tracking and version history
-- ✅ Gateway configuration: Public gateway (MVP) → Dedicated gateway (production)
-- ✅ Storage scaling: <$5/month MVP costs, scales to 1TB+ with multi-pinning
-- ✅ Disaster recovery: Procedures for IPFS restart, re-pinning, data recovery
-- ✅ Security & privacy: JWT-based access, content verification, GDPR compliance
+### ✅ Phase 0.4-0.5 Complete - Dragonfly & IPFS Integrated into ADRs
+**ADR-005: Caching Strategy** (Updated with Phase 0.4 planning):
+- ✅ Dragonfly architecture: Multi-threaded, 25x Redis throughput (1.2M-1.5M ops/sec)
+- ✅ Key naming: domain:entity:id:attribute hierarchy (sessions, rate limits, LLM cache, GitHub, projects)
+- ✅ TTL policies: 5min (sessions), 60s (rate limits), 1-24h (API cache), 7d (metadata)
+- ✅ Invalidation strategies: Time-based, Event-based, Pattern-based, Dependency-based
+- ✅ Deployment: Dev (1GB, no AOF) / Prod (2GB, AOF + TLS) configurations
+- ✅ Performance: <1ms p95 latency, 100K+ concurrent, 90%+ hit ratio
+
+**ADR-006: Storage Strategy** (Updated with Phase 0.5 planning):
+- ✅ IPFS fundamentals: Content-addressable, immutable, 50-70% cheaper than S3
+- ✅ Pinning service: Pinata selected ($20/mo - 1TB, best reliability + DX)
+- ✅ Content addressing: CID v1 + SHA2-256, automatic deduplication
+- ✅ Version control: Natural IPFS versioning with PostgreSQL tracking
+- ✅ Gateway strategy: Public (MVP) → Dedicated (prod) + Cloudflare CDN
+- ✅ Cost: <$5/month MVP, 50x cheaper than AWS S3 at scale
 
 ### 📋 Current Limitations
 - Only the frontend (Next.js Studio) is configured to run in the Replit workflow

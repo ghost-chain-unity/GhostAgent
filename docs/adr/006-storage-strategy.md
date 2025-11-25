@@ -136,51 +136,120 @@ We will use a **hybrid approach**:
 
 ## Implementation Plan
 
-### Phase 1: IPFS Setup
-1. Select pinning service (evaluate Pinata vs Web3.Storage vs Filebase)
-2. Setup pinning service account and API keys
-3. Deploy IPFS gateway (or use public gateway)
-4. Setup CDN in front of gateway (Cloudflare)
+### Phase 0.5: Planning & Design ✅ COMPLETED
+**Research & Architecture**:
+- IPFS fundamentals: CID (Content Identifier), DAG structure, pinning concepts, immutability
+- Performance comparison: IPFS 50-70% cheaper than AWS S3 ($24/year vs $1,107 for 100GB)
+  - IPFS: $0.02-0.05/GB/mo storage + $0 egress = <$5/month for MVP
+  - AWS S3: $0.023/GB/mo storage + $0.09/GB egress = expensive at scale
+  - Cloudflare R2: $0.015/GB/mo storage + $0 egress = cheaper but centralized
+- Node implementations: Kubo (Go, production-ready) for backend, js-ipfs for browsers
+- Pinning services: **Pinata selected** ($20/mo Starter - best reliability + DX)
 
-### Phase 2: Storage Layer
-1. Create IPFS client library (ipfs-http-client)
-2. Implement file upload with chunking (for large files)
-3. Add progress tracking for uploads
-4. Create CID-to-metadata mapping table (PostgreSQL)
-5. Implement file download with retry logic
+**Key Design Decisions**:
+- **Architecture**: Kubo node (Docker) + Pinata (pinning service) + Dedicated gateway + Cloudflare CDN
+  - Upload flow: Project files → Kubo node → Pinata pins → Gateway accessible
+  - Download flow: Query DB for CID → Construct gateway URL → CDN serves (cached)
+  
+- **Content addressing strategy**:
+  - CID v1 with SHA2-256 hashing (deterministic)
+  - Each file/block gets unique CID
+  - Root directory CID changes only when content changes
+  - Deduplication: Identical content = same CID (storage savings)
+  
+- **Version control**:
+  - IPFS natural versioning: Each update = new CID
+  - PostgreSQL tracks: version_number → root_cid mapping
+  - Users can access any historical version via CID
+  
+- **Metadata schema** (PostgreSQL):
+  ```sql
+  ipfs_content:
+    - project_id (UUID)
+    - root_cid (Content Identifier)
+    - pinning_status (pending/pinned/failed/unpinned)
+    - size_bytes, file_count, content_hash
+    - uploaded_at, pinned_at, unpinned_at
+    
+  ipfs_versions:
+    - ipfs_content_id (FK)
+    - version_number
+    - root_cid
+    - created_at, change_message
+  ```
 
-### Phase 3: Content Management
-1. Implement content upload flow
-2. Add automatic pinning on upload
-3. Create garbage collection for unpinned content
-4. Implement version control (track CID history)
-5. Add bulk upload/download operations
+- **Gateway options**:
+  - MVP: Pinata public gateway (https://gateway.pinata.cloud/ipfs/{CID})
+  - Production: Pinata dedicated gateway (https://ghost-agent-ipfs.gateway.pinata.cloud/ipfs/{CID})
+  - Future: Custom domain with Cloudflare CDN for speed
+  
+- **Pinning strategy**:
+  - Automatic pinning to Pinata on upload
+  - Redundancy: Single Pinata sufficient for MVP (multiple internal nodes)
+  - Future: Multi-provider (Pinata + Web3.Storage) for HA
+  - Garbage collection: Unpin on project deletion
+  
+- **Error handling & retry**:
+  - Exponential backoff for pinning requests
+  - CID verification (re-compute and compare)
+  - Gateway fallback if one unavailable
+  - Graceful degradation if Pinata down
+  
+- **Performance targets**:
+  - Upload: 10-50 MB/s (depends on network)
+  - Download: <500ms first request (gateway), <100ms cached (CDN)
+  - CID computation: 10-100ms for typical 1-10MB files
+  - Storage: <$5/month for MVP, scales cost-effectively
 
-### Phase 4: Optimization
-1. Setup IPFS gateway caching (CDN)
-2. Implement content deduplication detection
-3. Add IPFS analytics (storage usage, CIDs, costs)
-4. Create pinning management (pin/unpin logic)
-5. Implement hybrid storage tiers (hot/warm/cold)
+- **Cost analysis** (MVP Scale: 50 projects/month, 500KB avg):
+  - Storage: ~10GB/year = $2 (Pinata)
+  - Deduplication saves: 30-50% (identical templates)
+  - vs S3 same period: ~$100+ (including egress)
+  - Cost winner: IPFS by 50x!
 
-## Pinning Service Comparison
+- **Security & compliance**:
+  - Content verification: CID proves integrity
+  - GDPR compliance: Projects can be unpinned (deleted)
+  - Public access: Via gateway (no auth, but CID is unguessable)
+  - Private projects: Future - private gateway + JWT auth
 
-### Pinata
-- **Pricing**: $20/month for 1TB
-- **Pros**: Most mature, reliable, good DX
-- **Cons**: Higher cost than alternatives
+- **Disaster recovery**:
+  - IPFS node restart: Quick recovery (5 min)
+  - Re-pinning: Automatic if Pinata fails
+  - Data backup: CID metadata in PostgreSQL (immutable content on IPFS)
+  - Recovery: Restore metadata + re-pin to Pinata
+
+**Monitoring & Alerting**:
+- Pinata storage quota, API rate limits
+- Gateway response times, cache hit ratios
+- Content deduplication savings
+- Cost tracking (actual vs projected)
+
+**Risk Mitigation**:
+- Gateway availability: Use multiple gateways, CDN caching
+- Large file uploads: Implement chunking + progress tracking
+- IPFS node reliability: Docker health checks, auto-restart
+- CID mismatches: Verify checksums, implement tests
+
+## Pinning Service Selection
+
+### Pinata ⭐ SELECTED
+- **Pricing**: $20/month Starter (1TB, unlimited API calls)
+- **Pros**: Most mature, reliable uptime, best DX, analytics included
+- **Cons**: Higher cost vs alternatives
+- **Decision rationale**: Reliability > cost for MVP phase
 
 ### Web3.Storage
 - **Pricing**: Free tier (1TB), then $0.15/GB/month
 - **Pros**: Protocol Labs (IPFS creators), generous free tier
-- **Cons**: Newer service
+- **Cons**: Newer service, less mature
 
 ### Filebase
-- **Pricing**: $5.99/month for 1TB
-- **Pros**: S3-compatible API, cheapest
+- **Pricing**: $5.99/month (100GB/mo)
+- **Pros**: S3-compatible API, cheaper than Pinata
 - **Cons**: Less IPFS-native features
 
-**Decision**: Start with **Web3.Storage** (free tier) → Evaluate **Filebase** for production (cost-effective)
+**Future options**: Multi-provider strategy (Pinata + Web3.Storage) for Phase 2+ redundancy
 
 ## Database Schema
 

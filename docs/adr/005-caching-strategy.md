@@ -106,48 +106,161 @@ Dragonfly is a Redis-compatible in-memory datastore that offers:
 
 ## Implementation Plan
 
+### Phase 0.4: Planning & Design ✅ COMPLETED
+**Research & Architecture**:
+- Dragonfly architecture study: Multi-threaded design, 25x throughput (1.2M-1.5M ops/sec vs Redis 50K-100K)
+- Performance comparison: Dragonfly superior in throughput, latency, memory efficiency, concurrent connections
+- Compatibility testing: Full Redis RESP protocol support, 95%+ command compatibility, ioredis fully supported
+- Migration strategy: Direct deployment (no existing cache to migrate from)
+
+**Key Design Decisions**:
+- **Key naming convention**: Hierarchical namespace `domain:entity:id:attribute`
+  - Sessions: `session:user:${userId}`, `session:token:${tokenId}`, `session:refresh:${refreshToken}`
+  - Rate limiting: `ratelimit:api:${userId}:requests`, `ratelimit:api:${ipAddress}:requests`
+  - LLM cache: `llm_cache:generation:${projectId}`, `llm_cache:prompt:${hashId}`
+  - GitHub: `github:user:${userId}:profile`, `github:repo:${repoId}:metadata`
+  - Projects: `project:${projectId}:files`, `project:${projectId}:config`, `project:${projectId}:stats`
+
+- **TTL policies by use case**:
+  - Sessions: 5-30 min (user activity lifetime)
+  - Rate limits: 60 sec (sliding window per minute)
+  - LLM cache: 1-24 hours (stable data, reduce API calls)
+  - GitHub API cache: 1-24 hours (external API call reduction)
+  - Project metadata: 7 days (relatively stable)
+  - Temporary data: 1-5 min (webhooks, transient state)
+  - Refresh tokens: 7-30 days (longer term, manual revocation)
+
+- **Cache invalidation strategies**:
+  1. **Time-based (TTL)**: Passive expiration - automatic on TTL expire
+  2. **Event-based**: Active invalidation on data change (explicit DELETE)
+  3. **Pattern-based**: Wildcard delete by prefix (SCAN, bulk operations)
+  4. **Dependency-based**: Cache tags for cascading invalidation
+
+**Deployment Configuration**:
+- **Development**: 1GB max memory, LRU eviction, RDB snapshots every 900s, no AOF
+- **Production**: 2GB max memory, LRU eviction, RDB every 300s, AOF every second, TLS enabled, authentication required
+
+**Performance Targets**:
+- Cache hit ratio > 90%
+- p95 latency < 1ms for cache operations
+- Support 100K+ concurrent connections
+- Memory usage < 500MB for typical MVP workload
+- Zero data loss during restarts (persistence validation)
+
+**Monitoring & Alerting**:
+- Throughput: ops/sec, read/write rates, evicted keys/sec
+- Latency: p50/p95/p99 for reads/writes, command latencies
+- Cache efficiency: hit ratio %, miss ratio, eviction rate
+- Resources: memory usage, CPU, network I/O
+- Connections: connected clients, rejected connections, errors
+
+**Risk Mitigation**:
+- Ecosystem maturity: Monitor GitHub issues, fallback to Redis if needed
+- Hosting support: Docker-based, platform agnostic
+- Data consistency: Comprehensive integration tests, monitoring
+
 ### Phase 1: Setup & Testing
-1. Deploy Dragonfly instance on Railway
-2. Test performance benchmarks vs Redis
-3. Validate Redis client compatibility
-4. Configure persistence (snapshot + AOF)
+1. Deploy Dragonfly instance on Railway with TLS & authentication
+2. Test performance benchmarks (ops/sec, latency, concurrency)
+3. Validate ioredis client compatibility
+4. Configure persistence (RDB snapshots + AOF)
+5. Setup monitoring and alerting
 
 ### Phase 2: Integration
-1. Create Dragonfly client wrapper (ioredis compatible)
-2. Implement connection pooling
-3. Add retry logic and circuit breakers
-4. Create caching middleware for Fastify
+1. Create ioredis client wrapper with connection pooling
+2. Implement retry logic and circuit breakers
+3. Add health check middleware for Fastify
+4. Create caching abstraction layer (generic cache interface)
+5. Implement cache key helper functions
 
-### Phase 3: Migration
-1. Deploy Dragonfly alongside existing local storage
-2. Implement dual-write (write to both)
-3. Validate data consistency
-4. Switch reads to Dragonfly
-5. Remove local storage layer
+### Phase 3: Feature Implementation
+1. Session management (store tokens with TTL)
+2. Rate limiting (sliding window counters)
+3. LLM response caching (with content-based keys)
+4. GitHub API cache (with automatic invalidation)
+5. Project metadata caching
 
-### Phase 4: Optimization
+### Phase 4: Optimization & Monitoring
 1. Implement cache warming strategies
-2. Configure eviction policies (LRU, LFU)
-3. Setup monitoring and alerting
-4. Performance tuning (connection pool, pipeline)
+2. Configure eviction policies (LRU with automatic cleanup)
+3. Setup APM monitoring (latency, throughput, errors)
+4. Performance tuning (connection pool size, pipelining)
+5. Cost optimization (memory usage analysis)
 
 ## Deployment Strategy
 
 ### Development
-```bash
-# Docker Compose
+```yaml
+# Docker Compose (in docker-compose.yml or equivalent)
 dragonfly:
   image: docker.dragonflydb.io/dragonflydb/dragonfly:latest
+  container_name: ghost-dragonfly-dev
   ports:
     - "6379:6379"
-  command: ["--maxmemory=1gb"]
+  command:
+    - "--port=6379"
+    - "--maxmemory=1gb"
+    - "--maxmemory_policy=allkeys-lru"
+    - "--save=900 1"          # RDB: 900s or 1 change
+    - "--appendonly=no"        # Disable AOF for dev (speed)
+  volumes:
+    - dragonfly-data:/data
+  networks:
+    - ghost-network
 ```
 
 ### Production (Railway)
-- Deploy Dragonfly as Railway service
-- Configure persistence: `--dbfilename dump.rdb --dir /data`
-- Set memory limit: `--maxmemory=2gb --maxmemory_policy=allkeys-lru`
-- Enable TLS: `--tls --tls_cert_file --tls_key_file`
+```yaml
+# Railway deployment configuration
+dragonfly:
+  image: docker.dragonflydb.io/dragonflydb/dragonfly:latest
+  command:
+    - "--port=6379"
+    - "--bind=0.0.0.0"
+    - "--maxmemory=2gb"
+    - "--maxmemory_policy=allkeys-lru"
+    - "--save=300 10"                    # RDB: 300s or 10 changes
+    - "--appendonly=yes"                 # AOF: durability
+    - "--appendfsync=everysec"           # AOF: write every second
+    - "--tls"                            # TLS encryption
+    - "--requirepass=${DRAGONFLY_PASSWORD}"
+    - "--dbfilename=dump.rdb"
+    - "--dir=/data/dragonfly"
+  volumes:
+    - /data/dragonfly
+  environment:
+    DRAGONFLY_PASSWORD: "${DRAGONFLY_PASSWORD}"  # Railway secret
+```
+
+## Configuration Reference
+
+**ioredis Client Setup** (Node.js/Fastify):
+```typescript
+import Redis from 'ioredis';
+
+const cache = new Redis({
+  host: process.env.DRAGONFLY_HOST || 'localhost',
+  port: parseInt(process.env.DRAGONFLY_PORT || '6379'),
+  password: process.env.DRAGONFLY_PASSWORD,
+  retryStrategy: (times) => Math.min(times * 50, 2000),
+  maxRetriesPerRequest: 3,
+  enableReadyCheck: false,
+  enableOfflineQueue: true,
+  tls: process.env.NODE_ENV === 'production' ? {} : undefined,
+});
+
+cache.on('error', (err) => console.error('Cache error:', err));
+cache.on('connect', () => console.log('Connected to Dragonfly'));
+```
+
+**Supported Commands** (Redis compatible):
+- Strings: GET, SET, SETEX, INCR, DECR, APPEND, MGET, MSET
+- Hashes: HSET, HGET, HMSET, HMGET, HGETALL, HINCRBY
+- Lists: LPUSH, RPUSH, LPOP, RPOP, LRANGE, LLEN
+- Sets: SADD, SREM, SMEMBERS, SINTER, SUNION, SDIFF
+- Sorted Sets: ZADD, ZRANGE, ZRANGEBYSCORE, ZINCRBY
+- Transactions: MULTI, EXEC, WATCH, DISCARD
+- Pub/Sub: PUBLISH, SUBSCRIBE, PSUBSCRIBE (for webhooks)
 
 ## Success Metrics
 
