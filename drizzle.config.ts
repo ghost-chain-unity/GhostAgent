@@ -1,5 +1,5 @@
+/// <reference types="node" />
 import 'dotenv/config';
-// @ts-nocheck - root config file with dev dependencies
 // @ts-expect-error - drizzle-kit is dev dependency
 import type { Config } from 'drizzle-kit';
 
