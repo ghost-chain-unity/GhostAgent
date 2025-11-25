@@ -133,60 +133,77 @@
     - OWASP Top 10 compliance
     - GDPR-ready (data export, deletion)
 
-### 0.2 System Design Documentation ✅ COMPLETED
-- [x] High-Level Architecture
-  - [x] Create system architecture diagram (C4 Level 1-3)
-  - [x] Document component interactions (API services, middleware)
-  - [x] Define service boundaries (frontend, API, database, cache, LLM)
-  - [x] Document data flow (generation flow, GitHub integration flow)
-  - [x] Create sequence diagrams untuk core flows (project generation, GitHub webhooks)
-- [x] API Design
-  - [x] Design RESTful API conventions (v1 versioning, JWT auth)
-  - [x] Document API versioning strategy (path-based v1, backwards compatible)
-  - [x] Create API schema (8 core endpoints documented with request/response)
-  - [x] Document authentication flow (JWT tokens, OAuth)
-  - [x] Design error response format (structured error objects with codes)
-- [x] Database Schema Design
-  - [x] Design entity-relationship diagram (users, projects, files, IPFS, sessions, audit logs)
-  - [x] Document table structures (Drizzle ORM schema with types)
-  - [x] Define migration strategy (Drizzle-kit migrations)
-  - [x] Plan indexing strategy (user lookups, project queries, full-text search)
-  - [x] Document data retention policies (TTL for sessions, audit log archival)
+### 0.2 System Design Documentation 📋 DOCUMENTED / ❌ 40% IMPLEMENTED
+**✅ DOCUMENTED (in docs/adr/0-2-system-design.md):**
+- [x] C4 architecture diagrams (Level 1, 2, 3)
+- [x] Component interactions (API services, middleware)
+- [x] Service boundaries (frontend, API, database, cache, LLM)
+- [x] Data flow diagrams (project generation, GitHub integration)
+- [x] 8 core API endpoints with schema
+- [x] Authentication flow design
+- [x] Database ERD with Drizzle ORM schema
 
-### 0.3 Technology Standards ✅ COMPLETED
-- [x] Code Standards
-  - [x] Define coding conventions (naming, structure) - ESLint config
-  - [x] Document Git workflow (branching, commits) - Trunk-based + conventional commits
-  - [x] Create PR template dan review guidelines - In CONTRIBUTING.md
-  - [x] Define documentation standards - Code comments, ADR references
-- [x] Security Standards
-  - [x] Document security best practices - SECURITY.md with defense-in-depth
-  - [x] Define secrets management strategy - Environment variables via Railway/Vercel
-  - [x] Create security review checklist - OWASP Top 10 compliance matrix
-  - [x] Document OWASP compliance - All 10 items covered with mitigations
-- [x] Performance Standards
-  - [x] Define performance budgets - API <500ms, health <50ms, generation <60s
-  - [x] Document caching strategy - Referenced from ADR-005 (Dragonfly)
-  - [x] Define monitoring metrics - Pino logging + Sentry integration
-  - [x] Create performance testing plan - Vitest (70% coverage) + E2E with Playwright
+**✅ PARTIALLY IMPLEMENTED:**
+- [x] Fastify API server scaffolding (basic structure only)
+- [x] Drizzle ORM schema defined (apps/api/src/db/schema.ts)
+- [ ] Database migrations (not yet generated via drizzle-kit)
+- [ ] All 8 API endpoints (only health endpoint basic)
+- [ ] Request/response validation middleware
+- [ ] Error handling middleware
+- [ ] Authentication middleware (JWT + NextAuth)
 
-### 0.4 Dragonfly Integration Planning ✅ COMPLETED
-- [x] Architecture & design documented in ADR-005 with implementation plan
-- [x] Key naming conventions: domain:entity:id:attribute hierarchy
-- [x] TTL policies: sessions (5min), rate limits (60s), API cache (1-24h), metadata (7d)
-- [x] Cache invalidation: 4 strategies (time-based, event-based, pattern-based, dependency-based)
-- [x] Deployment: Dev (1GB) and Production (2GB) with TLS, AOF persistence
-- [x] Performance: <1ms p95 latency, 100K+ concurrent connections, 90%+ hit ratio
+### 0.3 Technology Standards ✅ 90% IMPLEMENTED
+**✅ COMPLETED & IMPLEMENTED:**
+- [x] ESLint + Prettier configuration (root + per-app)
+- [x] CONTRIBUTING.md with full development guidelines
+- [x] SECURITY.md with OWASP Top 10 compliance matrix
+- [x] Vitest configuration (per-app with 70% coverage goal)
+- [x] Trunk-based development with conventional commits
+- [x] Monorepo structure optimized (per-app configs)
+- [x] Turbo orchestration for root commands
+
+**⚠️ TODO (Remaining 10%):**
+- [ ] Husky pre-commit hooks setup (lint-staged not fully wired)
+- [ ] Playwright E2E configuration
+- [ ] Write initial tests for utilities and API endpoints
+
+### 0.4 Dragonfly Integration Planning 📋 DOCUMENTED / ❌ 0% IMPLEMENTED
+**✅ DOCUMENTED in ADR-005:**
+- [x] Dragonfly architecture (25x faster than Redis, 1.2M-1.5M ops/sec)
+- [x] Key naming conventions (domain:entity:id:attribute)
+- [x] TTL policies (sessions, rate limits, API cache, metadata)
+- [x] 4 cache invalidation strategies
+- [x] Deployment config (Dev 1GB, Prod 2GB, TLS, AOF)
+- [x] Performance targets and monitoring plan
 - **See ADR-005 for complete details**
 
-### 0.5 IPFS Integration Planning ✅ COMPLETED
-- [x] Architecture & design documented in ADR-006 with implementation plan
-- [x] Pinning service: Pinata selected ($20/mo Starter - 1TB, best reliability)
-- [x] Content addressing: Hierarchical CID structure with automatic deduplication
-- [x] Version control: Natural IPFS versioning with PostgreSQL tracking
-- [x] Gateway: Public (MVP) → Dedicated (production) + Cloudflare CDN
-- [x] Storage scaling: <$5/month MVP, 50-70% cheaper than S3 at scale
+**❌ NOT IMPLEMENTED (Phase 1+ task):**
+- [ ] Deploy Dragonfly instance to Railway
+- [ ] Create Node.js client (ioredis or dragonfly-client)
+- [ ] Implement session cache layer
+- [ ] Implement rate limiting cache
+- [ ] Implement API response caching
+- [ ] Implement cache invalidation handlers
+
+### 0.5 IPFS Integration Planning 📋 DOCUMENTED / ❌ 0% IMPLEMENTED
+**✅ DOCUMENTED in ADR-006:**
+- [x] IPFS architecture (Kubo + Pinata + public/dedicated gateways)
+- [x] Pinning service selected (Pinata - $20/mo, best DX + reliability)
+- [x] Content addressing strategy (CID v1, SHA2-256, deduplication)
+- [x] Version control design (PostgreSQL tracking + natural IPFS versioning)
+- [x] Gateway strategy (MVP public → Prod dedicated + CDN)
+- [x] Cost analysis (50-70% cheaper than S3, <$5/month MVP)
 - **See ADR-006 for complete details**
+
+**❌ NOT IMPLEMENTED (Phase 1+ task):**
+- [ ] Deploy Kubo node to Railway (or Docker)
+- [ ] Setup Pinata account and API keys
+- [ ] Create ipfs-http-client integration
+- [ ] Implement project upload handler
+- [ ] Implement project download handler
+- [ ] Setup Pinata webhook for pinning status
+- [ ] Implement CID metadata storage (PostgreSQL)
+- [ ] Create versioning system
 
 ### 0.6 Frontend Design System Setup (ADR-010) 📋 PLANNING IN PROGRESS
 - [x] Research & Planning
