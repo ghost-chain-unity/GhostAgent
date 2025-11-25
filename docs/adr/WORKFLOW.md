@@ -236,6 +236,27 @@ If you're unsure whether something needs an ADR:
 
 ---
 
+## Phase Documentation vs ADRs
+
+### When to Create Phase Documentation
+Phase documentation summarizes work completed during a phase and references related ADRs:
+- Use for documenting system designs, architecture details, workflows
+- Name as `0-X-description.md` for Phase 0.X deliverables
+- Include in ADR README under "Phase Documentation" section
+- Link to related ADRs for decision context
+
+### Example: Phase 0.2 System Design
+```markdown
+# 0-2-system-design.md
+Comprehensive system design documentation including:
+- C4 architecture diagrams (referencing ADR-001, ADR-009)
+- Complete API specification (referencing ADR-003, ADR-004)
+- Database schema (referencing ADR-004)
+- Data flow diagrams (referencing all infrastructure ADRs)
+```
+
+---
+
 ## References
 
 - [MADR (Markdown ADR)](https://adr.github.io/madr/)

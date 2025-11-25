@@ -149,12 +149,19 @@ All major architectural decisions are documented in `/docs/adr/`:
   - Architecture decisions for all major components
   - Design strategy: Glassmorphism + Neobrutalism hybrid
   - Technology choices: Dragonfly, IPFS, Vitest, etc.
+- **Phase 0.2**: System Design Documentation Complete ✅
+  - C4 architecture diagrams (Level 1, 2, 3)
+  - Complete API specification (8 endpoints with examples)
+  - Database ERD with Drizzle ORM schema
+  - Data flow diagrams (project generation, GitHub integration)
+  - Production deployment architecture (Railway + Vercel)
+  - See `docs/adr/0-2-system-design.md`
 
-### 🔜 Next: Phase 0.2 - System Design Documentation
-- Create architecture diagrams (C4 model, data flow)
-- Design API schema (OpenAPI/Swagger)
-- Create database ERD (entity-relationship diagram)
-- Document core flows and interactions
+### 🔜 Next: Phase 0.3 - Technology Standards
+- Code style guide (ESLint + Prettier config)
+- Git workflow (trunk-based development)
+- PR review checklist
+- Secrets management strategy
 
 ### 📋 Current Limitations
 - Only the frontend (Next.js Studio) is configured to run in the Replit workflow

@@ -42,11 +42,24 @@ An Architecture Decision Record (ADR) captures an important architectural decisi
 
 ---
 
+## Phase Documentation
+
+### Phase 0.2: System Design Documentation
+- ✅ [System Design Documentation](./0-2-system-design.md) - Complete architecture, API design, and database schema
+  - C4 architecture diagrams (context, container, component levels)
+  - Complete API specification (8 endpoints with request/response examples)
+  - Database ERD and Drizzle ORM schema
+  - Data flow diagrams for project generation and GitHub integration
+  - Production deployment architecture (Railway + Vercel)
+
+---
+
 ## Summary
 
 **Total ADRs**: 13  
 **Accepted**: 12  
 **Proposed**: 1 (ADR-008 pending TGI implementation)
+**Phase Documentation**: 1 (Phase 0.2 System Design complete)
 
 ## Creating a New ADR
 
