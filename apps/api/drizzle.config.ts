@@ -8,6 +8,6 @@ const config: Config = {
   dbCredentials: {
     connectionString: (process.env.DATABASE_URL ?? 'postgresql://localhost/ghost_agent') as string,
   },
-};
+} satisfies Config;
 
 export default config;
