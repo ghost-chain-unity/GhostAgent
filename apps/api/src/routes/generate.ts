@@ -1,28 +1,15 @@
 import { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
 // @ts-expect-error - uuid has no type declarations
 import { v4 as uuidv4 } from 'uuid';
-import { z } from 'zod';
 import { getDb } from '../db/index.js';
 import { projects, projectFiles } from '../db/schema.js';
 import type { GenerateRequest, GenerateResponse } from '../types/index.js';
-
-const GenerateSchema = z.object({
-  prompt: z.string().min(5),
-  language: z.string(),
-  template: z.string().optional(),
-  model: z.enum(['auto', 'deepseek-33b', 'qwen-32b', 'starcoder-7b']).optional(),
-  advanced: z.object({
-    maxTokens: z.number().optional(),
-    temperature: z.number().optional(),
-    includeTests: z.boolean().optional(),
-    includeREADME: z.boolean().optional(),
-  }).optional(),
-});
+import { GenerateSchema, type GenerateInput } from '../types/validation.js';
 
 export async function generateRoutes(app: FastifyInstance) {
-  app.post<{ Body: GenerateRequest }>(
+  app.post<{ Body: GenerateInput }>(
     '/api/v1/generate',
-    async (request: FastifyRequest<{ Body: GenerateRequest }>, reply: FastifyReply) => {
+    async (request: FastifyRequest<{ Body: GenerateInput }>, reply: FastifyReply) => {
       try {
         // Validate request
         const validated = GenerateSchema.parse(request.body);
