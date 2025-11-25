@@ -1,13 +1,11 @@
 import 'dotenv/config';
-import type { Config } from 'drizzle-kit';
+import { defineConfig } from 'drizzle-kit';
 
-const config: Config = {
+export default defineConfig({
   schema: './src/db/schema.ts',
   out: './src/db/migrations',
-  driver: 'pg',
+  dialect: 'postgresql',
   dbCredentials: {
-    connectionString: (process.env.DATABASE_URL ?? 'postgresql://localhost/ghost_agent') as string,
+    url: process.env.DATABASE_URL ?? 'postgresql://localhost/ghost_agent',
   },
-} satisfies Config;
-
-export default config;
+});

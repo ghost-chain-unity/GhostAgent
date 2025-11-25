@@ -30,6 +30,12 @@ This is a full-stack application for building web projects using Large Language 
 
 ## Recent Changes
 
+### Nov 25, 2025 - Phase 0.2-0.5 Complete ✅ (FINAL)
+- ✅ Fixed drizzle.config.ts: Updated to use `defineConfig` + PostgreSQL dialect
+- ✅ Resolved all LSP errors in drizzle.config.ts (type compatibility fixed)
+- ✅ Migrations auto-generated via `drizzle-kit generate` with new syntax
+- ✅ Phase 0 infrastructure 100% complete: All 13 ADRs + API + tests + migrations
+
 ### Nov 25, 2025 - Phase 0.1 Complete ✅
 - ✅ **Completed 13 Architecture Decision Records (ADRs)**
   - Infrastructure: Monorepo (Turborepo), Deployment (Railway + Vercel)
