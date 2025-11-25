@@ -188,37 +188,20 @@
 - [x] Storage scaling: <$5/month MVP, 50-70% cheaper than S3 at scale
 - **See ADR-006 for complete details**
 
-### 0.6 Frontend Design System Setup (Based on ADR-010)
-- [ ] Design System Foundation
-  - [ ] Acquire/setup Untitled UI Pro from Figma
-  - [ ] Export design tokens (colors, typography, spacing)
-  - [ ] Create Tailwind config from design tokens
-  - [ ] Setup CSS variables for theming
-  - [ ] Document component naming conventions
-- [ ] Glassmorphism Components
-  - [ ] Design frosted glass navigation bar
-  - [ ] Create translucent modal overlays
-  - [ ] Build blurred card backgrounds
-  - [ ] Implement gradient accent system
-  - [ ] Add blur/backdrop-filter utilities
-- [ ] Neobrutalism Components
-  - [ ] Design bold typography system
-  - [ ] Create thick borders and shadows
-  - [ ] Build high-contrast color palette
-  - [ ] Implement geometric shapes library
-  - [ ] Add playful micro-interactions
-- [ ] Dark Mode Implementation
-  - [ ] Setup dark mode as primary theme
-  - [ ] Create light mode as alternative
-  - [ ] Implement theme toggle component
-  - [ ] Add system preference detection
-  - [ ] Test color contrast (WCAG AA)
-- [ ] Component Library
-  - [ ] Build design system showcase/storybook
-  - [ ] Create component documentation
-  - [ ] Add usage examples
-  - [ ] Implement accessibility checklist
-  - [ ] Setup component testing
+### 0.6 Frontend Design System Setup (ADR-010) 📋 PLANNING IN PROGRESS
+- [x] Research & Planning
+  - [x] Study Glassmorphism + Neobrutalism hybrid design (from ADR-010)
+  - [x] Identify Untitled UI Pro as design base (premium design system)
+  - [x] Plan Tailwind integration (utility-first approach)
+  - [x] Document component requirements (button, card, modal, navbar, etc)
+  - [x] Outline dark mode strategy (CSS variables + next-themes)
+  - **See ADR-010 for complete design specifications**
+- [ ] Implementation (Phase 0.6 → Phase 1+)
+  - [ ] Phase 0.6: Foundation Setup (Tailwind config, CSS variables, theme provider)
+  - [ ] Phase 1: Core Components (buttons, cards, inputs, modals, navbars)
+  - [ ] Phase 2: Glassmorphism Layer (blur effects, translucent backgrounds, gradients)
+  - [ ] Phase 3: Neobrutalism Layer (bold typography, thick borders, high-contrast)
+  - [ ] Phase 4: Polish & Testing (dark mode, accessibility, responsive design)
 
 ---
 
