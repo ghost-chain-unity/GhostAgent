@@ -43,9 +43,9 @@ IPFS provides:
 - **Web3 ready**: Native integration with blockchain if needed
 
 We will use a **hybrid approach**:
-- **Pinning Service**: Pinata/Web3.Storage/Filebase for reliable persistence
-- **IPFS Gateway**: Public/private gateway with CDN for fast retrieval
-- **Metadata Storage**: PostgreSQL for CID-to-project mapping
+- **Pinning Service**: **Pinata** for reliable persistence (selected for best reliability + DX in MVP phase)
+- **IPFS Gateway**: Pinata public/dedicated gateway with Cloudflare CDN for fast retrieval
+- **Metadata Storage**: PostgreSQL for CID-to-project mapping and version history
 
 ## Consequences
 
@@ -69,9 +69,9 @@ We will use a **hybrid approach**:
 
 ### Neutral
 - Need to maintain CID-to-metadata mapping in PostgreSQL
-- Requires IPFS gateway setup (can use public or private)
-- Need pinning service account (Pinata/Web3.Storage/Filebase)
-- May need CDN in front of IPFS gateway for performance
+- Requires Kubo IPFS node deployment (Docker)
+- Requires Pinata account and API keys (production pinning)
+- Requires CDN setup in front of IPFS gateway for performance (Cloudflare recommended)
 
 ## Alternatives Considered
 
@@ -184,10 +184,10 @@ We will use a **hybrid approach**:
   - Future: Custom domain with Cloudflare CDN for speed
   
 - **Pinning strategy**:
-  - Automatic pinning to Pinata on upload
-  - Redundancy: Single Pinata sufficient for MVP (multiple internal nodes)
-  - Future: Multi-provider (Pinata + Web3.Storage) for HA
-  - Garbage collection: Unpin on project deletion
+  - Automatic pinning to Pinata on upload (after Kubo verifies CID)
+  - Redundancy: Single Pinata sufficient for MVP (Pinata has multiple internal nodes for HA)
+  - Future: Multi-provider (Pinata + Web3.Storage + Filebase) for Phase 2+ redundancy
+  - Garbage collection: Unpin on project deletion (immediate cost savings)
   
 - **Error handling & retry**:
   - Exponential backoff for pinning requests
@@ -239,17 +239,19 @@ We will use a **hybrid approach**:
 - **Cons**: Higher cost vs alternatives
 - **Decision rationale**: Reliability > cost for MVP phase
 
-### Web3.Storage
+### Web3.Storage (Alternative for future)
 - **Pricing**: Free tier (1TB), then $0.15/GB/month
 - **Pros**: Protocol Labs (IPFS creators), generous free tier
-- **Cons**: Newer service, less mature
+- **Cons**: Newer service, less battle-tested for production
+- **Decision**: Deferred to Phase 2 for multi-provider redundancy
 
-### Filebase
+### Filebase (Alternative for future)
 - **Pricing**: $5.99/month (100GB/mo)
 - **Pros**: S3-compatible API, cheaper than Pinata
-- **Cons**: Less IPFS-native features
+- **Cons**: Less IPFS-native, less DX compared to Pinata
+- **Decision**: Deferred to Phase 2 for cost optimization phase
 
-**Future options**: Multi-provider strategy (Pinata + Web3.Storage) for Phase 2+ redundancy
+**Future Roadmap**: Phase 2+ multi-provider strategy (Pinata primary + Web3.Storage secondary + Filebase tertiary) for geographic redundancy and cost optimization
 
 ## Implementation Plan
 
