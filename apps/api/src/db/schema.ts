@@ -1,5 +1,5 @@
 import { pgTable, uuid, varchar, text, timestamp, boolean, json, integer, bigint } from 'drizzle-orm/pg-core';
-import { relations, type InferSelectModel } from 'drizzle-orm';
+import { relations } from 'drizzle-orm';
 
 export const users = pgTable('users', {
   id: uuid('id').primaryKey().defaultRandom(),

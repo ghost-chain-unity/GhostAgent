@@ -6,6 +6,6 @@ export default {
   out: './apps/api/src/db/migrations',
   driver: 'pg',
   dbCredentials: {
-    connectionString: process.env.DATABASE_URL || 'postgresql://localhost/ghost_agent',
+    connectionString: process.env.DATABASE_URL ?? 'postgresql://localhost/ghost_agent',
   },
 } satisfies Config;

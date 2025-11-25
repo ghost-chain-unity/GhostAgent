@@ -2,7 +2,7 @@ import { drizzle } from 'drizzle-orm/postgres-js';
 import postgres from 'postgres';
 import * as schema from './schema.js';
 
-let db: ReturnType<typeof drizzle>;
+let db: any;
 
 export function initializeDb(connectionString: string) {
   const client = postgres(connectionString);

@@ -9,9 +9,9 @@ import { projectRoutes } from './routes/projects.js';
 import { generateRoutes } from './routes/generate.js';
 import { modelRoutes } from './routes/models.js';
 
-const PORT = parseInt(process.env.PORT || '3001');
-const HOST = process.env.HOST || '127.0.0.1';
-const DATABASE_URL = process.env.DATABASE_URL || 'postgresql://localhost/ghost_agent';
+const PORT = parseInt(process.env.PORT ?? '3001');
+const HOST = process.env.HOST ?? '127.0.0.1';
+const DATABASE_URL = process.env.DATABASE_URL ?? 'postgresql://localhost/ghost_agent';
 
 async function start() {
   const app = Fastify({ requestIdLogLabel: 'reqId', disableRequestLogging: false });
