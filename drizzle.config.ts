@@ -1,7 +1,5 @@
 /// <reference types="node" />
 import 'dotenv/config';
-// @ts-expect-error - drizzle-kit is dev dependency
-import type { Config } from 'drizzle-kit';
 
 const config = {
   schema: './apps/api/src/db/schema.ts',

@@ -1,6 +1,4 @@
-import { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
-// @ts-expect-error - uuid has no type declarations
-import { v4 as uuidv4 } from 'uuid';
+import { FastifyInstance } from 'fastify';
 import { eq, desc } from 'drizzle-orm';
 import { getDb } from '../db/index.js';
 import { projects, projectFiles } from '../db/schema.js';
@@ -16,7 +14,7 @@ export async function projectRoutes(app: FastifyInstance) {
   // List projects
   app.get<{ Querystring: ListProjectsQuery }>(
     '/api/v1/projects',
-    async (request, reply) => {
+    async (request, _reply) => {
       const db = getDb();
       const limit = Math.min(parseInt(request.query.limit || '10'), 100);
       const offset = parseInt(request.query.offset || '0');

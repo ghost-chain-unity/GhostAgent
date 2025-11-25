@@ -1,7 +1,7 @@
 import { FastifyInstance } from 'fastify';
 
 export async function modelRoutes(app: FastifyInstance) {
-  app.get('/api/v1/models', async (request, reply) => {
+  app.get('/api/v1/models', async (_request, _reply) => {
     return {
       models: [
         {
