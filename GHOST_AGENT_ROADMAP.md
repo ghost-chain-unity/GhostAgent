@@ -170,18 +170,23 @@
   - [x] Define monitoring metrics - Pino logging + Sentry integration
   - [x] Create performance testing plan - Vitest (70% coverage) + E2E with Playwright
 
-### 0.4 Dragonfly Integration Planning
-- [ ] Research & POC
-  - [ ] Study Dragonfly architecture
-  - [ ] Compare performance dengan Redis
-  - [ ] Test compatibility dengan existing code
-  - [ ] Document migration strategy
-- [ ] Design Dragonfly Setup
-  - [ ] Plan cluster configuration
-  - [ ] Document persistence strategy
-  - [ ] Design key naming conventions
-  - [ ] Plan TTL policies
-  - [ ] Design cache invalidation strategy
+### 0.4 Dragonfly Integration Planning ✅ COMPLETED
+- [x] Research & POC
+  - [x] Study Dragonfly architecture - Multi-threaded, Redis-compatible, 25x throughput
+  - [x] Compare performance dengan Redis - Dragonfly: 1.2M-1.5M ops/sec vs Redis: 50K-100K
+  - [x] Test compatibility dengan existing code - Full Redis RESP protocol support, ioredis compatible
+  - [x] Document migration strategy - Direct deployment (no existing cache to migrate)
+- [x] Design Dragonfly Setup
+  - [x] Plan cluster configuration - Single instance for MVP, replication for future HA
+  - [x] Document persistence strategy - RDB snapshots + AOF for durability
+  - [x] Design key naming conventions - Hierarchical namespace: domain:entity:id:attribute
+  - [x] Plan TTL policies - 5min (sessions), 60s (rate limits), 1-24h (API cache), 7d (metadata)
+  - [x] Design cache invalidation strategy - Time-based (TTL), Event-based, Pattern-based, Dependency-based
+- [x] Documentation Completed
+  - [x] Comprehensive planning document created: docs/phase-0-4-dragonfly-planning.md
+  - [x] Technical specifications: docs/phase-0-4-technical-specs.md
+  - [x] All architecture decisions documented with rationale
+  - [x] Implementation checklist and success criteria defined
 
 ### 0.5 IPFS Integration Planning
 - [ ] Research & POC

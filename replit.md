@@ -187,10 +187,21 @@ All major architectural decisions are documented in `/docs/adr/`:
 - Database migrations with Drizzle-kit
 - Running tests with Vitest + Playwright E2E setup
 
+### ✅ Phase 0.4 Complete - Dragonfly Integration Planning
+- ✅ Comprehensive planning document: `docs/phase-0-4-dragonfly-planning.md` (50KB+)
+- ✅ Technical specifications: `docs/phase-0-4-technical-specs.md`
+- ✅ Architecture study: Multi-threaded design, 25x throughput vs Redis
+- ✅ Key naming conventions: Hierarchical namespace (domain:entity:id:attribute)
+- ✅ TTL policies: Configured for sessions (5min), rate limits (60s), API cache (1-24h), metadata (7d)
+- ✅ Cache invalidation: 4 strategies (time-based, event-based, pattern-based, dependency-based)
+- ✅ Deployment config: Dev (1GB) and Production (2GB) with persistence (RDB + AOF)
+- ✅ Performance targets: <1ms p95 latency, 100K+ concurrent connections, 90%+ hit ratio
+- ✅ Monitoring & alerting: Comprehensive metrics and alert thresholds defined
+- ✅ Security: TLS, authentication, data isolation, and compliance specifications
+
 ### 📋 Current Limitations
 - Only the frontend (Next.js Studio) is configured to run in the Replit workflow
 - The backend API (Fastify) needs to be deployed separately or run in a different session
-- LLM integration requires external TGI service (not included in basic setup)
+- Dragonfly, IPFS, and LLM integration planned for Phase 1-2 implementation
 - GitHub OAuth requires setting up GitHub OAuth App credentials
-- Dragonfly and IPFS not yet implemented (planned for Phase 2)
 - Frontend design system (Glassmorphism + Neobrutalism) not yet implemented (Phase 0.6)
