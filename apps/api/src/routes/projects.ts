@@ -1,6 +1,5 @@
-import type { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
-import type { SQL } from 'drizzle-orm';
 import { eq, desc } from 'drizzle-orm';
+import type { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
 import { getDb } from '../db/index.js';
 import { projects, projectFiles } from '../db/schema.js';
 

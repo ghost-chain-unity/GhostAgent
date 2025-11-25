@@ -1,4 +1,5 @@
-import type { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
+import type { FastifyInstance } from 'fastify';
+import type { FastifyRequest, FastifyReply } from 'fastify';
 
 export async function healthRoutes(app: FastifyInstance) {
   app.get('/health', async (_request: FastifyRequest, _reply: FastifyReply) => {
