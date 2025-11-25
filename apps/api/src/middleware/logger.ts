@@ -16,5 +16,5 @@ export function createLogger(): Logger {
 }
 
 export async function setupLogger(app: FastifyInstance, logger: Logger) {
-  app.log = logger;
+  app.log = logger as any;
 }
