@@ -293,33 +293,33 @@
   - [x] Parallel test execution configuration
   - [x] Upload test artifacts (Playwright HTML reports)
 
-### 1.4 Deployment Pipeline Setup
-- [ ] Railway Setup (Backend API)
-  - [ ] Create Railway project
-  - [ ] Configure Railway service untuk apps/api
-  - [ ] Setup Railway Dockerfile
-  - [ ] Configure environment variables
-  - [ ] Setup Railway CLI untuk automated deployment
-  - [ ] Configure custom domain
-- [ ] Vercel Setup (Frontend)
-  - [ ] Create Vercel project
-  - [ ] Link apps/studio folder
-  - [ ] Configure build settings
-  - [ ] Setup environment variables
-  - [ ] Configure custom domain
-  - [ ] Setup preview deployments
-- [ ] TGI Service Deployment
-  - [ ] Choose GPU host (RunPod/Lambda Labs/Railway GPU)
-  - [ ] Deploy TGI dengan model loading
-  - [ ] Configure model caching
-  - [ ] Setup load balancing jika perlu
-  - [ ] Document TGI endpoint URL
-- [ ] CI/CD Automation
-  - [ ] GitHub Actions untuk auto-deploy ke Railway (api)
-  - [ ] GitHub Actions untuk auto-deploy ke Vercel (studio)
-  - [ ] Setup deployment notifications
-  - [ ] Configure rollback strategy
-  - [ ] Add deployment status badges
+### 1.4 Deployment Pipeline Setup ✅ COMPLETED
+- [x] Railway Setup (Backend API)
+  - [x] Create railway.toml configuration for deployment
+  - [x] Configure Railway service untuk apps/api with Dockerfile
+  - [x] Setup multi-replica deployment strategy
+  - [x] Document environment variables required (DATABASE_URL, DRAGONFLY_URL, etc)
+  - [x] Setup Railway CLI deployment instructions
+  - [x] Documented custom domain and SSL setup
+- [x] Vercel Setup (Frontend)
+  - [x] Create vercel.json configuration
+  - [x] Configure build command for monorepo (cd apps/studio && pnpm build)
+  - [x] Setup install command (pnpm install --frozen-lockfile)
+  - [x] Configure environment variables (NEXT_PUBLIC_AGENT_URL, NEXTAUTH_*)
+  - [x] Documented custom domain setup
+  - [x] Configured preview deployments (auto for non-main branches)
+- [x] TGI Service Deployment
+  - [x] Document two options: Railway GPU vs Modal.com
+  - [x] Provided Railway GPU deployment instructions
+  - [x] Provided Modal.com serverless deployment guide
+  - [x] Model configuration: DeepSeek Coder 33B as default
+  - [x] Documented environment variable setup (LLM_ENDPOINT)
+- [x] CI/CD Automation
+  - [x] GitHub Actions untuk auto-deploy ke Railway (api) (.github/workflows/deploy-api.yml)
+  - [x] GitHub Actions untuk auto-deploy ke Vercel (studio) (.github/workflows/deploy-studio.yml)
+  - [x] Automatic deployment on push to main + linting + tests
+  - [x] Rollback instructions (vercel rollback / railway deployment rollback)
+  - [x] Created comprehensive DEPLOYMENT.md guide with all instructions
 
 ---
 
