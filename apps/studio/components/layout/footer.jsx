@@ -77,7 +77,7 @@ FooterBrandText.displayName = 'FooterBrandText';
 const FooterTitle = React.forwardRef(({ className, children, ...props }, ref) => (
   <h3
     ref={ref}
-    className={cn('font-heading font-bold text-white dark:text-white text-lg uppercase tracking-tight mb-1', className)}
+    className={cn('font-heading font-bold text-black dark:text-white text-lg uppercase tracking-tight mb-1', className)}
     {...props}
   >
     {children}
@@ -88,7 +88,7 @@ FooterTitle.displayName = 'FooterTitle';
 const FooterText = React.forwardRef(({ className, children, ...props }, ref) => (
   <p
     ref={ref}
-    className={cn('text-sm text-white/80 dark:text-white/80', className)}
+    className={cn('text-sm text-black/70 dark:text-white/80', className)}
     {...props}
   >
     {children}
@@ -100,7 +100,7 @@ const FooterLink = React.forwardRef(({ className, children, ...props }, ref) => 
   <a
     ref={ref}
     className={cn(
-      'block text-sm text-white/70 dark:text-white/70 hover:text-white dark:hover:text-white transition-all hover:translate-x-1 hover:translate-y-1',
+      'block text-sm text-black/60 dark:text-white/70 hover:text-black dark:hover:text-white transition-all hover:translate-x-1 hover:translate-y-1',
       className
     )}
     {...props}
@@ -135,7 +135,7 @@ FooterBottom.displayName = 'FooterBottom';
 const FooterCopyright = React.forwardRef(({ className, children, ...props }, ref) => (
   <p
     ref={ref}
-    className={cn('text-xs text-white/60 dark:text-white/60', className)}
+    className={cn('text-xs text-black/50 dark:text-white/60', className)}
     {...props}
   >
     {children}
