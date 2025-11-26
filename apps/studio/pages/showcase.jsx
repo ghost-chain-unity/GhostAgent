@@ -192,13 +192,15 @@ export default function ShowcasePage() {
           <p className="text-muted-foreground mb-6">Tabbed content interface</p>
           
           <Card>
-            <CardContent className="pt-6">
+            <CardContent className="pt-6 overflow-hidden">
               <Tabs defaultValue="overview" className="w-full">
-                <TabsList>
-                  <TabsTrigger value="overview">Overview</TabsTrigger>
-                  <TabsTrigger value="documentation">Documentation</TabsTrigger>
-                  <TabsTrigger value="examples">Examples</TabsTrigger>
-                </TabsList>
+                <div className="overflow-x-auto">
+                  <TabsList>
+                    <TabsTrigger value="overview">Overview</TabsTrigger>
+                    <TabsTrigger value="documentation">Documentation</TabsTrigger>
+                    <TabsTrigger value="examples">Examples</TabsTrigger>
+                  </TabsList>
+                </div>
                 <TabsContent value="overview" className="mt-6">
                   <p>Welcome to the component overview. Here you can see all available components and their variants.</p>
                 </TabsContent>

@@ -107,13 +107,13 @@ const CodeBlock = React.forwardRef(
               };
               
               return (
-                <div key={i} className="flex items-start">
+                <div key={i} className="flex">
                   {showLineNumbers && (
-                    <span className="mr-4 inline-block w-8 select-none text-right text-muted-foreground">
+                    <span className="inline-block w-12 flex-shrink-0 select-none text-right text-muted-foreground pr-3">
                       {i + 1}
                     </span>
                   )}
-                  <span>
+                  <span className="flex-1">
                     {tokens.map((token, j) => 
                       colors[token.type] ? (
                         <span key={j} style={{ color: colors[token.type], fontWeight: token.type === 'keyword' || token.type === 'function' ? 500 : 'normal' }}>
