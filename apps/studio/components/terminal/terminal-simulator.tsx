@@ -5,6 +5,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useTerminalTypewriter, type TerminalLineConfig } from '@/hooks/useTerminalTypewriter';
+import { Button } from '@/components/ui/button';
 
 export interface TerminalSimulatorProps {
   lines: TerminalLineConfig[];
@@ -71,12 +72,14 @@ export function TerminalSimulator({
         {/* Button inside terminal */}
         {animationDone && (
           <div className="mt-6 pt-4 border-t border-brutal-yellow/20">
-            <button
+            <Button
+              variant="brutal"
+              size="lg"
               onClick={onButtonClick}
-              className="w-full px-4 py-3 bg-brutal-yellow text-black font-black rounded-none border-2 border-black hover:shadow-brutal-lg transition-all duration-300 hover:scale-105 shadow-brutal-sm"
+              className="w-full"
             >
-              🚀 {isLoggedIn ? 'BUILD NOW' : 'START BUILD'}
-            </button>
+              {isLoggedIn ? 'BUILD NOW' : 'START BUILD'}
+            </Button>
           </div>
         )}
       </div>
