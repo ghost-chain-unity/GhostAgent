@@ -3,17 +3,20 @@ import React from 'react';
 /**
  * Premium SVG Hologram Logo for Ghost Agent
  * 
- * INSPIRED BY: Snapchat minimalist style + modern tech aesthetic
+ * INSPIRATION: Perplexity AI minimal aesthetic + premium ethereal concept
  * 
  * CONCEPTUAL DESIGN:
- * - CLEAN GEOMETRIC GHOST: Modern, minimalist sheet-like silhouette
- * - BOLD EYES: Intelligent, aware, ready to generate code
- * - FLOWING OUTLINE: Premium, ethereal, holographic appearance
- * - NEON HOLOGRAM: Multi-colored gradient layers create tech elegance
+ * - ROTATING GEOMETRIC LENS: Represents an intelligent agent "watching", scanning code
+ * - HEXAGONAL STRUCTURE: Tech/AI/network concept (not ghost, but ethereal presence)
+ * - LAYERED TRANSPARENCY: Dimensional depth, invisible yet present
+ * - NEGATIVE SPACE: The actual shape suggests presence through absence
  * 
- * MEANING: 
- * "A sophisticated AI agent (ghost) that watches your code needs
- *  and manifests solutions with intelligence and precision"
+ * MEANING:
+ * "A sophisticated AI agent that observes and understands your code
+ *  with intelligent precision and ethereal presence"
+ * 
+ * STYLE: Minimalist geometric + holographic neon gradient
+ * INSPIRATION: Perplexity AI, Linear, Anthropic (invisible intelligence brands)
  */
 export const HologramLogo = ({ className = 'h-5 w-5' }) => {
   return (
@@ -24,88 +27,126 @@ export const HologramLogo = ({ className = 'h-5 w-5' }) => {
       xmlns="http://www.w3.org/2000/svg"
     >
       <defs>
-        {/* Primary gradients for ghost body */}
-        <linearGradient id="ghost-primary" x1="0%" y1="0%" x2="100%" y2="100%">
+        {/* Holographic gradients */}
+        <linearGradient id="lens-primary" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#7C3AED" />
-          <stop offset="100%" stopColor="#DB2777" />
+          <stop offset="50%" stopColor="#DB2777" />
+          <stop offset="100%" stopColor="#0891B2" />
         </linearGradient>
 
-        <linearGradient id="ghost-accent" x1="100%" y1="0%" x2="0%" y2="100%">
+        <linearGradient id="lens-accent" x1="100%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" stopColor="#0891B2" />
           <stop offset="100%" stopColor="#06B6D4" />
         </linearGradient>
 
-        {/* Holographic glow */}
-        <filter id="hologram-glow">
-          <feGaussianBlur stdDeviation="1.2" result="coloredBlur" />
+        {/* Glow effects */}
+        <filter id="core-glow">
+          <feGaussianBlur stdDeviation="1.5" result="coloredBlur" />
           <feMerge>
             <feMergeNode in="coloredBlur" />
             <feMergeNode in="SourceGraphic" />
           </feMerge>
         </filter>
 
-        <filter id="sharp-glow">
+        <filter id="subtle-glow">
           <feGaussianBlur stdDeviation="0.8" result="coloredBlur" />
           <feMerge>
             <feMergeNode in="coloredBlur" />
             <feMergeNode in="SourceGraphic" />
           </feMerge>
         </filter>
+
+        {/* Animation for rotating effect */}
+        <style>
+          {`
+            @keyframes rotate {
+              from { transform: rotate(0deg); }
+              to { transform: rotate(360deg); }
+            }
+            .rotating-logo {
+              animation: rotate 20s linear infinite;
+              transform-origin: center;
+              opacity: 0.8;
+            }
+            .rotating-logo:hover {
+              animation: rotate 8s linear infinite;
+              opacity: 1;
+            }
+          `}
+        </style>
       </defs>
 
-      {/* HOLOGRAPHIC AURA - Outer layers for dimensional depth */}
-      <circle cx="50" cy="50" r="48" stroke="url(#ghost-accent)" strokeWidth="0.6" opacity="0.15" />
-      <circle cx="50" cy="50" r="45" stroke="url(#ghost-primary)" strokeWidth="0.6" opacity="0.2" />
+      {/* OUTER HOLOGRAPHIC RING - Dimensional aura */}
+      <circle
+        cx="50"
+        cy="50"
+        r="48"
+        stroke="url(#lens-accent)"
+        strokeWidth="0.5"
+        opacity="0.15"
+      />
 
-      {/* MAIN GHOST BODY - Clean geometric sheet shape */}
-      <g filter="url(#hologram-glow)">
-        {/* Ghost silhouette - rounded square with wavy tail */}
-        <path
-          d="M 35 28 L 65 28 Q 68 28 68 31 L 68 48 Q 68 52 65 54 L 60 58 L 62 62 Q 62 65 60 65 L 58 65 Q 56 65 55 62 L 52 58 L 50 58 L 48 58 L 45 62 Q 44 65 42 65 L 40 65 Q 38 65 38 62 L 40 58 L 35 54 Q 32 52 32 48 L 32 31 Q 32 28 35 28 Z"
-          fill="url(#ghost-primary)"
-          opacity="0.9"
+      {/* ROTATING HEXAGON LENS - Main element (invisible agent concept) */}
+      <g className="rotating-logo" filter="url(#core-glow)">
+        {/* Hexagon outer ring */}
+        <polygon
+          points="50,18 75,32 75,60 50,74 25,60 25,32"
+          fill="none"
+          stroke="url(#lens-primary)"
+          strokeWidth="1.2"
+          opacity="0.8"
         />
 
-        {/* LEFT EYE - Expressive, intelligent */}
-        <circle cx="42" cy="38" r="2.8" fill="#FACC15" opacity="0.95" />
-
-        {/* RIGHT EYE - Matching expression */}
-        <circle cx="58" cy="38" r="2.8" fill="#FACC15" opacity="0.95" />
-
-        {/* PUPIL/CORE - Cyan accent for depth */}
-        <circle cx="42" cy="38" r="1.2" fill="url(#ghost-accent)" opacity="0.8" />
-        <circle cx="58" cy="38" r="1.2" fill="url(#ghost-accent)" opacity="0.8" />
-
-        {/* SMILE ACCENT - Subtle code-like marking */}
-        <path
-          d="M 44 48 Q 50 50 56 48"
-          stroke="url(#ghost-accent)"
-          strokeWidth="0.9"
-          opacity="0.6"
-          strokeLinecap="round"
+        {/* Hexagon inner structure - negative space */}
+        <polygon
+          points="50,28 68,37 68,55 50,64 32,55 32,37"
+          fill="none"
+          stroke="url(#lens-accent)"
+          strokeWidth="0.8"
+          opacity="0.5"
         />
+
+        {/* Central core - the "eye" watching code */}
+        <circle cx="50" cy="46" r="4.5" fill="url(#lens-primary)" opacity="0.7" />
+        <circle cx="50" cy="46" r="2.5" fill="#FACC15" opacity="0.9" />
       </g>
 
-      {/* HOLOGRAPHIC OUTLINE - Accent layer for premium look */}
-      <g filter="url(#sharp-glow)">
-        {/* Ghost outline in cyan for dimensional effect */}
-        <path
-          d="M 35 28 L 65 28 Q 68 28 68 31 L 68 48 Q 68 52 65 54 L 60 58 L 62 62 Q 62 65 60 65 L 58 65 Q 56 65 55 62 L 52 58 L 50 58 L 48 58 L 45 62 Q 44 65 42 65 L 40 65 Q 38 65 38 62 L 40 58 L 35 54 Q 32 52 32 48 L 32 31 Q 32 28 35 28 Z"
-          stroke="url(#ghost-accent)"
-          strokeWidth="0.7"
-          opacity="0.4"
-        />
+      {/* SUBTLE CONNECTION NODES - AI network presence */}
+      <g opacity="0.4" filter="url(#subtle-glow)">
+        {/* Top-left node */}
+        <circle cx="25" cy="25" r="1" fill="url(#lens-accent)" />
+        <line x1="32" y1="32" x2="25" y2="25" stroke="url(#lens-primary)" strokeWidth="0.5" />
+
+        {/* Top-right node */}
+        <circle cx="75" cy="25" r="1" fill="url(#lens-primary)" />
+        <line x1="68" y1="32" x2="75" y2="25" stroke="url(#lens-accent)" strokeWidth="0.5" />
+
+        {/* Bottom-left node */}
+        <circle cx="25" cy="75" r="1" fill="url(#lens-primary)" />
+        <line x1="32" y1="68" x2="25" y2="75" stroke="url(#lens-accent)" strokeWidth="0.5" />
+
+        {/* Bottom-right node */}
+        <circle cx="75" cy="75" r="1" fill="url(#lens-accent)" />
+        <line x1="68" y1="68" x2="75" y2="75" stroke="url(#lens-primary)" strokeWidth="0.5" />
       </g>
 
-      {/* ENERGY SPARKLES - Tech markers */}
-      {/* Top sparkle */}
-      <circle cx="50" cy="22" r="0.8" fill="#FACC15" opacity="0.6" />
-      {/* Side sparkles */}
-      <circle cx="72" cy="50" r="0.7" fill="url(#ghost-accent)" opacity="0.5" />
-      <circle cx="28" cy="50" r="0.7" fill="#DB2777" opacity="0.5" />
-      {/* Bottom sparkles */}
-      <circle cx="45" cy="75" r="0.6" fill="#7C3AED" opacity="0.4" />
-      <circle cx="55" cy="75" r="0.6" fill="#06B6D4" opacity="0.4" />
+      {/* ETHEREAL PULSES - Invisible presence markers */}
+      <circle cx="50" cy="14" r="0.7" fill="#FACC15" opacity="0.5" />
+      <circle cx="86" cy="50" r="0.7" fill="url(#lens-accent)" opacity="0.4" />
+      <circle cx="14" cy="50" r="0.7" fill="#7C3AED" opacity="0.4" />
+      <circle cx="50" cy="86" r="0.7" fill="#DB2777" opacity="0.5" />
+
+      {/* OUTER TRANSPARENCY RING - Ethereal dimension */}
+      <circle
+        cx="50"
+        cy="50"
+        r="46"
+        fill="none"
+        stroke="url(#lens-primary)"
+        strokeWidth="0.4"
+        opacity="0.2"
+        strokeDasharray="2,4"
+      />
     </svg>
   );
 };
