@@ -6,7 +6,7 @@ const Footer = React.forwardRef(({ className, children, ...props }, ref) => (
   <footer
     ref={ref}
     className={cn(
-      'w-full border-t border-border/40 bg-background/80 backdrop-blur-sm',
+      'w-full border-t-4 border-black bg-background',
       className
     )}
     {...props}
@@ -31,7 +31,7 @@ const FooterGrid = React.forwardRef(({ className, children, ...props }, ref) => 
   <div
     ref={ref}
     className={cn(
-      'grid grid-cols-1 gap-8 mb-8 md:grid-cols-4',
+      'grid grid-cols-1 gap-4 mb-8 md:grid-cols-4',
       className
     )}
     {...props}
@@ -44,7 +44,7 @@ FooterGrid.displayName = 'FooterGrid';
 const FooterSection = React.forwardRef(({ className, children, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn('space-y-4', className)}
+    className={cn('space-y-3 p-4 border-2 border-black bg-background', className)}
     {...props}
   >
     {children}
@@ -77,7 +77,7 @@ FooterBrandText.displayName = 'FooterBrandText';
 const FooterTitle = React.forwardRef(({ className, children, ...props }, ref) => (
   <h3
     ref={ref}
-    className={cn('font-heading font-bold text-foreground', className)}
+    className={cn('font-heading font-bold text-foreground text-lg uppercase tracking-tight mb-1', className)}
     {...props}
   >
     {children}
@@ -100,7 +100,7 @@ const FooterLink = React.forwardRef(({ className, children, ...props }, ref) => 
   <a
     ref={ref}
     className={cn(
-      'text-sm text-muted-foreground transition-colors hover:text-foreground',
+      'block text-sm text-muted-foreground transition-all hover:text-foreground hover:translate-x-1 hover:translate-y-1',
       className
     )}
     {...props}
@@ -113,7 +113,7 @@ FooterLink.displayName = 'FooterLink';
 const FooterDivider = React.forwardRef(({ className, children, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn('border-t border-border/40 py-6', className)}
+    className={cn('border-t-2 border-black py-6', className)}
     {...props}
   >
     {children}
