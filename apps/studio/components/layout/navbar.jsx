@@ -60,7 +60,7 @@ const Navbar = React.forwardRef(
             {mounted && (
               <button
                 onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                className="p-2 border-2 border-black dark:border-white rounded-none text-black dark:text-white bg-white dark:bg-gray-900 hover:shadow-brutal-lg transition-all hover:translate-y-1 active:translate-y-0"
+                className="p-2 border-2 rounded-none text-black dark:text-black bg-yellow-100 dark:bg-yellow-400 border-yellow-300 dark:border-yellow-500 hover:shadow-brutal-lg transition-all hover:translate-y-1 active:translate-y-0 active:bg-purple-200 dark:active:bg-purple-500 active:border-purple-400 dark:active:border-purple-600"
                 aria-label="Toggle theme"
               >
                 {theme === 'dark' ? (
@@ -77,7 +77,12 @@ const Navbar = React.forwardRef(
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 border-2 border-black dark:border-white rounded-none text-black dark:text-white bg-white dark:bg-gray-900 hover:shadow-brutal-lg transition-all hover:translate-y-1 active:translate-y-0"
+              className={cn(
+                'md:hidden p-2 border-2 rounded-none text-black dark:text-black hover:shadow-brutal-lg transition-all hover:translate-y-1 active:translate-y-0',
+                mobileMenuOpen
+                  ? 'bg-purple-200 dark:bg-purple-500 border-purple-400 dark:border-purple-600'
+                  : 'bg-yellow-100 dark:bg-yellow-400 border-yellow-300 dark:border-yellow-500'
+              )}
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? (
