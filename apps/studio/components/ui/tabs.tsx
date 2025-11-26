@@ -29,9 +29,10 @@ const TabsTrigger = React.forwardRef<HTMLButtonElement, React.HTMLAttributes<HTM
 ));
 TabsTrigger.displayName = TabsPrimitive.Trigger.displayName;
 
-const TabsContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
+const TabsContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement> & { value?: string }>(({ className, value = '', ...props }, ref) => (
   <TabsPrimitive.Content
     ref={ref}
+    value={value ?? ''}
     className={cn(
       'mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
       className
