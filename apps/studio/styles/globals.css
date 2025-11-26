@@ -53,7 +53,7 @@
      * DARK MODE COLORS - LOCKED
      * Used for dark theme (user preference)
      */
-    --background: 0 0% 4%;          /* #0A0A0A - true black */
+    --background: 213 13% 9%;       /* #111827 - gray-900 (matches navbar/footer) */
     --foreground: 0 0% 98%;         /* #FAFAFA - off-white */
     
     --card: 0 0% 7%;                /* #121218 - dark gray */
