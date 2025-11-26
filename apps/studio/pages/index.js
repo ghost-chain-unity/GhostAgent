@@ -244,7 +244,7 @@ export default function Page() {
       <footer className="relative border-t border-neon-purple/10 dark:border-white/10 py-8 px-4">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="flex items-center gap-3">
-            <HologramLogo className="h-5 w-5" />
+            <HologramLogo className="h-8 w-8" />
             <span className="font-heading font-bold text-sm">Ghost Agent</span>
           </div>
           <p className="text-sm text-muted-foreground">

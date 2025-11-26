@@ -38,7 +38,7 @@ const Navbar = React.forwardRef(
           <div className="flex items-center gap-3">
             {/* Premium Hologram Logo */}
             <div className="flex items-center justify-center">
-              <HologramLogo className="h-6 w-6" />
+              <HologramLogo className="h-8 w-8" />
             </div>
             <span className="text-xl font-heading font-bold gradient-text">
               Ghost Agent
