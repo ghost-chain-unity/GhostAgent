@@ -108,7 +108,7 @@ const DropdownMenuRadioItem = React.forwardRef<HTMLDivElement, DropdownProps>(
   ({ className, value = '', ...props }: DropdownProps, ref: React.ForwardedRef<HTMLDivElement>) => (
     <DropdownMenuPrimitive.RadioItem
       ref={ref}
-      value={value}
+      value={value ?? ''}
       className={cn(
         'relative flex cursor-pointer select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
         className

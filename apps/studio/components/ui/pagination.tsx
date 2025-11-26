@@ -10,7 +10,7 @@ interface PaginationProps {
   [key: string]: any;
 }
 
-const Pagination = ({ className, ...props }: PaginationProps) => (
+const Pagination = ({ className, ...props }: PaginationProps): JSX.Element => (
   <nav
     role="navigation"
     aria-label="Pagination Navigation"
@@ -39,18 +39,18 @@ const PaginationLink = ({
   isActive,
   size = 'icon',
   ...props
-}) => (
+}: PaginationProps & { isActive?: boolean; size?: string }): JSX.Element => (
   <Button
     aria-current={isActive ? 'page' : undefined}
     variant={isActive ? 'default' : 'outline'}
-    size={size}
+    size={size as 'sm' | 'default' | 'lg' | 'icon'}
     className={cn(isActive && 'pointer-events-none', className)}
     {...props}
   />
 );
 PaginationLink.displayName = 'PaginationLink';
 
-const PaginationPrevious = ({ className, ...props }) => (
+const PaginationPrevious = ({ className, ...props }: PaginationProps): JSX.Element => (
   <PaginationLink
     aria-label="Go to previous page"
     size="default"
@@ -63,7 +63,7 @@ const PaginationPrevious = ({ className, ...props }) => (
 );
 PaginationPrevious.displayName = 'PaginationPrevious';
 
-const PaginationNext = ({ className, ...props }) => (
+const PaginationNext = ({ className, ...props }: PaginationProps): JSX.Element => (
   <PaginationLink
     aria-label="Go to next page"
     size="default"
