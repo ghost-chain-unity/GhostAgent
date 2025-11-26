@@ -13,6 +13,7 @@ export function useTerminalTypewriter(
   const [displayLines, setDisplayLines] = useState<string[]>([]);
   const [isComplete, setIsComplete] = useState(false);
   const [cursorVisible, setCursorVisible] = useState(true);
+  const [activeLineIdx, setActiveLineIdx] = useState<number>(-1);
   const mountedRef = useRef(true);
   const callbackRef = useRef(options?.onComplete);
 
@@ -51,6 +52,7 @@ export function useTerminalTypewriter(
         const timeout = setTimeout(() => {
           if (!mountedRef.current) return;
           lineStates[lineIdx] += char;
+          setActiveLineIdx(lineIdx);
           setDisplayLines([...lineStates]);
         }, eventTime);
 
@@ -84,5 +86,5 @@ export function useTerminalTypewriter(
     return () => clearInterval(interval);
   }, []);
 
-  return { displayLines, isComplete, cursorVisible };
+  return { displayLines, isComplete, cursorVisible, activeLineIdx };
 }

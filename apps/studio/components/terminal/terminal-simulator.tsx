@@ -24,7 +24,7 @@ export function TerminalSimulator({
   onButtonClick,
   isLoggedIn = false,
 }: TerminalSimulatorProps) {
-  const { displayLines, cursorVisible } = useTerminalTypewriter(lines, { onComplete });
+  const { displayLines, cursorVisible, activeLineIdx } = useTerminalTypewriter(lines, { onComplete });
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
@@ -54,16 +54,19 @@ export function TerminalSimulator({
               <div key={idx} className="flex items-start gap-2">
                 {idx === 0 && <span className="text-yellow-500 font-bold">$</span>}
                 {idx > 0 && <span className="text-green-500 font-bold">✓</span>}
-                <span>{line}</span>
+                <span className="inline-block">
+                  {line}
+                  {/* Cursor at end of active line */}
+                  {activeLineIdx === idx && (
+                    <span
+                      className={`inline-block w-2 h-5 bg-yellow-500 ml-0.5 ${
+                        cursorVisible ? 'opacity-100' : 'opacity-0'
+                      } transition-opacity`}
+                    />
+                  )}
+                </span>
               </div>
             ))}
-
-            {/* Blinking cursor */}
-            {displayLines.length > 0 && (
-              <div className={`h-5 ${cursorVisible ? 'opacity-100' : 'opacity-0'} transition-opacity`}>
-                <span className="text-yellow-500 font-bold">█</span>
-              </div>
-            )}
           </>
         ) : (
           <div className="text-yellow-600/40">$ ghost-agent fix</div>
