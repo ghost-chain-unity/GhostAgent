@@ -27,13 +27,17 @@ export function TerminalSimulator({
 }: TerminalSimulatorProps) {
   const { displayLines, cursorVisible, activeLineIdx } = useTerminalTypewriter(lines, { onComplete });
   const [isMounted, setIsMounted] = useState(false);
-  const { theme } = useTheme();
+  const { theme, systemTheme } = useTheme();
+  const [isDarkMode, setIsDarkMode] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
-  }, []);
+    // Set theme based on actual theme or systemTheme fallback
+    const resolvedTheme = theme === 'system' ? systemTheme : theme;
+    setIsDarkMode(resolvedTheme === 'dark');
+  }, [theme, systemTheme]);
 
-  const isDark = theme === 'dark';
+  const isDark = isDarkMode;
   
   return (
     <div
