@@ -10,7 +10,6 @@ import {
 } from '@heroicons/react/24/outline';
 import { cn } from '../../lib/utils';
 import { HologramLogo } from '../logo/hologram-logo';
-import { Button } from '../ui/button';
 
 const Navbar = React.forwardRef(
   ({ className, variant = 'glass', children, ...props }, ref) => {

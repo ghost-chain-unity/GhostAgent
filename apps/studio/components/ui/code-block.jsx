@@ -49,7 +49,7 @@ const CodeBlock = React.forwardRef(
               const keywords = /^(import|export|from|function|const|let|var|return|if|else|for|while|class|interface|type|async|await|default|new|extends|implements)\b/;
               const stringMatch = /^(['"`])(.*?)\1/;
               const numberMatch = /^\d+/;
-              const symbolMatch = /^[{}\[\]();:]/;
+              const symbolMatch = /^[{}[\]();:]/;
               const dotClassMatch = /^\.([a-zA-Z_$][a-zA-Z0-9_$]*)/;
               
               while (remaining.length > 0) {
@@ -85,7 +85,7 @@ const CodeBlock = React.forwardRef(
                   tokens.push({ type: 'semicolon', text: ';' });
                   remaining = remaining.slice(1);
                 } else {
-                  const match = remaining.match(/^[^{}\[\]();:\s"'`\d]/);
+                  const match = remaining.match(/^[^{}[\]();:\s"'`\d]/);
                   if (match) {
                     tokens.push({ type: 'text', text: match[0] });
                     remaining = remaining.slice(1);
