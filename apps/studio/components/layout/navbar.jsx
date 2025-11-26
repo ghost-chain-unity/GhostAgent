@@ -28,7 +28,7 @@ const Navbar = React.forwardRef(
         ref={ref}
         className={cn(
           'fixed top-0 left-0 right-0 z-50 px-4 py-3',
-          variant === 'glass' && 'glass',
+          variant === 'glass' && 'bg-background/80 backdrop-blur-xl border-b border-white/5',
           variant === 'solid' && 'bg-background border-b',
           variant === 'transparent' && 'bg-transparent',
           className
@@ -38,7 +38,7 @@ const Navbar = React.forwardRef(
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="flex items-center gap-2">
-              <div className="p-2 rounded-xl bg-gradient-primary">
+              <div className="p-2 rounded-xl bg-gradient-to-br from-neon-purple to-neon-pink shadow-glow-purple">
                 <SparklesIcon className="h-5 w-5 text-white" />
               </div>
               <span className="text-xl font-heading font-bold gradient-text">
@@ -47,7 +47,7 @@ const Navbar = React.forwardRef(
             </div>
           </div>
 
-          <div className="hidden md:flex items-center gap-6">
+          <div className="hidden md:flex items-center gap-1">
             <NavLink href="#features">
               <CodeBracketIcon className="h-4 w-4" />
               Features
@@ -60,28 +60,34 @@ const Navbar = React.forwardRef(
 
           <div className="flex items-center gap-3">
             {mounted && (
-              <IconButton
-                icon={theme === 'dark' ? SunIcon : MoonIcon}
-                variant="ghost"
-                size="icon-sm"
-                label="Toggle theme"
+              <button
                 onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                className="text-foreground/70 hover:text-foreground"
-              />
+                className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors"
+                aria-label="Toggle theme"
+              >
+                {theme === 'dark' ? (
+                  <SunIcon className="h-5 w-5" />
+                ) : (
+                  <MoonIcon className="h-5 w-5" />
+                )}
+              </button>
             )}
             
             <div className="hidden md:flex items-center gap-2">
               {children}
             </div>
 
-            <IconButton
-              icon={mobileMenuOpen ? XMarkIcon : Bars3Icon}
-              variant="ghost"
-              size="icon-sm"
-              label="Toggle menu"
+            <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden text-foreground/70 hover:text-foreground"
-            />
+              className="md:hidden p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors"
+              aria-label="Toggle menu"
+            >
+              {mobileMenuOpen ? (
+                <XMarkIcon className="h-5 w-5" />
+              ) : (
+                <Bars3Icon className="h-5 w-5" />
+              )}
+            </button>
           </div>
         </div>
 
@@ -113,10 +119,10 @@ function NavLink({ href, children, mobile = false, className, ...props }) {
     <a
       href={href}
       className={cn(
-        'flex items-center gap-2 text-sm font-medium transition-colors',
+        'flex items-center gap-2 text-sm font-medium transition-all duration-200',
         mobile
-          ? 'text-foreground/80 hover:text-foreground py-2'
-          : 'text-foreground/70 hover:text-foreground',
+          ? 'text-muted-foreground hover:text-foreground py-2'
+          : 'text-muted-foreground hover:text-foreground px-4 py-2 rounded-lg hover:bg-white/5',
         className
       )}
       {...props}

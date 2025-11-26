@@ -13,8 +13,6 @@ import {
 } from '@heroicons/react/24/outline';
 import { StarIcon } from '@heroicons/react/24/solid';
 import { Button } from '../components/ui/button';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../components/ui/card';
-import { Badge } from '../components/ui/badge';
 import { Navbar } from '../components/layout/navbar';
 
 export default function Page() {
@@ -31,6 +29,51 @@ export default function Page() {
     alert('Generated: ' + JSON.stringify(data).slice(0, 100));
   }
 
+  const features = [
+    {
+      icon: CpuChipIcon,
+      title: 'Multi-Model AI',
+      description: 'Powered by DeepSeek, Qwen, and StarCoder models for optimal code generation',
+      gradient: 'from-neon-purple to-neon-blue',
+      glow: 'group-hover:shadow-glow-purple',
+    },
+    {
+      icon: BoltIcon,
+      title: 'Auto Code Fix',
+      description: 'Automatically detect and fix bugs, security issues, and performance problems',
+      gradient: 'from-neon-yellow to-brutal-orange',
+      glow: 'group-hover:shadow-glow-yellow',
+    },
+    {
+      icon: CubeTransparentIcon,
+      title: 'Full-Stack Templates',
+      description: 'Generate React, Next.js, Node.js, Python, and more with best practices',
+      gradient: 'from-neon-cyan to-neon-blue',
+      glow: 'group-hover:shadow-glow-cyan',
+    },
+    {
+      icon: CommandLineIcon,
+      title: 'GitHub Integration',
+      description: 'Direct integration with GitHub for seamless code deployment and PRs',
+      gradient: 'from-neon-pink to-neon-purple',
+      glow: 'group-hover:shadow-glow-pink',
+    },
+    {
+      icon: CloudArrowUpIcon,
+      title: 'IPFS Storage',
+      description: 'Projects stored on IPFS for immutable, distributed file access',
+      gradient: 'from-neon-blue to-neon-cyan',
+      glow: 'group-hover:shadow-glow-cyan',
+    },
+    {
+      icon: StarIcon,
+      title: 'Premium Quality',
+      description: 'Enterprise-grade code with tests, documentation, and best practices',
+      gradient: 'from-neon-yellow to-neon-pink',
+      glow: 'group-hover:shadow-glow-yellow',
+    },
+  ];
+
   return (
     <div className="min-h-screen bg-background relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-dark" />
@@ -38,7 +81,7 @@ export default function Page() {
       
       <Navbar variant="glass">
         {!session ? (
-          <Button variant="glass-primary" size="sm" onClick={() => signIn('github')}>
+          <Button variant="gradient" size="sm" onClick={() => signIn('github')}>
             <SparklesIcon className="h-4 w-4" />
             Sign in with GitHub
           </Button>
@@ -56,11 +99,11 @@ export default function Page() {
 
       <main className="relative pt-32 pb-20 px-4">
         <div className="max-w-6xl mx-auto">
-          <section className="text-center mb-24">
-            <Badge variant="glass" size="lg" className="mb-6 inline-flex">
-              <SparklesIcon className="h-4 w-4 mr-1" />
+          <section className="text-center mb-32">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-neon-purple/10 border border-neon-purple/30 text-neon-purple text-sm font-medium mb-8">
+              <SparklesIcon className="h-4 w-4" />
               AI-Powered Code Generation
-            </Badge>
+            </div>
             
             <h1 className="text-5xl md:text-7xl font-heading font-black mb-6 leading-tight">
               <span className="text-foreground">Build Faster with</span>
@@ -85,7 +128,7 @@ export default function Page() {
                   Get Started Free
                 </Button>
               )}
-              <Button variant="glass" size="lg">
+              <Button variant="outline-glow" size="lg">
                 <CodeBracketIcon className="h-5 w-5" />
                 View Demo
               </Button>
@@ -107,12 +150,12 @@ export default function Page() {
             </div>
           </section>
 
-          <section id="features" className="mb-24">
-            <div className="text-center mb-12">
-              <Badge variant="brutal" className="mb-4">
+          <section id="features" className="mb-32">
+            <div className="text-center mb-16">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brutal-yellow text-brutal-black text-sm font-bold uppercase tracking-wide border-2 border-brutal-black shadow-brutal-sm mb-6">
                 Features
-              </Badge>
-              <h2 className="text-4xl font-heading font-black mb-4">
+              </div>
+              <h2 className="text-4xl md:text-5xl font-heading font-black mb-4">
                 Everything you need to <span className="gradient-text">ship fast</span>
               </h2>
               <p className="text-lg text-muted-foreground max-w-xl mx-auto">
@@ -121,147 +164,78 @@ export default function Page() {
             </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <Card variant="glass" className="group">
-                <CardHeader>
-                  <div className="p-3 rounded-xl bg-gradient-primary w-fit mb-4 group-hover:shadow-glow transition-shadow">
-                    <CpuChipIcon className="h-6 w-6 text-white" />
+              {features.map((feature, idx) => (
+                <div
+                  key={idx}
+                  className={`group relative p-6 rounded-2xl bg-card/50 backdrop-blur-sm border border-white/10 transition-all duration-300 hover:border-white/20 hover:-translate-y-1 ${feature.glow} card-shine`}
+                >
+                  <div className={`inline-flex p-3 rounded-xl bg-gradient-to-br ${feature.gradient} mb-4`}>
+                    <feature.icon className="h-6 w-6 text-white" />
                   </div>
-                  <CardTitle className="text-white">Multi-Model AI</CardTitle>
-                  <CardDescription className="text-white/60">
-                    Powered by DeepSeek, Qwen, and StarCoder models for optimal code generation
-                  </CardDescription>
-                </CardHeader>
-              </Card>
-
-              <Card variant="glass" className="group">
-                <CardHeader>
-                  <div className="p-3 rounded-xl bg-gradient-primary w-fit mb-4 group-hover:shadow-glow transition-shadow">
-                    <BoltIcon className="h-6 w-6 text-white" />
-                  </div>
-                  <CardTitle className="text-white">Auto Code Fix</CardTitle>
-                  <CardDescription className="text-white/60">
-                    Automatically detect and fix bugs, security issues, and performance problems
-                  </CardDescription>
-                </CardHeader>
-              </Card>
-
-              <Card variant="glass" className="group">
-                <CardHeader>
-                  <div className="p-3 rounded-xl bg-gradient-primary w-fit mb-4 group-hover:shadow-glow transition-shadow">
-                    <CubeTransparentIcon className="h-6 w-6 text-white" />
-                  </div>
-                  <CardTitle className="text-white">Full-Stack Templates</CardTitle>
-                  <CardDescription className="text-white/60">
-                    Generate React, Next.js, Node.js, Python, and more with best practices
-                  </CardDescription>
-                </CardHeader>
-              </Card>
-
-              <Card variant="glass" className="group">
-                <CardHeader>
-                  <div className="p-3 rounded-xl bg-gradient-primary w-fit mb-4 group-hover:shadow-glow transition-shadow">
-                    <CommandLineIcon className="h-6 w-6 text-white" />
-                  </div>
-                  <CardTitle className="text-white">GitHub Integration</CardTitle>
-                  <CardDescription className="text-white/60">
-                    Direct integration with GitHub for seamless code deployment and PRs
-                  </CardDescription>
-                </CardHeader>
-              </Card>
-
-              <Card variant="glass" className="group">
-                <CardHeader>
-                  <div className="p-3 rounded-xl bg-gradient-primary w-fit mb-4 group-hover:shadow-glow transition-shadow">
-                    <CloudArrowUpIcon className="h-6 w-6 text-white" />
-                  </div>
-                  <CardTitle className="text-white">Decentralized Storage</CardTitle>
-                  <CardDescription className="text-white/60">
-                    Projects stored on IPFS for immutable, distributed file access
-                  </CardDescription>
-                </CardHeader>
-              </Card>
-
-              <Card variant="glass" className="group">
-                <CardHeader>
-                  <div className="p-3 rounded-xl bg-gradient-primary w-fit mb-4 group-hover:shadow-glow transition-shadow">
-                    <StarIcon className="h-6 w-6 text-white" />
-                  </div>
-                  <CardTitle className="text-white">Premium Quality</CardTitle>
-                  <CardDescription className="text-white/60">
-                    Enterprise-grade code with tests, documentation, and best practices
-                  </CardDescription>
-                </CardHeader>
-              </Card>
+                  <h3 className="text-xl font-heading font-bold text-foreground mb-2">
+                    {feature.title}
+                  </h3>
+                  <p className="text-muted-foreground">
+                    {feature.description}
+                  </p>
+                </div>
+              ))}
             </div>
           </section>
 
-          <section id="how-it-works" className="mb-24">
-            <div className="text-center mb-12">
-              <Badge variant="glass" className="mb-4">
-                <RocketLaunchIcon className="h-4 w-4 mr-1" />
+          <section id="how-it-works" className="mb-32">
+            <div className="text-center mb-16">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-neon-cyan/10 border border-neon-cyan/30 text-neon-cyan text-sm font-medium mb-6">
+                <RocketLaunchIcon className="h-4 w-4" />
                 How It Works
-              </Badge>
-              <h2 className="text-4xl font-heading font-black mb-4">
+              </div>
+              <h2 className="text-4xl md:text-5xl font-heading font-black mb-4">
                 From idea to code in <span className="gradient-text">seconds</span>
               </h2>
             </div>
 
             <div className="grid md:grid-cols-3 gap-8">
-              <div className="relative">
-                <Card variant="brutal" className="relative z-10">
-                  <CardContent className="pt-6">
-                    <div className="text-5xl font-heading font-black text-brutal-yellow mb-4">01</div>
-                    <h3 className="text-xl font-heading font-bold mb-2">Describe Your Project</h3>
-                    <p className="text-muted-foreground">
-                      Tell Ghost Agent what you want to build in plain English
-                    </p>
-                  </CardContent>
-                </Card>
-              </div>
-
-              <div className="relative">
-                <Card variant="brutal" className="relative z-10">
-                  <CardContent className="pt-6">
-                    <div className="text-5xl font-heading font-black text-brutal-yellow mb-4">02</div>
-                    <h3 className="text-xl font-heading font-bold mb-2">AI Generates Code</h3>
-                    <p className="text-muted-foreground">
-                      Our multi-model AI creates production-ready code instantly
-                    </p>
-                  </CardContent>
-                </Card>
-              </div>
-
-              <div className="relative">
-                <Card variant="brutal" className="relative z-10">
-                  <CardContent className="pt-6">
-                    <div className="text-5xl font-heading font-black text-brutal-yellow mb-4">03</div>
-                    <h3 className="text-xl font-heading font-bold mb-2">Deploy & Iterate</h3>
-                    <p className="text-muted-foreground">
-                      Download, deploy to GitHub, and continue improving with AI
-                    </p>
-                  </CardContent>
-                </Card>
-              </div>
+              {[
+                { num: '01', title: 'Describe Your Project', desc: 'Tell Ghost Agent what you want to build in plain English', color: 'text-neon-purple', border: 'border-neon-purple/30 hover:border-neon-purple', shadow: 'hover:shadow-glow-purple' },
+                { num: '02', title: 'AI Generates Code', desc: 'Our multi-model AI creates production-ready code instantly', color: 'text-neon-cyan', border: 'border-neon-cyan/30 hover:border-neon-cyan', shadow: 'hover:shadow-glow-cyan' },
+                { num: '03', title: 'Deploy & Iterate', desc: 'Download, deploy to GitHub, and continue improving with AI', color: 'text-brutal-yellow', border: 'border-brutal-yellow/30 hover:border-brutal-yellow', shadow: 'hover:shadow-glow-yellow' },
+              ].map((step, idx) => (
+                <div
+                  key={idx}
+                  className={`relative p-8 rounded-2xl bg-card/30 backdrop-blur-sm border ${step.border} transition-all duration-300 ${step.shadow}`}
+                >
+                  <div className={`text-6xl font-heading font-black ${step.color} mb-4 opacity-80`}>
+                    {step.num}
+                  </div>
+                  <h3 className="text-xl font-heading font-bold mb-2">{step.title}</h3>
+                  <p className="text-muted-foreground">{step.desc}</p>
+                </div>
+              ))}
             </div>
           </section>
 
           <section className="text-center">
-            <Card variant="gradient" className="py-16 px-8">
-              <h2 className="text-4xl font-heading font-black mb-4">
-                Ready to build something amazing?
-              </h2>
-              <p className="text-lg text-white/80 mb-8 max-w-xl mx-auto">
-                Join developers worldwide who are shipping faster with Ghost Agent
-              </p>
-              <Button
-                variant="brutal"
-                size="xl"
-                onClick={() => (session ? generate() : signIn('github'))}
-              >
-                {session ? 'Start Building' : 'Get Started Free'}
-                <ArrowRightIcon className="h-5 w-5" />
-              </Button>
-            </Card>
+            <div className="relative p-12 md:p-16 rounded-3xl overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-br from-neon-purple/20 via-neon-blue/10 to-neon-cyan/20" />
+              <div className="absolute inset-0 border border-white/10 rounded-3xl" />
+              
+              <div className="relative z-10">
+                <h2 className="text-4xl md:text-5xl font-heading font-black mb-4">
+                  Ready to build something <span className="gradient-text">amazing</span>?
+                </h2>
+                <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto">
+                  Join developers worldwide who are shipping faster with Ghost Agent
+                </p>
+                <Button
+                  variant="brutal"
+                  size="xl"
+                  onClick={() => (session ? generate() : signIn('github'))}
+                >
+                  {session ? 'Start Building' : 'Get Started Free'}
+                  <ArrowRightIcon className="h-5 w-5" />
+                </Button>
+              </div>
+            </div>
           </section>
         </div>
       </main>
@@ -269,7 +243,7 @@ export default function Page() {
       <footer className="relative border-t border-white/10 py-8 px-4">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="flex items-center gap-2">
-            <div className="p-1.5 rounded-lg bg-gradient-primary">
+            <div className="p-1.5 rounded-lg bg-gradient-to-br from-neon-purple to-neon-pink">
               <SparklesIcon className="h-4 w-4 text-white" />
             </div>
             <span className="font-heading font-bold text-sm">Ghost Agent</span>
