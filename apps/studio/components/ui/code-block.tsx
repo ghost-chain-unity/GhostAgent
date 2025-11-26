@@ -12,7 +12,7 @@ interface CodeBlockProps {
 }
 
 const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(function CodeBlockImpl(
-  { className, code, language = 'javascript', showLineNumbers = true, ...props }: CodeBlockProps,
+  { className, code = '', language = 'javascript', showLineNumbers = true, ...props }: CodeBlockProps,
   ref: React.ForwardedRef<HTMLDivElement>
 ) {
     const [copied, setCopied] = React.useState(false);
@@ -64,39 +64,33 @@ const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(function Code
               const dotClassMatch = /^\.([a-zA-Z_$][a-zA-Z0-9_$]*)/;
               
               while (remaining.length > 0) {
-                if (remaining.match(/^\s+/)) {
-                  const match = remaining.match(/^\s+/);
+                let match: RegExpMatchArray | null;
+                if ((match = remaining.match(/^\s+/))) {
                   tokens.push({ type: 'whitespace', text: match[0] });
                   remaining = remaining.slice(match[0].length);
-                } else if (remaining.match(stringMatch)) {
-                  const match = remaining.match(stringMatch);
+                } else if ((match = remaining.match(stringMatch))) {
                   tokens.push({ type: 'string', text: match[0] });
                   remaining = remaining.slice(match[0].length);
-                } else if (remaining.match(numberMatch)) {
-                  const match = remaining.match(numberMatch);
+                } else if ((match = remaining.match(numberMatch))) {
                   tokens.push({ type: 'number', text: match[0] });
                   remaining = remaining.slice(match[0].length);
-                } else if (remaining.match(keywords)) {
-                  const match = remaining.match(keywords);
+                } else if ((match = remaining.match(keywords))) {
                   tokens.push({ type: 'keyword', text: match[0] });
                   remaining = remaining.slice(match[0].length);
-                } else if (remaining.match(dotClassMatch)) {
-                  const match = remaining.match(dotClassMatch);
+                } else if ((match = remaining.match(dotClassMatch))) {
                   tokens.push({ type: 'dotclass', text: match[0] });
                   remaining = remaining.slice(match[0].length);
-                } else if (remaining.match(/^[a-zA-Z_$][a-zA-Z0-9_$]*(?=\()/)) {
-                  const match = remaining.match(/^[a-zA-Z_$][a-zA-Z0-9_$]*(?=\()/);
+                } else if ((match = remaining.match(/^[a-zA-Z_$][a-zA-Z0-9_$]*(?=\()/))) {
                   tokens.push({ type: 'function', text: match[0] });
                   remaining = remaining.slice(match[0].length);
-                } else if (remaining.match(symbolMatch)) {
-                  const match = remaining.match(symbolMatch);
+                } else if ((match = remaining.match(symbolMatch))) {
                   tokens.push({ type: 'symbol', text: match[0] });
                   remaining = remaining.slice(match[0].length);
-                } else if (remaining.match(/^;/)) {
-                  tokens.push({ type: 'semicolon', text: ';' });
-                  remaining = remaining.slice(1);
+                } else if ((match = remaining.match(/^;/))) {
+                  tokens.push({ type: 'semicolon', text: match[0] });
+                  remaining = remaining.slice(match[0].length);
                 } else {
-                  const match = remaining.match(/^[^{}[\]();:\s"'`\d]/);
+                  match = remaining.match(/^[^{}[\]();:\s"'`\d]/);
                   if (match) {
                     tokens.push({ type: 'text', text: match[0] });
                     remaining = remaining.slice(1);
