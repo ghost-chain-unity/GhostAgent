@@ -1,3 +1,10 @@
+/**
+ * Landing page for Ghost Agent
+ * Showcases AI-powered code generation platform features
+ * @module pages/index
+ */
+
+import type { GetServerSideProps } from 'next';
 import { useSession, signIn, signOut } from 'next-auth/react';
 import {
   CodeBracketIcon,
@@ -32,6 +39,10 @@ import {
   FooterSocial,
 } from '../components/layout/footer';
 
+/**
+ * Home page component
+ * @returns {React.ReactElement} Landing page with hero, features, and CTA sections
+ */
 export default function Page() {
   const { data: session, status } = useSession();
 
