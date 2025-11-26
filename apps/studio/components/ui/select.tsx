@@ -7,7 +7,7 @@ import { cn } from '../../lib/utils';
 interface SelectProps {
   className?: string;
   children?: React.ReactNode;
-  variant?: string;
+  variant?: 'default' | 'glass' | 'brutal';
   position?: 'popper' | 'item-aligned';
   sideOffset?: number;
   isActive?: boolean;

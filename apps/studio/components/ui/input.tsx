@@ -6,7 +6,7 @@ import { cn } from '../../lib/utils';
 interface InputProps {
   className?: string;
   type?: string;
-  variant?: string;
+  variant?: 'default' | 'glass' | 'brutal' | 'underline';
   [key: string]: any;
 }
 

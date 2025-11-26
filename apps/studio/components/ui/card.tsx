@@ -5,7 +5,7 @@ import { cn } from '../../lib/utils';
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 interface CardProps {
   className?: string;
-  variant?: string;
+  variant?: 'default' | 'glass' | 'glass-dark' | 'brutal' | 'brutal-dark' | 'gradient' | 'elevated';
   children?: React.ReactNode;
   [key: string]: any;
 }

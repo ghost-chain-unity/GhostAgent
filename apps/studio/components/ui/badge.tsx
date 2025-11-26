@@ -5,8 +5,8 @@ import { cn } from '../../lib/utils';
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 interface BadgeProps {
   className?: string;
-  variant?: string;
-  size?: string;
+  variant?: 'default' | 'secondary' | 'destructive' | 'outline' | 'glass' | 'brutal' | 'brutal-success' | 'brutal-error' | 'gradient';
+  size?: 'default' | 'sm' | 'lg';
   [key: string]: any;
 }
 

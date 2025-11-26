@@ -10,6 +10,10 @@ interface DialogProps {
   children?: React.ReactNode;
   [key: string]: any;
 }
+interface DialogHeaderProps {
+  className?: string;
+  [key: string]: any;
+}
 
 const Dialog = DialogPrimitive.Root;
 const DialogTrigger = DialogPrimitive.Trigger;
