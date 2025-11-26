@@ -3,106 +3,87 @@ import { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
 import { v4 as uuidv4 } from 'uuid';
 import { getDb } from '../db/index.js';
 import { projects, projectFiles } from '../db/schema.js';
-import type { GenerateResponse } from '../types/index.js';
+import type { GenerateResponse, ProjectFile } from '../types/index.js';
 import { GenerateSchema, type GenerateInput } from '../types/validation.js';
-import { llmClient } from '../services/llm.js';
-import { selectModel, analyzeComplexity, logModelSelection, getModelConfig } from '../services/model-router.js';
-import { parseGeneratedProject, detectLanguage } from '../services/response-parser.js';
-import { buildPrompt, PROMPTS, validatePrompt, optimizePrompt } from '../prompts/index.js';
+import { LLMClient } from '../services/llm/index.js';
+import { ModelRouter } from '../services/router/index.js';
+import { parseResponse } from '../services/parser/index.js';
+import { buildProjectPrompt, createPromptBuilder } from '../services/prompts/index.js';
+import type { RouterRequest } from '../services/router/types.js';
 
 export async function generateRoutes(app: FastifyInstance) {
+  const llmClient = new LLMClient();
+  const modelRouter = new ModelRouter();
+  const promptBuilder = createPromptBuilder();
+
   app.post<{ Body: GenerateInput }>(
     '/api/v1/generate',
     async (request: FastifyRequest<{ Body: GenerateInput }>, reply: FastifyReply) => {
       try {
-        // Validate request
         const validated = GenerateSchema.parse(request.body);
-
-        // Validate prompt
-        const { valid, errors } = validatePrompt(validated.prompt);
-        if (!valid) {
-          return reply.code(400).send({
-            error: {
-              code: 'INVALID_PROMPT',
-              message: 'Prompt validation failed',
-              statusCode: 400,
-              details: { errors },
-              requestId: request.id,
-              timestamp: new Date().toISOString(),
-            },
-          });
-        }
-
         const db = getDb();
         const projectId = uuidv4();
 
-        // Analyze prompt complexity
-        const complexity = analyzeComplexity(validated.prompt);
+        // Route request to select best model
+        const routerRequest: RouterRequest = {
+          prompt: validated.prompt,
+          language: validated.language,
+          requestedModel: validated.model !== 'auto' ? validated.model : undefined,
+        };
 
-        // Select appropriate model
-        const model = selectModel(complexity, validated.language, validated.model);
-        const modelConfig = getModelConfig(model);
-
-        logModelSelection(complexity, validated.language, model, 'Auto-selected based on analysis');
-
+        const modelSelection = modelRouter.selectModel(routerRequest);
         app.log.info(
           {
             projectId,
-            complexity,
-            model,
-            language: validated.language,
+            model: modelSelection.primaryModel,
+            taskType: modelSelection.taskType,
+            reasoning: modelSelection.reasoning,
           },
-          'Starting code generation'
+          'Model selected'
         );
 
         // Create project record
         await db.insert(projects).values({
           id: projectId,
-          userId: 'placeholder-user-id', // TODO: Extract from JWT
+          userId: 'placeholder-user-id',
           name: validated.prompt.substring(0, 100),
           language: validated.language,
           template: validated.template,
           metadata: {
-            model,
-            complexity,
+            model: modelSelection.primaryModel,
+            taskType: modelSelection.taskType,
             prompt: validated.prompt,
             advancedOptions: validated.advanced,
           },
         });
 
-        // Build prompt with template
-        const frameworkName = validated.template || 'vanilla';
-        const extraRequirements =
-          validated.template && validated.template.length > 0
-            ? `\n- Template/Framework: ${validated.template}`
-            : '';
+        // Build optimized prompt
+        const builtPrompt = buildProjectPrompt(
+          {
+            description: validated.prompt,
+            language: validated.language,
+            framework: validated.template,
+          },
+          {
+            includeTests: validated.advanced?.includeTests ?? true,
+            includeReadme: validated.advanced?.includeREADME ?? true,
+          }
+        );
 
-        const ext = getExtensionForLanguage(validated.language);
-
-        const fullPrompt = buildPrompt(PROMPTS.generateProject, {
-          description: validated.prompt,
-          language: validated.language,
-          framework: frameworkName,
-          ext,
-          extraRequirements,
-        });
-
-        const optimized = optimizePrompt(fullPrompt);
-
-        // Call LLM
-        let llmResponse: string;
+        // Generate code with LLM
+        let llmResponse;
         try {
           const result = await llmClient.generate({
-            model: model,
-            prompt: optimized,
-            maxTokens: validated.advanced?.maxTokens || modelConfig.maxTokens,
-            temperature: validated.advanced?.temperature || modelConfig.temperature,
+            model: modelSelection.primaryModel,
+            prompt: builtPrompt.prompt,
+            maxTokens: validated.advanced?.maxTokens,
+            temperature: validated.advanced?.temperature,
             topP: validated.advanced?.topP,
           });
 
           llmResponse = result.text;
         } catch (llmError) {
-          app.log.error({ error: llmError, model }, 'LLM generation failed');
+          app.log.error({ error: llmError, model: modelSelection.primaryModel }, 'LLM generation failed');
 
           return reply.code(503).send({
             error: {
@@ -115,18 +96,17 @@ export async function generateRoutes(app: FastifyInstance) {
           });
         }
 
-        // Parse response
-        const parsed = parseGeneratedProject(llmResponse);
+        // Parse generated response
+        const parsedResponse = parseResponse(llmResponse);
 
-        if (parsed.files.length === 0) {
-          app.log.warn({ projectId }, 'No files generated');
-
+        if (parsedResponse.files.length === 0) {
+          app.log.warn({ projectId, errors: parsedResponse.errors }, 'No files generated');
           return reply.code(400).send({
             error: {
               code: 'NO_FILES_GENERATED',
-              message: 'Failed to generate project files from model response',
+              message: 'Failed to generate project files',
               statusCode: 400,
-              details: { errors: parsed.errors },
+              details: { errors: parsedResponse.errors },
               requestId: request.id,
               timestamp: new Date().toISOString(),
             },
@@ -134,22 +114,28 @@ export async function generateRoutes(app: FastifyInstance) {
         }
 
         // Store files in database
-        for (const file of parsed.files) {
+        const projectFiles_insert: ProjectFile[] = [];
+        for (const file of parsedResponse.files) {
           await db.insert(projectFiles).values({
             id: uuidv4(),
             projectId,
             path: file.path,
             content: file.content,
-            language: file.language || detectLanguage(file.path),
+            language: file.language,
             size: file.content.length,
+          });
+          projectFiles_insert.push({
+            path: file.path,
+            content: file.content,
+            language: file.language,
           });
         }
 
         app.log.info(
           {
             projectId,
-            fileCount: parsed.files.length,
-            totalSize: parsed.files.reduce((sum, f) => sum + f.content.length, 0),
+            fileCount: parsedResponse.files.length,
+            totalSize: parsedResponse.metadata.totalSize,
           },
           'Project generation completed'
         );
@@ -157,13 +143,12 @@ export async function generateRoutes(app: FastifyInstance) {
         const response: GenerateResponse = {
           projectId,
           status: 'completed',
-          files: parsed.files,
+          files: projectFiles_insert,
           metadata: {
             language: validated.language,
-            framework: frameworkName,
-            complexity,
-            model,
-            filesCount: parsed.files.length,
+            framework: validated.template,
+            filesCount: parsedResponse.files.length,
+            model: modelSelection.primaryModel,
           },
           downloadUrl: `/api/v1/projects/${projectId}/download`,
         };
@@ -199,25 +184,3 @@ export async function generateRoutes(app: FastifyInstance) {
   );
 }
 
-/**
- * Get file extension for programming language
- */
-function getExtensionForLanguage(language: string): string {
-  const extensions: Record<string, string> = {
-    javascript: 'js',
-    typescript: 'ts',
-    python: 'py',
-    go: 'go',
-    rust: 'rs',
-    java: 'java',
-    cpp: 'cpp',
-    csharp: 'cs',
-    kotlin: 'kt',
-    ruby: 'rb',
-    php: 'php',
-    swift: 'swift',
-    kotlin: 'kt',
-  };
-
-  return extensions[language.toLowerCase()] || 'txt';
-}
