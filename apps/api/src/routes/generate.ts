@@ -7,6 +7,8 @@ import type { GenerateResponse, ProjectFile } from '../types/index.js';
 import { GenerateSchema, type GenerateInput } from '../types/validation.js';
 import { LLMClient } from '../services/llm/index.js';
 import { ModelRouter } from '../services/router/index.js';
+import { FallbackExecutor, createFallbackExecutor } from '../services/router/fallback.js';
+import { retryWithBackoff } from '../services/router/retry.js';
 import { parseResponse } from '../services/parser/index.js';
 import { buildProjectPrompt, createPromptBuilder, PROJECT_GENERATION_TEMPLATE } from '../services/prompts/index.js';
 import type { RouterRequest } from '../services/router/types.js';
@@ -14,6 +16,7 @@ import type { RouterRequest } from '../services/router/types.js';
 export async function generateRoutes(app: FastifyInstance) {
   const llmClient = new LLMClient();
   const modelRouter = new ModelRouter();
+  const fallbackExecutor = createFallbackExecutor();
   const promptBuilder = createPromptBuilder(PROJECT_GENERATION_TEMPLATE);
 
   app.post<{ Body: GenerateInput }>(
@@ -68,20 +71,64 @@ export async function generateRoutes(app: FastifyInstance) {
           }
         );
 
-        // Generate code with LLM
+        // Generate code with LLM using fallback & retry
         let llmResponse;
         try {
-          const result = await llmClient.generate({
-            model: modelSelection.primaryModel,
-            prompt: builtPrompt.userPrompt,
-            maxTokens: validated.advanced?.maxTokens,
-            temperature: validated.advanced?.temperature,
-            topP: validated.advanced?.topP,
-          });
+          // Define handler with retry logic
+          const generateWithRetry = async () => {
+            return await retryWithBackoff(
+              () => llmClient.generate({
+                model: modelSelection.primaryModel,
+                prompt: builtPrompt.userPrompt,
+                maxTokens: validated.advanced?.maxTokens,
+                temperature: validated.advanced?.temperature,
+                topP: validated.advanced?.topP,
+              }),
+              { maxRetries: 2, baseDelayMs: 500 }
+            );
+          };
 
-          llmResponse = result.generatedText;
+          // Execute with fallback chain
+          const executionResult = await fallbackExecutor.executeWithFallback(
+            modelSelection.taskType,
+            async (modelId) => {
+              const retryResult = await generateWithRetry();
+              if (retryResult.success) {
+                return retryResult.result;
+              }
+              throw new Error(`Generation failed after ${retryResult.attempts} attempts`);
+            },
+            {
+              skipUnavailableModels: true,
+              onFallback: (fromModel, toModel, error) => {
+                app.log.warn(
+                  { fromModel, toModel, error: error.message },
+                  'Falling back to alternative model'
+                );
+              },
+            }
+          );
+
+          llmResponse = executionResult.result?.generatedText;
+
+          if (!llmResponse) {
+            throw new Error('No response text from LLM');
+          }
+
+          app.log.info(
+            {
+              projectId,
+              model: modelSelection.primaryModel,
+              attempts: executionResult.attempts,
+              durationMs: executionResult.durationMs,
+            },
+            'LLM generation succeeded with fallback system'
+          );
         } catch (llmError) {
-          app.log.error({ error: llmError, model: modelSelection.primaryModel }, 'LLM generation failed');
+          app.log.error(
+            { error: llmError, model: modelSelection.primaryModel, taskType: modelSelection.taskType },
+            'LLM generation failed (all fallbacks exhausted)'
+          );
 
           return reply.code(503).send({
             error: {
