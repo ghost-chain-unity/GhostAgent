@@ -242,7 +242,7 @@ export default function Page() {
                 </p>
                 <Button
                   variant="brutal"
-                  size="lg"
+                  size="md"
                   onClick={() => (session ? generate() : signIn('github'))}
                 >
                   {session ? 'Start Building' : 'Get Started Free'}
