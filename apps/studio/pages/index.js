@@ -228,8 +228,8 @@ export default function Page() {
             </div>
           </section>
 
-          <section className="w-full text-center flex flex-col items-center px-4">
-            <div className="relative p-8 md:p-12 rounded-3xl overflow-hidden w-full max-w-sm">
+          <section className="w-full text-center flex flex-col items-center">
+            <div className="relative p-8 md:p-12 rounded-3xl overflow-hidden w-full">
               <div className="absolute inset-0 bg-gradient-to-br dark:from-neon-purple/20 dark:via-neon-blue/10 dark:to-neon-cyan/20 from-neon-purple/15 via-neon-blue/10 to-neon-cyan/15" />
               <div className="absolute inset-0 border border-neon-purple/20 dark:border-white/10 rounded-3xl" />
               
