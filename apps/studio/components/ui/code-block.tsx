@@ -5,14 +5,16 @@ import { cn } from '../../lib/utils';
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 interface CodeBlockProps {
   className?: string;
-  code: string;
+  code?: string;
   language?: string;
   showLineNumbers?: boolean;
   [key: string]: any;
 }
 
-const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
-  ({ className, code, language = 'javascript', showLineNumbers = true, ...props }: CodeBlockProps, ref: React.ForwardedRef<HTMLDivElement>) => {
+const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(function CodeBlockImpl(
+  { className, code, language = 'javascript', showLineNumbers = true, ...props }: CodeBlockProps,
+  ref: React.ForwardedRef<HTMLDivElement>
+) {
     const [copied, setCopied] = React.useState(false);
 
     const handleCopy = () => {
@@ -140,8 +142,7 @@ const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
         </pre>
       </div>
     );
-  }
-);
+});
 CodeBlock.displayName = 'CodeBlock';
 
 export { CodeBlock };
