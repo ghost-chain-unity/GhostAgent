@@ -3,14 +3,20 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-// import {
-//   Tabs,
-//   TabsContent,
-//   TabsList,
-//   TabsTrigger,
-// } from '@/components/ui/tabs';
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from '@/components/ui/tabs';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown';
 import { HologramLogo } from '@/components/logo/hologram-logo';
-import { AlertCircle, CheckCircle, Info, AlertTriangle } from 'lucide-react';
+import { ExclamationCircleIcon, CheckCircleIcon, InformationCircleIcon } from '@heroicons/react/24/outline';
 
 export default function ShowcasePage() {
   const [copied, setCopied] = useState(null);
@@ -146,39 +152,80 @@ export default function ShowcasePage() {
           
           <div className="space-y-3">
             <Alert variant="success">
-              <CheckCircle className="h-4 w-4" />
+              <CheckCircleIcon className="h-4 w-4" />
               <AlertTitle>Success</AlertTitle>
               <AlertDescription>Your project was created successfully!</AlertDescription>
             </Alert>
 
             <Alert variant="destructive">
-              <AlertCircle className="h-4 w-4" />
+              <ExclamationCircleIcon className="h-4 w-4" />
               <AlertTitle>Error</AlertTitle>
               <AlertDescription>Something went wrong. Please try again.</AlertDescription>
             </Alert>
 
             <Alert variant="warning">
-              <AlertTriangle className="h-4 w-4" />
+              <ExclamationCircleIcon className="h-4 w-4" />
               <AlertTitle>Warning</AlertTitle>
               <AlertDescription>This action cannot be undone.</AlertDescription>
             </Alert>
 
             <Alert variant="info">
-              <Info className="h-4 w-4" />
+              <InformationCircleIcon className="h-4 w-4" />
               <AlertTitle>Information</AlertTitle>
               <AlertDescription>Check out our documentation for more details.</AlertDescription>
             </Alert>
           </div>
         </section>
 
-        {/* Tabs & Dropdown - Coming Soon (installing dependencies) */}
+        {/* Tabs Section */}
         <section className="mb-12">
-          <Badge variant="brutal" className="mb-4">Coming Soon</Badge>
-          <h2 className="text-3xl font-heading font-bold mb-2">Advanced Components</h2>
-          <p className="text-muted-foreground mb-6">Tabs, Dropdowns, and more</p>
+          <h2 className="text-3xl font-heading font-bold mb-2">Tabs</h2>
+          <p className="text-muted-foreground mb-6">Tabbed content interface</p>
           
-          <Card className="p-8 text-center">
-            <p className="text-muted-foreground">Advanced UI components are being installed. They will be available shortly!</p>
+          <Card>
+            <CardContent className="pt-6">
+              <Tabs defaultValue="overview" className="w-full">
+                <TabsList>
+                  <TabsTrigger value="overview">Overview</TabsTrigger>
+                  <TabsTrigger value="documentation">Documentation</TabsTrigger>
+                  <TabsTrigger value="examples">Examples</TabsTrigger>
+                </TabsList>
+                <TabsContent value="overview" className="mt-6">
+                  <p>Welcome to the component overview. Here you can see all available components and their variants.</p>
+                </TabsContent>
+                <TabsContent value="documentation" className="mt-6">
+                  <p>Complete documentation for each component including usage examples and API reference.</p>
+                </TabsContent>
+                <TabsContent value="examples" className="mt-6">
+                  <p>Real-world examples showing how to combine components for common UI patterns.</p>
+                </TabsContent>
+              </Tabs>
+            </CardContent>
+          </Card>
+        </section>
+
+        {/* Dropdown Section */}
+        <section className="mb-12">
+          <h2 className="text-3xl font-heading font-bold mb-2">Dropdown Menu</h2>
+          <p className="text-muted-foreground mb-6">Context menus and dropdown selections</p>
+          
+          <Card className="p-6">
+            <DropdownMenu>
+              <Button variant="outline-glow" asChild>
+                <DropdownMenuTrigger>Open Menu</DropdownMenuTrigger>
+              </Button>
+              <DropdownMenuContent align="start" className="w-56">
+                <DropdownMenuItem>
+                  <span>New Project</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <span>Open Project</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  <span>Settings</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </Card>
         </section>
 
