@@ -46,7 +46,7 @@ export function TerminalSimulator({
     >
       {/* Terminal header */}
       <div className={`flex items-center gap-2 mb-4 pb-3 border-b-2 ${
-        isDark ? 'border-brutal-yellow' : 'border-neon-purple'
+        isDark ? 'border-black' : 'border-neon-purple'
       }`}>
         <div className="flex gap-1.5">
           <div className="w-3 h-3 rounded-full bg-red-500" />
@@ -91,7 +91,7 @@ export function TerminalSimulator({
         {/* Button inside terminal */}
         {animationDone && (
           <div className={`mt-6 pt-4 border-t-2 ${
-            isDark ? 'border-brutal-yellow' : 'border-neon-purple'
+            isDark ? 'border-black' : 'border-neon-purple'
           }`}>
             <Button
               variant="brutal"
