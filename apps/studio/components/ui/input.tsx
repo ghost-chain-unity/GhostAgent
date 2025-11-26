@@ -2,6 +2,14 @@ import * as React from 'react';
 import { cva } from 'class-variance-authority';
 import { cn } from '../../lib/utils';
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+interface InputProps {
+  className?: string;
+  type?: string;
+  variant?: string;
+  [key: string]: any;
+}
+
 const inputVariants = cva(
   'flex w-full text-sm file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 transition-all',
   {
@@ -23,7 +31,7 @@ const inputVariants = cva(
   }
 );
 
-const Input = React.forwardRef(({ className, type, variant, ...props }, ref) => {
+const Input = React.forwardRef<HTMLInputElement, InputProps>(({ className, type, variant, ...props }: InputProps, ref: React.ForwardedRef<HTMLInputElement>) => {
   return (
     <input
       type={type}

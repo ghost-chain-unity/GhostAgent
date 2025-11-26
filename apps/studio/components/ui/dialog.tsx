@@ -3,12 +3,20 @@ import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { XMarkIcon } from '@heroicons/react/24/outline';
 import { cn } from '../../lib/utils';
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+interface DialogProps {
+  className?: string;
+  variant?: 'default' | 'glass' | 'brutal';
+  children?: React.ReactNode;
+  [key: string]: any;
+}
+
 const Dialog = DialogPrimitive.Root;
 const DialogTrigger = DialogPrimitive.Trigger;
 const DialogPortal = DialogPrimitive.Portal;
 const DialogClose = DialogPrimitive.Close;
 
-const DialogOverlay = React.forwardRef(({ className, ...props }, ref) => (
+const DialogOverlay = React.forwardRef<HTMLDivElement, DialogProps>(({ className, ...props }: DialogProps, ref: React.ForwardedRef<HTMLDivElement>) => (
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
@@ -20,8 +28,8 @@ const DialogOverlay = React.forwardRef(({ className, ...props }, ref) => (
 ));
 DialogOverlay.displayName = DialogPrimitive.Overlay.displayName;
 
-const DialogContent = React.forwardRef(
-  ({ className, variant = 'default', children, ...props }, ref) => (
+const DialogContent = React.forwardRef<HTMLDivElement, DialogProps>(
+  ({ className, variant = 'default', children, ...props }: DialogProps, ref: React.ForwardedRef<HTMLDivElement>) => (
     <DialogPortal>
       <DialogOverlay />
       <DialogPrimitive.Content
@@ -68,7 +76,7 @@ const DialogFooter = ({ className, ...props }) => (
 );
 DialogFooter.displayName = 'DialogFooter';
 
-const DialogTitle = React.forwardRef(({ className, ...props }, ref) => (
+const DialogTitle = React.forwardRef<HTMLHeadingElement, DialogProps>(({ className, ...props }: DialogProps, ref: React.ForwardedRef<HTMLHeadingElement>) => (
   <DialogPrimitive.Title
     ref={ref}
     className={cn('text-lg font-heading font-bold leading-none tracking-tight', className)}
@@ -77,7 +85,7 @@ const DialogTitle = React.forwardRef(({ className, ...props }, ref) => (
 ));
 DialogTitle.displayName = DialogPrimitive.Title.displayName;
 
-const DialogDescription = React.forwardRef(({ className, ...props }, ref) => (
+const DialogDescription = React.forwardRef<HTMLParagraphElement, DialogProps>(({ className, ...props }: DialogProps, ref: React.ForwardedRef<HTMLParagraphElement>) => (
   <DialogPrimitive.Description
     ref={ref}
     className={cn('text-sm text-muted-foreground', className)}

@@ -3,12 +3,24 @@ import * as SelectPrimitive from '@radix-ui/react-select';
 import { ChevronDownIcon, ChevronUpIcon, CheckIcon } from '@heroicons/react/24/outline';
 import { cn } from '../../lib/utils';
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+interface SelectProps {
+  className?: string;
+  children?: React.ReactNode;
+  variant?: string;
+  position?: 'popper' | 'item-aligned';
+  sideOffset?: number;
+  isActive?: boolean;
+  size?: string;
+  [key: string]: any;
+}
+
 const Select = SelectPrimitive.Root;
 const SelectGroup = SelectPrimitive.Group;
 const SelectValue = SelectPrimitive.Value;
 
-const SelectTrigger = React.forwardRef(
-  ({ className, children, variant = 'default', ...props }, ref) => (
+const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectProps>(
+  ({ className, children, variant = 'default', ...props }: SelectProps, ref: React.ForwardedRef<HTMLButtonElement>) => (
     <SelectPrimitive.Trigger
       ref={ref}
       className={cn(
@@ -32,7 +44,7 @@ const SelectTrigger = React.forwardRef(
 );
 SelectTrigger.displayName = SelectPrimitive.Trigger.displayName;
 
-const SelectScrollUpButton = React.forwardRef(({ className, ...props }, ref) => (
+const SelectScrollUpButton = React.forwardRef<HTMLDivElement, SelectProps>(({ className, ...props }: SelectProps, ref: React.ForwardedRef<HTMLDivElement>) => (
   <SelectPrimitive.ScrollUpButton
     ref={ref}
     className={cn('flex cursor-default items-center justify-center py-1', className)}
@@ -43,7 +55,7 @@ const SelectScrollUpButton = React.forwardRef(({ className, ...props }, ref) => 
 ));
 SelectScrollUpButton.displayName = SelectPrimitive.ScrollUpButton.displayName;
 
-const SelectScrollDownButton = React.forwardRef(({ className, ...props }, ref) => (
+const SelectScrollDownButton = React.forwardRef<HTMLDivElement, SelectProps>(({ className, ...props }: SelectProps, ref: React.ForwardedRef<HTMLDivElement>) => (
   <SelectPrimitive.ScrollDownButton
     ref={ref}
     className={cn('flex cursor-default items-center justify-center py-1', className)}
@@ -54,8 +66,8 @@ const SelectScrollDownButton = React.forwardRef(({ className, ...props }, ref) =
 ));
 SelectScrollDownButton.displayName = SelectPrimitive.ScrollDownButton.displayName;
 
-const SelectContent = React.forwardRef(
-  ({ className, children, position = 'popper', variant = 'default', ...props }, ref) => (
+const SelectContent = React.forwardRef<HTMLDivElement, SelectProps>(
+  ({ className, children, position = 'popper', variant = 'default', ...props }: SelectProps, ref: React.ForwardedRef<HTMLDivElement>) => (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Content
         ref={ref}
@@ -88,7 +100,7 @@ const SelectContent = React.forwardRef(
 );
 SelectContent.displayName = SelectPrimitive.Content.displayName;
 
-const SelectLabel = React.forwardRef(({ className, ...props }, ref) => (
+const SelectLabel = React.forwardRef<HTMLLabelElement, SelectProps>(({ className, ...props }: SelectProps, ref: React.ForwardedRef<HTMLLabelElement>) => (
   <SelectPrimitive.Label
     ref={ref}
     className={cn('px-2 py-1.5 text-sm font-semibold', className)}
@@ -97,7 +109,7 @@ const SelectLabel = React.forwardRef(({ className, ...props }, ref) => (
 ));
 SelectLabel.displayName = SelectPrimitive.Label.displayName;
 
-const SelectItem = React.forwardRef(({ className, children, ...props }, ref) => (
+const SelectItem = React.forwardRef<HTMLDivElement, SelectProps>(({ className, children, ...props }: SelectProps, ref: React.ForwardedRef<HTMLDivElement>) => (
   <SelectPrimitive.Item
     ref={ref}
     className={cn(
@@ -116,7 +128,7 @@ const SelectItem = React.forwardRef(({ className, children, ...props }, ref) => 
 ));
 SelectItem.displayName = SelectPrimitive.Item.displayName;
 
-const SelectSeparator = React.forwardRef(({ className, ...props }, ref) => (
+const SelectSeparator = React.forwardRef<HTMLDivElement, SelectProps>(({ className, ...props }: SelectProps, ref: React.ForwardedRef<HTMLDivElement>) => (
   <SelectPrimitive.Separator
     ref={ref}
     className={cn('-mx-1 my-1 h-px bg-muted', className)}

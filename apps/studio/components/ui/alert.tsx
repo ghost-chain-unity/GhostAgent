@@ -2,6 +2,14 @@ import * as React from 'react';
 import { cva } from 'class-variance-authority';
 import { cn } from '../../lib/utils';
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+interface AlertProps {
+  className?: string;
+  variant?: 'default' | 'destructive' | 'success' | 'warning' | 'info' | 'glass';
+  children?: React.ReactNode;
+  [key: string]: any;
+}
+
 const alertVariants = cva(
   'relative w-full rounded-lg border px-4 py-3 text-sm flex flex-col gap-2 [&>svg]:h-5 [&>svg]:w-5 [&>svg]:flex-shrink-0 [&>svg]:text-current',
   {
@@ -26,7 +34,7 @@ const alertVariants = cva(
   }
 );
 
-const Alert = React.forwardRef(({ className, variant, ...props }, ref) => (
+const Alert = React.forwardRef<HTMLDivElement, AlertProps>(({ className, variant, ...props }: AlertProps, ref: React.ForwardedRef<HTMLDivElement>) => (
   <div
     ref={ref}
     role="alert"
@@ -36,7 +44,7 @@ const Alert = React.forwardRef(({ className, variant, ...props }, ref) => (
 ));
 Alert.displayName = 'Alert';
 
-const AlertTitle = React.forwardRef(({ className, ...props }, ref) => (
+const AlertTitle = React.forwardRef<HTMLHeadingElement, AlertProps>(({ className, ...props }: AlertProps, ref: React.ForwardedRef<HTMLHeadingElement>) => (
   <h5
     ref={ref}
     className={cn('font-heading font-bold leading-none tracking-tight', className)}
@@ -45,7 +53,7 @@ const AlertTitle = React.forwardRef(({ className, ...props }, ref) => (
 ));
 AlertTitle.displayName = 'AlertTitle';
 
-const AlertDescription = React.forwardRef(({ className, ...props }, ref) => (
+const AlertDescription = React.forwardRef<HTMLDivElement, AlertProps>(({ className, ...props }: AlertProps, ref: React.ForwardedRef<HTMLDivElement>) => (
   <div
     ref={ref}
     className={cn('text-sm [&_p]:leading-relaxed', className)}

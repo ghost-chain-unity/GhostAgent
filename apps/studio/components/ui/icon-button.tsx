@@ -2,8 +2,18 @@ import * as React from 'react';
 import { cn } from '../../lib/utils';
 import { Button } from './button';
 
-const IconButton = React.forwardRef(
-  ({ className, variant = 'ghost', size = 'icon', icon: Icon, label, ...props }, ref) => {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+interface IconButtonProps {
+  className?: string;
+  variant?: string;
+  size?: string;
+  icon?: React.ComponentType<{ className?: string }>;
+  label?: string;
+  [key: string]: any;
+}
+
+const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
+  ({ className, variant = 'ghost', size = 'icon', icon: Icon, label, ...props }: IconButtonProps, ref: React.ForwardedRef<HTMLButtonElement>) => {
     return (
       <Button
         ref={ref}

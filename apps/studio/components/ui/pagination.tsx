@@ -3,7 +3,14 @@ import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
 import { cn } from '../../lib/utils';
 import { Button } from './button';
 
-const Pagination = ({ className, ...props }) => (
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+interface PaginationProps {
+  className?: string;
+  children?: React.ReactNode;
+  [key: string]: any;
+}
+
+const Pagination = ({ className, ...props }: PaginationProps) => (
   <nav
     role="navigation"
     aria-label="Pagination Navigation"
@@ -13,7 +20,7 @@ const Pagination = ({ className, ...props }) => (
 );
 Pagination.displayName = 'Pagination';
 
-const PaginationContent = React.forwardRef(({ className, ...props }, ref) => (
+const PaginationContent = React.forwardRef<HTMLUListElement, PaginationProps>(({ className, ...props }: PaginationProps, ref: React.ForwardedRef<HTMLUListElement>) => (
   <ul
     ref={ref}
     className={cn('flex flex-row items-center gap-1', className)}
@@ -22,7 +29,7 @@ const PaginationContent = React.forwardRef(({ className, ...props }, ref) => (
 ));
 PaginationContent.displayName = 'PaginationContent';
 
-const PaginationItem = React.forwardRef(({ className, ...props }, ref) => (
+const PaginationItem = React.forwardRef<HTMLLIElement, PaginationProps>(({ className, ...props }: PaginationProps, ref: React.ForwardedRef<HTMLLIElement>) => (
   <li ref={ref} className={cn('', className)} {...props} />
 ));
 PaginationItem.displayName = 'PaginationItem';

@@ -3,6 +3,16 @@ import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
 import { CheckIcon, Cog6ToothIcon } from '@heroicons/react/24/outline';
 import { cn } from '../../lib/utils';
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+interface DropdownProps {
+  className?: string;
+  inset?: boolean;
+  checked?: boolean;
+  sideOffset?: number;
+  children?: React.ReactNode;
+  [key: string]: any;
+}
+
 const DropdownMenu = DropdownMenuPrimitive.Root;
 const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger;
 const DropdownMenuGroup = DropdownMenuPrimitive.Group;
@@ -10,8 +20,8 @@ const DropdownMenuPortal = DropdownMenuPrimitive.Portal;
 const DropdownMenuSub = DropdownMenuPrimitive.Sub;
 const DropdownMenuRadioGroup = DropdownMenuPrimitive.RadioGroup;
 
-const DropdownMenuSubTrigger = React.forwardRef(
-  ({ className, inset, ...props }, ref) => (
+const DropdownMenuSubTrigger = React.forwardRef<HTMLDivElement, DropdownProps>(
+  ({ className, inset, ...props }: DropdownProps, ref: React.ForwardedRef<HTMLDivElement>) => (
     <DropdownMenuPrimitive.SubTrigger
       ref={ref}
       className={cn(
@@ -26,7 +36,7 @@ const DropdownMenuSubTrigger = React.forwardRef(
 DropdownMenuSubTrigger.displayName =
   'DropdownMenuSubTrigger';
 
-const DropdownMenuSubContent = React.forwardRef(({ className, ...props }, ref) => (
+const DropdownMenuSubContent = React.forwardRef<HTMLDivElement, DropdownProps>(({ className, ...props }: DropdownProps, ref: React.ForwardedRef<HTMLDivElement>) => (
   <DropdownMenuPrimitive.SubContent
     ref={ref}
     className={cn(
@@ -39,8 +49,8 @@ const DropdownMenuSubContent = React.forwardRef(({ className, ...props }, ref) =
 DropdownMenuSubContent.displayName =
   'DropdownMenuSubContent';
 
-const DropdownMenuContent = React.forwardRef(
-  ({ className, sideOffset = 4, ...props }, ref) => (
+const DropdownMenuContent = React.forwardRef<HTMLDivElement, DropdownProps>(
+  ({ className, sideOffset = 4, ...props }: DropdownProps, ref: React.ForwardedRef<HTMLDivElement>) => (
     <DropdownMenuPrimitive.Portal>
       <DropdownMenuPrimitive.Content
         ref={ref}
@@ -56,8 +66,8 @@ const DropdownMenuContent = React.forwardRef(
 );
 DropdownMenuContent.displayName = 'DropdownMenuContent';
 
-const DropdownMenuItem = React.forwardRef(
-  ({ className, inset, ...props }, ref) => (
+const DropdownMenuItem = React.forwardRef<HTMLDivElement, DropdownProps>(
+  ({ className, inset, ...props }: DropdownProps, ref: React.ForwardedRef<HTMLDivElement>) => (
     <DropdownMenuPrimitive.Item
       ref={ref}
       className={cn(
@@ -71,8 +81,8 @@ const DropdownMenuItem = React.forwardRef(
 );
 DropdownMenuItem.displayName = 'DropdownMenuItem';
 
-const DropdownMenuCheckboxItem = React.forwardRef(
-  ({ className, checked, ...props }, ref) => (
+const DropdownMenuCheckboxItem = React.forwardRef<HTMLDivElement, DropdownProps>(
+  ({ className, checked, ...props }: DropdownProps, ref: React.ForwardedRef<HTMLDivElement>) => (
     <DropdownMenuPrimitive.CheckboxItem
       ref={ref}
       className={cn(
@@ -93,8 +103,8 @@ const DropdownMenuCheckboxItem = React.forwardRef(
 DropdownMenuCheckboxItem.displayName =
   'DropdownMenuCheckboxItem';
 
-const DropdownMenuRadioItem = React.forwardRef(
-  ({ className, ...props }, ref) => (
+const DropdownMenuRadioItem = React.forwardRef<HTMLDivElement, DropdownProps>(
+  ({ className, ...props }: DropdownProps, ref: React.ForwardedRef<HTMLDivElement>) => (
     <DropdownMenuPrimitive.RadioItem
       ref={ref}
       className={cn(
@@ -113,8 +123,8 @@ const DropdownMenuRadioItem = React.forwardRef(
 );
 DropdownMenuRadioItem.displayName = 'DropdownMenuRadioItem';
 
-const DropdownMenuLabel = React.forwardRef(
-  ({ className, inset, ...props }, ref) => (
+const DropdownMenuLabel = React.forwardRef<HTMLDivElement, DropdownProps>(
+  ({ className, inset, ...props }: DropdownProps, ref: React.ForwardedRef<HTMLDivElement>) => (
     <DropdownMenuPrimitive.Label
       ref={ref}
       className={cn('px-2 py-1.5 text-sm font-semibold', inset && 'pl-8', className)}
@@ -124,7 +134,7 @@ const DropdownMenuLabel = React.forwardRef(
 );
 DropdownMenuLabel.displayName = 'DropdownMenuLabel';
 
-const DropdownMenuSeparator = React.forwardRef(({ className, ...props }, ref) => (
+const DropdownMenuSeparator = React.forwardRef<HTMLDivElement, DropdownProps>(({ className, ...props }: DropdownProps, ref: React.ForwardedRef<HTMLDivElement>) => (
   <DropdownMenuPrimitive.Separator
     ref={ref}
     className={cn('-mx-1 my-1 h-px bg-muted', className)}

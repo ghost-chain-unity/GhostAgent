@@ -2,6 +2,14 @@ import * as React from 'react';
 import { cva } from 'class-variance-authority';
 import { cn } from '../../lib/utils';
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+interface BadgeProps {
+  className?: string;
+  variant?: string;
+  size?: string;
+  [key: string]: any;
+}
+
 const badgeVariants = cva(
   'inline-flex items-center gap-1 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2',
   {
@@ -38,7 +46,7 @@ const badgeVariants = cva(
   }
 );
 
-function Badge({ className, variant, size, ...props }) {
+function Badge({ className, variant, size, ...props }: BadgeProps) {
   return (
     <div className={cn(badgeVariants({ variant, size, className }))} {...props} />
   );

@@ -2,8 +2,17 @@ import * as React from 'react';
 import { CheckIcon, DocumentDuplicateIcon } from '@heroicons/react/24/outline';
 import { cn } from '../../lib/utils';
 
-const CodeBlock = React.forwardRef(
-  ({ className, code, language = 'javascript', showLineNumbers = true, ...props }, ref) => {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+interface CodeBlockProps {
+  className?: string;
+  code: string;
+  language?: string;
+  showLineNumbers?: boolean;
+  [key: string]: any;
+}
+
+const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
+  ({ className, code, language = 'javascript', showLineNumbers = true, ...props }: CodeBlockProps, ref: React.ForwardedRef<HTMLDivElement>) => {
     const [copied, setCopied] = React.useState(false);
 
     const handleCopy = () => {
