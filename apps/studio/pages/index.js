@@ -10,11 +10,28 @@ import {
   CommandLineIcon,
   CloudArrowUpIcon,
   SparklesIcon,
+  GithubIcon,
+  XMarkIcon,
 } from '@heroicons/react/24/outline';
 import { StarIcon } from '@heroicons/react/24/solid';
 import { Button } from '../components/ui/button';
 import { Navbar } from '../components/layout/navbar';
 import { HologramLogo } from '../components/logo/hologram-logo';
+import {
+  Footer,
+  FooterContent,
+  FooterGrid,
+  FooterSection,
+  FooterBrand,
+  FooterBrandText,
+  FooterTitle,
+  FooterText,
+  FooterLink,
+  FooterDivider,
+  FooterBottom,
+  FooterCopyright,
+  FooterSocial,
+} from '../components/layout/footer';
 
 export default function Page() {
   const { data: session, status } = useSession();
@@ -241,17 +258,69 @@ export default function Page() {
         </div>
       </main>
 
-      <footer className="relative border-t border-neon-purple/10 dark:border-white/10 py-8 px-4">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-          <div className="flex items-center gap-3">
-            <HologramLogo className="h-8 w-8" />
-            <span className="font-heading font-bold text-sm">Ghost Agent</span>
-          </div>
-          <p className="text-sm text-muted-foreground">
-            Built with AI, for developers who ship fast
-          </p>
-        </div>
-      </footer>
+      {/* New Footer Component */}
+      <Footer>
+        <FooterContent>
+          <FooterGrid>
+            {/* Brand */}
+            <FooterSection>
+              <FooterBrand>
+                <HologramLogo className="h-6 w-6" />
+                <FooterBrandText>
+                  <FooterTitle className="text-lg">Ghost Agent</FooterTitle>
+                  <FooterText>AI-Powered Code Generation</FooterText>
+                </FooterBrandText>
+              </FooterBrand>
+            </FooterSection>
+
+            {/* Product */}
+            <FooterSection>
+              <FooterTitle>Product</FooterTitle>
+              <FooterLink href="#features">Features</FooterLink>
+              <FooterLink href="#showcase">Components</FooterLink>
+              <FooterLink href="/design-system">Design System</FooterLink>
+              <FooterLink href="#pricing">Pricing</FooterLink>
+            </FooterSection>
+
+            {/* Developers */}
+            <FooterSection>
+              <FooterTitle>Developers</FooterTitle>
+              <FooterLink href="#api">API Docs</FooterLink>
+              <FooterLink href="#github">GitHub</FooterLink>
+              <FooterLink href="#examples">Examples</FooterLink>
+              <FooterLink href="#support">Support</FooterLink>
+            </FooterSection>
+
+            {/* Legal */}
+            <FooterSection>
+              <FooterTitle>Legal</FooterTitle>
+              <FooterLink href="#privacy">Privacy Policy</FooterLink>
+              <FooterLink href="#terms">Terms of Service</FooterLink>
+              <FooterLink href="#security">Security</FooterLink>
+              <FooterLink href="#contact">Contact</FooterLink>
+            </FooterSection>
+          </FooterGrid>
+
+          <FooterDivider />
+
+          <FooterBottom>
+            <FooterCopyright>
+              © 2025 Ghost Agent. All rights reserved. • Built with AI & Passion
+            </FooterCopyright>
+            <FooterSocial>
+              <a
+                href="https://github.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2 hover:text-neon-purple transition-colors"
+                title="GitHub"
+              >
+                <GithubIcon className="h-5 w-5" />
+              </a>
+            </FooterSocial>
+          </FooterBottom>
+        </FooterContent>
+      </Footer>
     </div>
   );
 }
