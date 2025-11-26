@@ -265,7 +265,7 @@ export default function Example() {
             </div>
             <div>
               <p className="text-xs text-muted-foreground font-mono uppercase mb-2">Code (JetBrains Mono)</p>
-              <code className="font-mono bg-muted p-2 rounded">const hello = () => "world"</code>
+              <code className="font-mono bg-muted p-2 rounded">{'const message = "Hello World"'}</code>
             </div>
           </div>
         </section>
