@@ -290,6 +290,11 @@ export default function Page(): JSX.Element {
                   size="lg"
                   onClick={() => (session ? generate() : signIn('github'))}
                   suppressHydrationWarning
+                  className={`transition-all duration-300 ${
+                    animationDone 
+                      ? 'scale-104 shadow-[0_0_30px_rgba(250,204,21,0.6)] dark:shadow-[0_0_30px_rgba(168,85,247,0.6)]' 
+                      : ''
+                  }`}
                 >
                   {session ? 'BUILD NOW' : 'START BUILD'}
                   <ArrowRightIcon className="h-5 w-5" />
