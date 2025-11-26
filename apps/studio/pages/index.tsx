@@ -49,10 +49,10 @@ export default function Page(): JSX.Element {
 
   const terminalLines = useMemo(
     () => [
-      { text: 'ghost-agent fix', delay: 0, speed: 40 },
-      { text: 'Debugged', delay: 500, speed: 50 },
-      { text: 'Refactored', delay: 300, speed: 50 },
-      { text: 'Dependencies updated', delay: 300, speed: 40 },
+      { text: 'ghost-agent fix', delay: 0, speed: 80 },
+      { text: 'Debugged', delay: 600, speed: 100 },
+      { text: 'Refactored', delay: 400, speed: 100 },
+      { text: 'Dependencies updated', delay: 400, speed: 80 },
     ],
     []
   );

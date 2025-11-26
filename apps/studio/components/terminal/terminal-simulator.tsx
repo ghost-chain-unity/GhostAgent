@@ -94,7 +94,7 @@ export function TerminalSimulator({
 
         {/* Button inside terminal */}
         {animationDone && (
-          <div className={`mt-6 pt-4 border-t-2 ${
+          <div className={`mt-6 pt-4 border-t-2 animate-in fade-in slide-in-from-bottom-4 duration-500 ${
             isDark ? 'border-black' : 'border-neon-purple'
           }`}>
             <Button
