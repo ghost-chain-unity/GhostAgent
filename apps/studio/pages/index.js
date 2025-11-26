@@ -111,9 +111,9 @@ export default function Page() {
         )}
       </Navbar>
 
-      <main className="relative flex-1 pt-32 pb-20 px-4">
-        <div className="max-w-6xl mx-auto h-full flex flex-col">
-          <section className="text-center mb-32">
+      <main className="relative flex-1 pt-32 pb-20 px-4 flex flex-col">
+        <div className="w-full max-w-6xl mx-auto flex flex-col">
+          <section className="w-full text-center mb-32 flex flex-col items-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-neon-purple/10 dark:bg-neon-purple/20 border border-neon-purple/30 text-neon-purple text-sm font-medium mb-8">
               <SparklesIcon className="h-4 w-4" />
               AI-Powered Code Generation
