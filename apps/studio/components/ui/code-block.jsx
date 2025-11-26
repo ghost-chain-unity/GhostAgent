@@ -43,22 +43,22 @@ const CodeBlock = React.forwardRef(
         <pre className="overflow-x-auto p-4 text-sm font-mono text-foreground">
           <code>
             {lines.map((line, i) => {
-              // Comprehensive syntax highlighting
+              // Comprehensive syntax highlighting with inline styles
               let highlightedLine = line
-                // Keywords - Cyan
-                .replace(/\b(import|export|from|function|const|let|var|return|if|else|for|while|class|interface|type|async|await|default|new|extends|implements)\b/g, '<span class="text-neon-cyan">$1</span>')
-                // Strings - Green
-                .replace(/(['"`])(.*?)\1/g, '<span class="text-brutal-success">$1$2$1</span>')
-                // Numbers - Yellow
-                .replace(/\b(\d+)\b/g, '<span class="text-neon-yellow">$1</span>')
-                // Semicolons - Purple
-                .replace(/;/g, '<span class="text-neon-purple">;</span>')
-                // Class names (dot notation) - Pink
-                .replace(/\.([a-zA-Z_$][a-zA-Z0-9_$]*)/g, '.<span class="text-neon-pink">$1</span>')
-                // Function calls - Light Cyan
-                .replace(/([a-zA-Z_$][a-zA-Z0-9_$]*)\s*\(/g, '<span class="text-neon-cyan">$1</span>(')
-                // Brackets and braces - Muted
-                .replace(/([{}[\]():])/g, '<span class="text-muted-foreground">$1</span>');
+                // Keywords - Cyan #0891B2
+                .replace(/\b(import|export|from|function|const|let|var|return|if|else|for|while|class|interface|type|async|await|default|new|extends|implements)\b/g, '<span style="color: #0891B2; font-weight: 500;">$1</span>')
+                // Strings - Green #22C55E
+                .replace(/(['"`])(.*?)\1/g, '<span style="color: #22C55E;">$1$2$1</span>')
+                // Numbers - Yellow #FACC15
+                .replace(/\b(\d+)\b/g, '<span style="color: #FACC15;">$1</span>')
+                // Semicolons - Purple #7C3AED
+                .replace(/;/g, '<span style="color: #7C3AED;">;</span>')
+                // Class names (dot notation) - Pink #DB2777
+                .replace(/\.([a-zA-Z_$][a-zA-Z0-9_$]*)/g, '.<span style="color: #DB2777;">$1</span>')
+                // Function calls - Cyan #0891B2
+                .replace(/([a-zA-Z_$][a-zA-Z0-9_$]*)\s*\(/g, '<span style="color: #0891B2; font-weight: 500;">$1</span>(')
+                // Brackets and braces - Orange #F97316
+                .replace(/([{}[\]():])/g, '<span style="color: #F97316;">$1</span>');
               
               return (
                 <div key={i} className="flex items-start">
