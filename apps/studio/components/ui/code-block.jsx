@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Check, Copy } from 'lucide-react';
+import { CheckIcon, DocumentDuplicateIcon } from '@heroicons/react/24/outline';
 import { cn } from '../../lib/utils';
 
 const CodeBlock = React.forwardRef(
@@ -32,9 +32,9 @@ const CodeBlock = React.forwardRef(
             title="Copy code"
           >
             {copied ? (
-              <Check className="h-4 w-4 text-brutal-success" />
+              <CheckIcon className="h-4 w-4 text-brutal-success" />
             ) : (
-              <Copy className="h-4 w-4 text-muted-foreground" />
+              <DocumentDuplicateIcon className="h-4 w-4 text-muted-foreground" />
             )}
           </button>
         </div>

@@ -1,6 +1,6 @@
 import * as React from 'react';
 import * as SheetPrimitive from '@radix-ui/react-dialog';
-import { Menu, X } from 'lucide-react';
+import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
 import { cn } from '../../lib/utils';
 import { Button } from './button';
 
@@ -86,7 +86,7 @@ const SidebarDrawerTrigger = React.forwardRef(({ className, ...props }, ref) => 
     className={cn('md:hidden', className)}
     {...props}
   >
-    <Menu className="h-5 w-5" />
+    <Bars3Icon className="h-5 w-5" />
     <span className="sr-only">Toggle sidebar</span>
   </Button>
 ));
@@ -102,7 +102,7 @@ const SidebarDrawerContent = React.forwardRef(({ className, ...props }, ref) => 
     {...props}
   >
     <SheetPrimitive.Close className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-background">
-      <X className="h-4 w-4" />
+      <XMarkIcon className="h-4 w-4" />
       <span className="sr-only">Close</span>
     </SheetPrimitive.Close>
   </SheetPrimitive.Content>
