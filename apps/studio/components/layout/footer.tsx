@@ -58,7 +58,7 @@ const FooterSection = React.forwardRef<HTMLDivElement, FooterProps>(({ className
 ));
 FooterSection.displayName = 'FooterSection';
 
-const FooterBrand = React.forwardRef(({ className, children, ...props }, ref) => (
+const FooterBrand = React.forwardRef<HTMLDivElement, FooterProps>(({ className, children, ...props }, ref) => (
   <div
     ref={ref}
     className={cn('flex items-center gap-2', className)}
@@ -69,7 +69,7 @@ const FooterBrand = React.forwardRef(({ className, children, ...props }, ref) =>
 ));
 FooterBrand.displayName = 'FooterBrand';
 
-const FooterBrandText = React.forwardRef(({ className, children, ...props }, ref) => (
+const FooterBrandText = React.forwardRef<HTMLDivElement, FooterProps>(({ className, children, ...props }, ref) => (
   <div
     ref={ref}
     className={cn('space-y-1', className)}
@@ -80,7 +80,7 @@ const FooterBrandText = React.forwardRef(({ className, children, ...props }, ref
 ));
 FooterBrandText.displayName = 'FooterBrandText';
 
-const FooterTitle = React.forwardRef(({ className, children, ...props }, ref) => (
+const FooterTitle = React.forwardRef<HTMLHeadingElement, FooterProps>(({ className, children, ...props }, ref) => (
   <h3
     ref={ref}
     className={cn('font-heading font-bold text-black dark:text-white text-lg uppercase tracking-tight mb-1', className)}
@@ -91,7 +91,7 @@ const FooterTitle = React.forwardRef(({ className, children, ...props }, ref) =>
 ));
 FooterTitle.displayName = 'FooterTitle';
 
-const FooterText = React.forwardRef(({ className, children, ...props }, ref) => (
+const FooterText = React.forwardRef<HTMLParagraphElement, FooterProps>(({ className, children, ...props }, ref) => (
   <p
     ref={ref}
     className={cn('text-sm text-black/70 dark:text-white/80', className)}
@@ -102,7 +102,7 @@ const FooterText = React.forwardRef(({ className, children, ...props }, ref) => 
 ));
 FooterText.displayName = 'FooterText';
 
-const FooterLink = React.forwardRef(({ className, children, ...props }, ref) => (
+const FooterLink = React.forwardRef<HTMLAnchorElement, FooterProps>(({ className, children, ...props }, ref) => (
   <a
     ref={ref}
     className={cn(
@@ -116,7 +116,7 @@ const FooterLink = React.forwardRef(({ className, children, ...props }, ref) => 
 ));
 FooterLink.displayName = 'FooterLink';
 
-const FooterDivider = React.forwardRef(({ className, children, ...props }, ref) => (
+const FooterDivider = React.forwardRef<HTMLDivElement, FooterProps>(({ className, children, ...props }, ref) => (
   <div
     ref={ref}
     className={cn('border-t-2 border-black py-6', className)}
@@ -127,7 +127,7 @@ const FooterDivider = React.forwardRef(({ className, children, ...props }, ref) 
 ));
 FooterDivider.displayName = 'FooterDivider';
 
-const FooterBottom = React.forwardRef(({ className, children, ...props }, ref) => (
+const FooterBottom = React.forwardRef<HTMLDivElement, FooterProps>(({ className, children, ...props }, ref) => (
   <div
     ref={ref}
     className={cn('flex flex-col items-center justify-between gap-4 md:flex-row', className)}
@@ -138,7 +138,7 @@ const FooterBottom = React.forwardRef(({ className, children, ...props }, ref) =
 ));
 FooterBottom.displayName = 'FooterBottom';
 
-const FooterCopyright = React.forwardRef(({ className, children, ...props }, ref) => (
+const FooterCopyright = React.forwardRef<HTMLParagraphElement, FooterProps>(({ className, children, ...props }, ref) => (
   <p
     ref={ref}
     className={cn('text-xs text-black/50 dark:text-white/60', className)}
@@ -149,7 +149,7 @@ const FooterCopyright = React.forwardRef(({ className, children, ...props }, ref
 ));
 FooterCopyright.displayName = 'FooterCopyright';
 
-const FooterSocial = React.forwardRef(({ className, children, ...props }, ref) => (
+const FooterSocial = React.forwardRef<HTMLDivElement, FooterProps>(({ className, children, ...props }, ref) => (
   <div
     ref={ref}
     className={cn('flex items-center gap-4', className)}
