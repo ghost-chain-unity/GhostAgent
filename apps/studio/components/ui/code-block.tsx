@@ -11,29 +11,25 @@ interface CodeBlockProps {
   [key: string]: any;
 }
 
-const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(function CodeBlockImpl(
-  { className, code = '', language = 'javascript', showLineNumbers = true, ...props }: CodeBlockProps,
-  ref: React.ForwardedRef<HTMLDivElement>
-) {
-    const [copied, setCopied] = React.useState(false);
+function CodeBlock({ className, code = '', language = 'javascript', showLineNumbers = true, ...props }: CodeBlockProps): JSX.Element {
+  const [copied, setCopied] = React.useState(false);
 
-    const handleCopy = () => {
-      navigator.clipboard.writeText(code);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    };
+  const handleCopy = () => {
+    navigator.clipboard.writeText(code);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
-    const lines = code.split('\n');
+  const lines = code.split('\n');
 
-    return (
-      <div
-        ref={ref}
-        className={cn(
-          'relative overflow-hidden rounded-lg border border-muted bg-muted/30 backdrop-blur-sm',
-          className
-        )}
-        {...props}
-      >
+  return (
+    <div
+      className={cn(
+        'relative overflow-hidden rounded-lg border border-muted bg-muted/30 backdrop-blur-sm',
+        className
+      )}
+      {...props}
+    >
         {/* Header */}
         <div className="flex items-center justify-between border-b border-muted bg-muted/50 px-4 py-2">
           <span className="text-xs font-mono text-muted-foreground uppercase">{language}</span>
@@ -134,9 +130,8 @@ const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(function Code
             })}
           </code>
         </pre>
-      </div>
-    );
-});
-CodeBlock.displayName = 'CodeBlock';
+    </div>
+  );
+}
 
 export { CodeBlock };

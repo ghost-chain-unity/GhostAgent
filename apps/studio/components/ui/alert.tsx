@@ -34,32 +34,35 @@ const alertVariants = cva(
   }
 );
 
-const Alert = React.forwardRef<HTMLDivElement, AlertProps>(({ className, variant, ...props }: AlertProps, ref: React.ForwardedRef<HTMLDivElement>) => (
-  <div
-    ref={ref}
-    role="alert"
-    className={cn(alertVariants({ variant }), className)}
-    {...props}
-  />
-));
+function Alert({ className, variant, ...props }: AlertProps): JSX.Element {
+  return (
+    <div
+      role="alert"
+      className={cn(alertVariants({ variant }), className)}
+      {...props}
+    />
+  );
+}
 Alert.displayName = 'Alert';
 
-const AlertTitle = React.forwardRef<HTMLHeadingElement, AlertProps>(({ className, ...props }: AlertProps, ref: React.ForwardedRef<HTMLHeadingElement>) => (
-  <h5
-    ref={ref}
-    className={cn('font-heading font-bold leading-none tracking-tight', className)}
-    {...props}
-  />
-));
+function AlertTitle({ className, ...props }: AlertProps): JSX.Element {
+  return (
+    <h5
+      className={cn('font-heading font-bold leading-none tracking-tight', className)}
+      {...props}
+    />
+  );
+}
 AlertTitle.displayName = 'AlertTitle';
 
-const AlertDescription = React.forwardRef<HTMLDivElement, AlertProps>(({ className, ...props }: AlertProps, ref: React.ForwardedRef<HTMLDivElement>) => (
-  <div
-    ref={ref}
-    className={cn('text-sm [&_p]:leading-relaxed', className)}
-    {...props}
-  />
-));
+function AlertDescription({ className, ...props }: AlertProps): JSX.Element {
+  return (
+    <div
+      className={cn('text-sm [&_p]:leading-relaxed', className)}
+      {...props}
+    />
+  );
+}
 AlertDescription.displayName = 'AlertDescription';
 
 export { Alert, AlertTitle, AlertDescription, alertVariants };

@@ -21,15 +21,14 @@ const textareaVariants = cva(
   }
 );
 
-const Textarea = React.forwardRef<HTMLTextAreaElement, React.TextareaHTMLAttributes<HTMLTextAreaElement> & { variant?: 'default' | 'glass' | 'brutal' }>(({ className, variant, ...props }, ref) => {
+function Textarea({ className, variant, ...props }: React.TextareaHTMLAttributes<HTMLTextAreaElement> & { variant?: 'default' | 'glass' | 'brutal' }): JSX.Element {
   return (
     <textarea
       className={cn(textareaVariants({ variant, className }))}
-      ref={ref}
       {...props}
     />
   );
-});
+}
 Textarea.displayName = 'Textarea';
 
 export { Textarea, textareaVariants };

@@ -20,18 +20,21 @@ const Pagination = ({ className, ...props }: PaginationProps): JSX.Element => (
 );
 Pagination.displayName = 'Pagination';
 
-const PaginationContent = React.forwardRef<HTMLUListElement, PaginationProps>(({ className, ...props }: PaginationProps, ref: React.ForwardedRef<HTMLUListElement>) => (
-  <ul
-    ref={ref}
-    className={cn('flex flex-row items-center gap-1', className)}
-    {...props}
-  />
-));
+function PaginationContent({ className, ...props }: PaginationProps): JSX.Element {
+  return (
+    <ul
+      className={cn('flex flex-row items-center gap-1', className)}
+      {...props}
+    />
+  );
+}
 PaginationContent.displayName = 'PaginationContent';
 
-const PaginationItem = React.forwardRef<HTMLLIElement, PaginationProps>(({ className, ...props }: PaginationProps, ref: React.ForwardedRef<HTMLLIElement>) => (
-  <li ref={ref} className={cn('', className)} {...props} />
-));
+function PaginationItem({ className, ...props }: PaginationProps): JSX.Element {
+  return (
+    <li className={cn('', className)} {...props} />
+  );
+}
 PaginationItem.displayName = 'PaginationItem';
 
 const PaginationLink = ({

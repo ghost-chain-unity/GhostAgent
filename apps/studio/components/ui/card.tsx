@@ -33,54 +33,61 @@ const cardVariants = cva('rounded-xl transition-all', {
   },
 });
 
-const Card = React.forwardRef<HTMLDivElement, CardProps>(({ className, variant, ...props }: CardProps, ref: React.ForwardedRef<HTMLDivElement>) => (
-  <div
-    ref={ref}
-    className={cn(cardVariants({ variant, className }))}
-    {...props}
-  />
-));
+function Card({ className, variant, ...props }: CardProps): JSX.Element {
+  return (
+    <div
+      className={cn(cardVariants({ variant, className }))}
+      {...props}
+    />
+  );
+}
 Card.displayName = 'Card';
 
-const CardHeader = React.forwardRef<HTMLDivElement, CardProps>(({ className, ...props }: CardProps, ref: React.ForwardedRef<HTMLDivElement>) => (
-  <div
-    ref={ref}
-    className={cn('flex flex-col space-y-1.5 p-6', className)}
-    {...props}
-  />
-));
+function CardHeader({ className, ...props }: CardProps): JSX.Element {
+  return (
+    <div
+      className={cn('flex flex-col space-y-1.5 p-6', className)}
+      {...props}
+    />
+  );
+}
 CardHeader.displayName = 'CardHeader';
 
-const CardTitle = React.forwardRef<HTMLHeadingElement, CardProps>(({ className, ...props }: CardProps, ref: React.ForwardedRef<HTMLHeadingElement>) => (
-  <h3
-    ref={ref}
-    className={cn('text-2xl font-heading font-bold leading-none tracking-tight', className)}
-    {...props}
-  />
-));
+function CardTitle({ className, ...props }: CardProps): JSX.Element {
+  return (
+    <h3
+      className={cn('text-2xl font-heading font-bold leading-none tracking-tight', className)}
+      {...props}
+    />
+  );
+}
 CardTitle.displayName = 'CardTitle';
 
-const CardDescription = React.forwardRef<HTMLParagraphElement, CardProps>(({ className, ...props }: CardProps, ref: React.ForwardedRef<HTMLParagraphElement>) => (
-  <p
-    ref={ref}
-    className={cn('text-sm text-muted-foreground', className)}
-    {...props}
-  />
-));
+function CardDescription({ className, ...props }: CardProps): JSX.Element {
+  return (
+    <p
+      className={cn('text-sm text-muted-foreground', className)}
+      {...props}
+    />
+  );
+}
 CardDescription.displayName = 'CardDescription';
 
-const CardContent = React.forwardRef<HTMLDivElement, CardProps>(({ className, ...props }: CardProps, ref: React.ForwardedRef<HTMLDivElement>) => (
-  <div ref={ref} className={cn('p-6 pt-0', className)} {...props} />
-));
+function CardContent({ className, ...props }: CardProps): JSX.Element {
+  return (
+    <div className={cn('p-6 pt-0', className)} {...props} />
+  );
+}
 CardContent.displayName = 'CardContent';
 
-const CardFooter = React.forwardRef<HTMLDivElement, CardProps>(({ className, ...props }: CardProps, ref: React.ForwardedRef<HTMLDivElement>) => (
-  <div
-    ref={ref}
-    className={cn('flex items-center p-6 pt-0', className)}
-    {...props}
-  />
-));
+function CardFooter({ className, ...props }: CardProps): JSX.Element {
+  return (
+    <div
+      className={cn('flex items-center p-6 pt-0', className)}
+      {...props}
+    />
+  );
+}
 CardFooter.displayName = 'CardFooter';
 
 export { Card, CardHeader, CardFooter, CardTitle, CardDescription, CardContent, cardVariants };
