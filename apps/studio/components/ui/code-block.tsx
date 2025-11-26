@@ -101,7 +101,7 @@ const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(function Code
                 }
               }
               
-              const colors = {
+              const colors: Record<string, string> = {
                 keyword: '#0891B2',
                 string: '#22C55E',
                 number: '#FACC15',
@@ -120,7 +120,7 @@ const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(function Code
                   )}
                   <span className="flex-1">
                     {tokens.map((token, j) => 
-                      colors[token.type] ? (
+                      colors[token.type as keyof typeof colors] ? (
                         <span key={j} style={{ color: colors[token.type], fontWeight: token.type === 'keyword' || token.type === 'function' ? 500 : 'normal' }}>
                           {token.text}
                         </span>
