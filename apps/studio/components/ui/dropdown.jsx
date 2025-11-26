@@ -1,6 +1,6 @@
 import * as React from 'react';
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
-import { CheckIcon, ChevronRightIcon, Cog6ToothIcon } from '@heroicons/react/24/outline';
+import { CheckIcon, Cog6ToothIcon } from '@heroicons/react/24/outline';
 import { cn } from '../../lib/utils';
 
 const DropdownMenu = DropdownMenuPrimitive.Root;

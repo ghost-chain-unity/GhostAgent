@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { cn } from '../../lib/utils';
-import { Button, buttonVariants } from './button';
+import { Button } from './button';
 
 const IconButton = React.forwardRef(
   ({ className, variant = 'ghost', size = 'icon', icon: Icon, label, ...props }, ref) => {
