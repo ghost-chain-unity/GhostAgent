@@ -9,6 +9,10 @@ This project is a full-stack monorepo application designed to build web projects
 - I want iterative development.
 - Do not make changes to the file `GHOST_AGENT_ROADMAP.md`.
 
+## Phase Completion Checklist
+- ✅ **Phase 0.6**: Custom Scrollbar - Neobrutalist animated scrollbar with yellow default state, neon purple active state, glassmorphic effects, and full light/dark mode support. COMPLETED
+- ✅ **Phase 0**: Landing page styling - Dark theme unified, neobrutalist buttons with yellow/purple states, GitHub authentication UI, responsive design. COMPLETED
+
 ## System Architecture
 The project is structured as a monorepo using Turborepo and pnpm workspaces, encompassing both frontend and backend applications.
 
