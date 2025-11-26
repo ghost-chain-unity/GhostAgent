@@ -8,12 +8,13 @@ import { GenerateSchema, type GenerateInput } from '../types/validation.js';
 import { LLMClient } from '../services/llm/index.js';
 import { ModelRouter } from '../services/router/index.js';
 import { parseResponse } from '../services/parser/index.js';
-import { buildProjectPrompt, createPromptBuilder } from '../services/prompts/index.js';
+import { buildProjectPrompt, createPromptBuilder, PROJECT_GENERATION_TEMPLATE } from '../services/prompts/index.js';
 import type { RouterRequest } from '../services/router/types.js';
 
 export async function generateRoutes(app: FastifyInstance) {
   const llmClient = new LLMClient();
   const modelRouter = new ModelRouter();
+  const promptBuilder = createPromptBuilder(PROJECT_GENERATION_TEMPLATE);
 
   app.post<{ Body: GenerateInput }>(
     '/api/v1/generate',
