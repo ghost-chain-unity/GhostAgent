@@ -20,7 +20,7 @@
      * LIGHT MODE COLORS - LOCKED
      * Used for default light theme
      */
-    --background: 0 0% 98%;        /* #F7F5FF - off-white with purple tint */
+    --background: 0 0% 100%;        /* #FFFFFF - pure white */
     --foreground: 0 0% 8%;          /* #0D0D14 - almost black */
     
     --card: 0 0% 100%;              /* #FFFFFF - pure white */
