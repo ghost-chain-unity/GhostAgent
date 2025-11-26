@@ -91,9 +91,9 @@ export default function Page() {
   ];
 
   return (
-    <div className="bg-white dark:bg-gray-950 relative w-full">
-      <div className="fixed inset-0 bg-gradient-light dark:bg-gradient-dark pointer-events-none z-0" />
-      <div className="fixed inset-0 bg-mesh-gradient-light dark:bg-mesh-gradient pointer-events-none z-0" />
+    <div className="relative w-full min-h-screen bg-white dark:bg-gray-950">
+      <div className="fixed inset-0 pointer-events-none z-0 hidden dark:block dark:bg-gradient-dark" />
+      <div className="fixed inset-0 pointer-events-none z-0 hidden dark:block dark:bg-mesh-gradient" />
       
       <div className="relative z-10 min-h-screen flex flex-col">
       <Navbar variant="glass">
