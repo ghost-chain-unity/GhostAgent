@@ -6,7 +6,7 @@ import { cn } from '../../lib/utils';
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 interface ButtonProps {
   className?: string;
-  variant?: 'default' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link' | 'brutal' | 'brutal-outline' | 'outline-glow' | 'gradient' | 'gradient-outline' | 'neon';
+  variant?: 'default' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link' | 'brutal' | 'brutal-outline' | 'outline-glow' | 'gradient' | 'gradient-outline' | 'neon' | 'glass';
   size?: 'default' | 'sm' | 'lg' | 'xl' | 'icon' | 'icon-sm' | 'icon-lg';
   asChild?: boolean;
   [key: string]: any;
