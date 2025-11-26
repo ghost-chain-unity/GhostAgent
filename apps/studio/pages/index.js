@@ -95,7 +95,12 @@ export default function Page() {
       <div className="relative z-10 min-h-screen flex flex-col">
       <Navbar variant="glass">
         {!session ? (
-          <Button variant="gradient" size="sm" onClick={() => signIn('github')}>
+          <Button 
+            variant="brutal" 
+            size="sm" 
+            onClick={() => signIn('github')}
+            className="bg-purple-500 dark:bg-purple-600 border-purple-600 dark:border-purple-700 text-white hover:shadow-brutal-lg"
+          >
             <SparklesIcon className="h-4 w-4" />
             Sign in with GitHub
           </Button>
