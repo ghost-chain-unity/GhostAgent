@@ -273,33 +273,26 @@ export default function Page(): JSX.Element {
             </div>
           </section>
 
-          <section className="w-full text-center flex flex-col items-center">
-            <div className="relative p-8 md:p-12 rounded-3xl overflow-hidden w-full">
-              <div className="absolute inset-0 bg-gradient-to-br dark:from-neon-purple/20 dark:via-neon-blue/10 dark:to-neon-cyan/20 from-neon-purple/15 via-neon-blue/10 to-neon-cyan/15" />
-              <div className="absolute inset-0 border border-neon-purple/20 dark:border-white/10 rounded-3xl" />
-              
-              <div className="relative z-10 flex flex-col items-center">
-                <h2 className="text-4xl md:text-5xl font-heading font-black mb-4">
-                  Ready to build something <span className="gradient-text">amazing</span>?
-                </h2>
-                <p className="text-lg text-muted-foreground mb-8">
-                  Join developers worldwide who are shipping faster with Ghost Agent
-                </p>
-                <Button
-                  variant="brutal"
-                  size="lg"
-                  onClick={() => (session ? generate() : signIn('github'))}
-                  suppressHydrationWarning
-                  className={`transition-all duration-300 ${
-                    animationDone 
-                      ? 'scale-104 shadow-[0_0_30px_rgba(250,204,21,0.6)] dark:shadow-[0_0_30px_rgba(168,85,247,0.6)]' 
-                      : ''
-                  }`}
-                >
-                  {session ? 'BUILD NOW' : 'START BUILD'}
-                  <ArrowRightIcon className="h-5 w-5" />
-                </Button>
-              </div>
+          <section className="w-full text-center py-20">
+            <div className="max-w-2xl mx-auto">
+              <h2 className="text-4xl md:text-5xl font-heading font-black mb-4">
+                Ready to build something <span className="gradient-text">amazing</span>?
+              </h2>
+              <p className="text-lg text-muted-foreground mb-12">
+                Join developers worldwide who are shipping faster with Ghost Agent
+              </p>
+              <button
+                onClick={() => (session ? generate() : signIn('github'))}
+                suppressHydrationWarning
+                className={`px-8 py-4 bg-brutal-yellow text-black font-bold rounded-lg flex items-center gap-2 mx-auto hover:bg-yellow-400 transition-all duration-300 ${
+                  animationDone 
+                    ? 'scale-104 shadow-[0_0_30px_rgba(250,204,21,0.6)] dark:shadow-[0_0_30px_rgba(168,85,247,0.6)]' 
+                    : ''
+                }`}
+              >
+                🚀 {session ? 'BUILD NOW' : 'START BUILD'}
+                <ArrowRightIcon className="h-5 w-5" />
+              </button>
             </div>
           </section>
         </div>
