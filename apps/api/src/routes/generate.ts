@@ -3,98 +3,193 @@ import { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
 import { v4 as uuidv4 } from 'uuid';
 import { getDb } from '../db/index.js';
 import { projects, projectFiles } from '../db/schema.js';
-import type { GenerateResponse, ProjectFile } from '../types/index.js';
+import type { GenerateResponse } from '../types/index.js';
 import { GenerateSchema, type GenerateInput } from '../types/validation.js';
-import { createRateLimitMiddleware, RateLimitPresets } from '../middleware/rateLimit.js';
-import {
-  formatSSEMessage,
-  STREAMING_CONFIG,
-  type StreamingStartedEvent,
-  type StreamingGeneratingEvent,
-  type StreamingFileCompletedEvent,
-  type StreamingCompletedEvent,
-  type StreamingErrorEvent,
-} from '../types/streaming.js';
+import { llmClient } from '../services/llm.js';
+import { selectModel, analyzeComplexity, logModelSelection, getModelConfig } from '../services/model-router.js';
+import { parseGeneratedProject, detectLanguage } from '../services/response-parser.js';
+import { buildPrompt, PROMPTS, validatePrompt, optimizePrompt } from '../prompts/index.js';
 
 export async function generateRoutes(app: FastifyInstance) {
-  const generationRateLimit = createRateLimitMiddleware(RateLimitPresets.generation, 'combined');
-
   app.post<{ Body: GenerateInput }>(
     '/api/v1/generate',
-    { preHandler: [generationRateLimit] },
     async (request: FastifyRequest<{ Body: GenerateInput }>, reply: FastifyReply) => {
       try {
+        // Validate request
         const validated = GenerateSchema.parse(request.body);
+
+        // Validate prompt
+        const { valid, errors } = validatePrompt(validated.prompt);
+        if (!valid) {
+          return reply.code(400).send({
+            error: {
+              code: 'INVALID_PROMPT',
+              message: 'Prompt validation failed',
+              statusCode: 400,
+              details: { errors },
+              requestId: request.id,
+              timestamp: new Date().toISOString(),
+            },
+          });
+        }
 
         const db = getDb();
         const projectId = uuidv4();
 
+        // Analyze prompt complexity
+        const complexity = analyzeComplexity(validated.prompt);
+
+        // Select appropriate model
+        const model = selectModel(complexity, validated.language, validated.model);
+        const modelConfig = getModelConfig(model);
+
+        logModelSelection(complexity, validated.language, model, 'Auto-selected based on analysis');
+
+        app.log.info(
+          {
+            projectId,
+            complexity,
+            model,
+            language: validated.language,
+          },
+          'Starting code generation'
+        );
+
+        // Create project record
         await db.insert(projects).values({
           id: projectId,
-          userId: 'placeholder-user-id',
+          userId: 'placeholder-user-id', // TODO: Extract from JWT
           name: validated.prompt.substring(0, 100),
           language: validated.language,
           template: validated.template,
           metadata: {
-            model: validated.model || 'auto',
+            model,
+            complexity,
             prompt: validated.prompt,
             advancedOptions: validated.advanced,
           },
         });
 
-        const mockFiles = [
-          {
-            path: 'package.json',
-            content: JSON.stringify(
-              {
-                name: 'generated-project',
-                version: '0.1.0',
-                type: 'module',
-                scripts: { dev: 'node src/index.js' },
-              },
-              null,
-              2
-            ),
-            language: 'json',
-          },
-          {
-            path: 'README.md',
-            content: `# Generated Project\n\n${validated.prompt}\n`,
-            language: 'markdown',
-          },
-        ];
+        // Build prompt with template
+        const frameworkName = validated.template || 'vanilla';
+        const extraRequirements =
+          validated.template && validated.template.length > 0
+            ? `\n- Template/Framework: ${validated.template}`
+            : '';
 
-        for (const file of mockFiles) {
+        const ext = getExtensionForLanguage(validated.language);
+
+        const fullPrompt = buildPrompt(PROMPTS.generateProject, {
+          description: validated.prompt,
+          language: validated.language,
+          framework: frameworkName,
+          ext,
+          extraRequirements,
+        });
+
+        const optimized = optimizePrompt(fullPrompt);
+
+        // Call LLM
+        let llmResponse: string;
+        try {
+          const result = await llmClient.generate({
+            model: model,
+            prompt: optimized,
+            maxTokens: validated.advanced?.maxTokens || modelConfig.maxTokens,
+            temperature: validated.advanced?.temperature || modelConfig.temperature,
+            topP: validated.advanced?.topP,
+          });
+
+          llmResponse = result.text;
+        } catch (llmError) {
+          app.log.error({ error: llmError, model }, 'LLM generation failed');
+
+          return reply.code(503).send({
+            error: {
+              code: 'LLM_ERROR',
+              message: 'Code generation service temporarily unavailable',
+              statusCode: 503,
+              requestId: request.id,
+              timestamp: new Date().toISOString(),
+            },
+          });
+        }
+
+        // Parse response
+        const parsed = parseGeneratedProject(llmResponse);
+
+        if (parsed.files.length === 0) {
+          app.log.warn({ projectId }, 'No files generated');
+
+          return reply.code(400).send({
+            error: {
+              code: 'NO_FILES_GENERATED',
+              message: 'Failed to generate project files from model response',
+              statusCode: 400,
+              details: { errors: parsed.errors },
+              requestId: request.id,
+              timestamp: new Date().toISOString(),
+            },
+          });
+        }
+
+        // Store files in database
+        for (const file of parsed.files) {
           await db.insert(projectFiles).values({
             id: uuidv4(),
             projectId,
             path: file.path,
             content: file.content,
-            language: file.language,
+            language: file.language || detectLanguage(file.path),
             size: file.content.length,
           });
         }
 
+        app.log.info(
+          {
+            projectId,
+            fileCount: parsed.files.length,
+            totalSize: parsed.files.reduce((sum, f) => sum + f.content.length, 0),
+          },
+          'Project generation completed'
+        );
+
         const response: GenerateResponse = {
           projectId,
           status: 'completed',
-          files: mockFiles,
+          files: parsed.files,
           metadata: {
             language: validated.language,
-            framework: 'generic',
-            estimatedSize: '2.5MB',
+            framework: frameworkName,
+            complexity,
+            model,
+            filesCount: parsed.files.length,
           },
-          downloadUrl: `https://ghostagent.com/download/${projectId}.zip`,
+          downloadUrl: `/api/v1/projects/${projectId}/download`,
         };
 
         return reply.code(200).send(response);
       } catch (error: any) {
-        app.log.error(error);
-        return reply.code(400).send({
+        app.log.error({ error, requestId: request.id }, 'Generation endpoint error');
+
+        if (error.name === 'ZodError') {
+          return reply.code(400).send({
+            error: {
+              code: 'VALIDATION_ERROR',
+              message: 'Request validation failed',
+              statusCode: 400,
+              details: { issues: error.issues },
+              requestId: request.id,
+              timestamp: new Date().toISOString(),
+            },
+          });
+        }
+
+        return reply.code(500).send({
           error: {
-            code: 'VALIDATION_ERROR',
-            message: error.message,
-            statusCode: 400,
+            code: 'INTERNAL_SERVER_ERROR',
+            message: error.message || 'An unexpected error occurred',
+            statusCode: 500,
             requestId: request.id,
             timestamp: new Date().toISOString(),
           },
@@ -102,202 +197,27 @@ export async function generateRoutes(app: FastifyInstance) {
       }
     }
   );
+}
 
-  app.post<{ Body: GenerateInput }>(
-    '/api/v1/generate/stream',
-    { preHandler: [generationRateLimit] },
-    async (request: FastifyRequest<{ Body: GenerateInput }>, reply: FastifyReply) => {
-      const raw = reply.raw;
-      let heartbeatInterval: NodeJS.Timeout | null = null;
-      let timeoutTimer: NodeJS.Timeout | null = null;
-      let isConnectionClosed = false;
+/**
+ * Get file extension for programming language
+ */
+function getExtensionForLanguage(language: string): string {
+  const extensions: Record<string, string> = {
+    javascript: 'js',
+    typescript: 'ts',
+    python: 'py',
+    go: 'go',
+    rust: 'rs',
+    java: 'java',
+    cpp: 'cpp',
+    csharp: 'cs',
+    kotlin: 'kt',
+    ruby: 'rb',
+    php: 'php',
+    swift: 'swift',
+    kotlin: 'kt',
+  };
 
-      const cleanup = () => {
-        isConnectionClosed = true;
-        if (heartbeatInterval) {
-          clearInterval(heartbeatInterval);
-          heartbeatInterval = null;
-        }
-        if (timeoutTimer) {
-          clearTimeout(timeoutTimer);
-          timeoutTimer = null;
-        }
-      };
-
-      request.raw.on('close', cleanup);
-      request.raw.on('error', cleanup);
-
-      const sendEvent = (event: string, data: object): boolean => {
-        if (isConnectionClosed) return false;
-        try {
-          raw.write(formatSSEMessage(event as any, data));
-          return true;
-        } catch {
-          cleanup();
-          return false;
-        }
-      };
-
-      try {
-        const validated = GenerateSchema.parse(request.body);
-
-        reply.raw.writeHead(200, {
-          'Content-Type': STREAMING_CONFIG.CONTENT_TYPE,
-          'Cache-Control': STREAMING_CONFIG.CACHE_CONTROL,
-          'Connection': STREAMING_CONFIG.CONNECTION,
-          'X-Accel-Buffering': 'no',
-        });
-
-        heartbeatInterval = setInterval(() => {
-          if (!isConnectionClosed) {
-            sendEvent('heartbeat', { type: 'heartbeat', timestamp: new Date().toISOString() });
-          }
-        }, STREAMING_CONFIG.HEARTBEAT_INTERVAL_MS);
-
-        timeoutTimer = setTimeout(() => {
-          if (!isConnectionClosed) {
-            const errorEvent: StreamingErrorEvent = {
-              type: 'error',
-              message: 'Generation timed out after 60 seconds',
-              code: 'GENERATION_TIMEOUT',
-            };
-            sendEvent('error', errorEvent);
-            cleanup();
-            raw.end();
-          }
-        }, STREAMING_CONFIG.GENERATION_TIMEOUT_MS);
-
-        const db = getDb();
-        const projectId = uuidv4();
-
-        const startedEvent: StreamingStartedEvent = {
-          type: 'started',
-          projectId,
-          timestamp: new Date().toISOString(),
-        };
-        if (!sendEvent('progress', startedEvent)) {
-          cleanup();
-          return;
-        }
-
-        await db.insert(projects).values({
-          id: projectId,
-          userId: 'placeholder-user-id',
-          name: validated.prompt.substring(0, 100),
-          language: validated.language,
-          template: validated.template,
-          metadata: {
-            model: validated.model || 'auto',
-            prompt: validated.prompt,
-            advancedOptions: validated.advanced,
-          },
-        });
-
-        const mockFiles: ProjectFile[] = [
-          {
-            path: 'package.json',
-            content: JSON.stringify(
-              {
-                name: 'generated-project',
-                version: '0.1.0',
-                type: 'module',
-                scripts: { dev: 'node src/index.js' },
-              },
-              null,
-              2
-            ),
-            language: 'json',
-          },
-          {
-            path: 'src/index.js',
-            content: `// Generated by Ghost Agent\nconsole.log('Hello from ${validated.prompt.substring(0, 50)}');\n`,
-            language: 'javascript',
-          },
-          {
-            path: 'README.md',
-            content: `# Generated Project\n\n${validated.prompt}\n`,
-            language: 'markdown',
-          },
-        ];
-
-        for (let i = 0; i < mockFiles.length; i++) {
-          if (isConnectionClosed) break;
-
-          const file = mockFiles[i];
-
-          const generatingEvent: StreamingGeneratingEvent = {
-            type: 'generating',
-            message: `Generating ${file.path}...`,
-            progress: Math.round(((i + 0.5) / mockFiles.length) * 100),
-          };
-          if (!sendEvent('progress', generatingEvent)) break;
-
-          await new Promise(resolve => setTimeout(resolve, 300));
-
-          await db.insert(projectFiles).values({
-            id: uuidv4(),
-            projectId,
-            path: file.path,
-            content: file.content,
-            language: file.language,
-            size: file.content.length,
-          });
-
-          const fileCompletedEvent: StreamingFileCompletedEvent = {
-            type: 'file_completed',
-            file,
-          };
-          if (!sendEvent('file', fileCompletedEvent)) break;
-
-          await new Promise(resolve => setTimeout(resolve, 100));
-        }
-
-        if (!isConnectionClosed) {
-          const completedEvent: StreamingCompletedEvent = {
-            type: 'completed',
-            projectId,
-            totalFiles: mockFiles.length,
-            metadata: {
-              language: validated.language,
-              framework: 'generic',
-              estimatedSize: '2.5MB',
-            },
-            downloadUrl: `https://ghostagent.com/download/${projectId}.zip`,
-          };
-          sendEvent('complete', completedEvent);
-        }
-
-        cleanup();
-        raw.end();
-      } catch (error: any) {
-        app.log.error(error);
-
-        if (!isConnectionClosed) {
-          try {
-            if (!reply.raw.headersSent) {
-              reply.raw.writeHead(200, {
-                'Content-Type': STREAMING_CONFIG.CONTENT_TYPE,
-                'Cache-Control': STREAMING_CONFIG.CACHE_CONTROL,
-                'Connection': STREAMING_CONFIG.CONNECTION,
-              });
-            }
-
-            const errorEvent: StreamingErrorEvent = {
-              type: 'error',
-              message: error.message || 'An unexpected error occurred',
-              code: error.code || 'GENERATION_ERROR',
-            };
-            sendEvent('error', errorEvent);
-          } catch {
-          }
-        }
-
-        cleanup();
-        try {
-          raw.end();
-        } catch {
-        }
-      }
-    }
-  );
+  return extensions[language.toLowerCase()] || 'txt';
 }
