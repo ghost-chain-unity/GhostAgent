@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -173,7 +174,7 @@ export default function DesignSystemPage() {
               <CardContent className="space-y-4">
                 <div>
                   <p className="text-xs text-muted-foreground font-mono uppercase mb-2">Inline Code</p>
-                  <code className="font-mono bg-muted px-2 py-1 rounded text-sm">const variable = "value"</code>
+                  <code className="font-mono bg-muted px-2 py-1 rounded text-sm">const variable = &quot;value&quot;</code>
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground font-mono uppercase mb-2">Code Block</p>
@@ -321,7 +322,7 @@ export default function DesignSystemPage() {
               <ol className="space-y-4 list-decimal list-inside">
                 <li>
                   <span className="font-semibold">Create GitHub Issue</span>
-                  <p className="text-sm text-muted-foreground ml-6">Open issue: `design: {feature-name}`</p>
+                  <p className="text-sm text-muted-foreground ml-6">Open issue: &quot;design: feature-name&quot;</p>
                 </li>
                 <li>
                   <span className="font-semibold">Include Documentation</span>
@@ -354,7 +355,7 @@ export default function DesignSystemPage() {
             <div className="flex gap-4 justify-center flex-wrap">
               <Button variant="brutal" size="lg">View Components</Button>
               <Button variant="outline-glow" size="lg" asChild>
-                <a href="/showcase">Showcase</a>
+                <Link href="/showcase">Showcase</Link>
               </Button>
             </div>
           </div>
