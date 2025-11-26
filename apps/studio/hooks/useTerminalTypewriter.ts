@@ -18,62 +18,63 @@ export function useTerminalTypewriter(
     let isMounted = true;
     const timeouts: NodeJS.Timeout[] = [];
 
-    // Type each line sequentially
-    (async () => {
-      const result: string[] = [];
-      let totalElapsed = 0;
+    // Flatten everything into a list of timed events
+    const flatSequence: Array<{ lineIdx: number; char: string; time: number }> = [];
+    let currentTime = 0;
 
-      for (let lineIdx = 0; lineIdx < lines.length; lineIdx++) {
-        const line = lines[lineIdx];
-        const speed = line.speed ?? 50;
-        const lineDelay = line.delay ?? 0;
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      const speed = line.speed ?? 50;
+      const delay = line.delay ?? 0;
 
-        // Wait for line delay
-        totalElapsed += lineDelay;
-        
-        await new Promise<void>((resolve) => {
-          const t = setTimeout(resolve, lineDelay);
-          timeouts.push(t);
+      currentTime += delay;
+
+      for (let j = 0; j < line.text.length; j++) {
+        flatSequence.push({
+          lineIdx: i,
+          char: line.text[j],
+          time: currentTime,
         });
+        currentTime += speed;
+      }
+    }
 
-        // Type each character
-        result[lineIdx] = '';
-        for (let charIdx = 0; charIdx < line.text.length; charIdx++) {
-          await new Promise<void>((resolve) => {
-            const t = setTimeout(() => {
-              if (isMounted) {
-                result[lineIdx] += line.text[charIdx];
-                setDisplayLines([...result]);
-              }
-              resolve();
-            }, speed);
-            timeouts.push(t);
-          });
+    // Initialize result array
+    const lineStates = new Array(lines.length).fill('');
+
+    // Schedule each character with absolute timing
+    flatSequence.forEach((event) => {
+      const t = setTimeout(() => {
+        if (!isMounted) return;
+        lineStates[event.lineIdx] += event.char;
+        setDisplayLines([...lineStates]);
+      }, event.time);
+      timeouts.push(t);
+    });
+
+    // Schedule completion
+    if (flatSequence.length > 0) {
+      const completeT = setTimeout(() => {
+        if (isMounted) {
+          setIsComplete(true);
+          setCursorVisible(false);
+          options.onComplete?.();
         }
-      }
+      }, currentTime + 50);
+      timeouts.push(completeT);
+    }
 
-      if (isMounted) {
-        setIsComplete(true);
-        setCursorVisible(false);
-        options.onComplete?.();
-      }
-    })();
-
-    // Cursor animation
-    const cursorInterval = setInterval(() => {
-      setCursorVisible((prev) => !prev);
+    // Cursor blink
+    const blinkInterval = setInterval(() => {
+      setCursorVisible((v) => !v);
     }, 500);
 
     return () => {
       isMounted = false;
       timeouts.forEach(clearTimeout);
-      clearInterval(cursorInterval);
+      clearInterval(blinkInterval);
     };
   }, [lines, options]);
 
-  return {
-    displayLines,
-    isComplete,
-    cursorVisible,
-  };
+  return { displayLines, isComplete, cursorVisible };
 }
