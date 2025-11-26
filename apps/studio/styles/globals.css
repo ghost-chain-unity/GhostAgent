@@ -208,10 +208,6 @@ html {
 
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(135deg, #0891B2 0%, #0891B2 100%);
-  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="%23000000"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 5.25 7.5 7.5 7.5-7.5m-15 6 7.5 7.5 7.5-7.5" /></svg>');
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 11px 11px;
   border: 4px solid #000000;
   border-radius: 0;
   box-shadow: 5px 5px 0px #000000, inset 2px 2px 0 rgba(124, 58, 237, 0.2);
@@ -221,12 +217,7 @@ html {
 
 ::-webkit-scrollbar-thumb:hover {
   background-color: #7C3AED;
-  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="%23000000"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 5.25 7.5 7.5 7.5-7.5m-15 6 7.5 7.5 7.5-7.5" /></svg>');
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 11px 11px;
   box-shadow: 6px 6px 0px #000000, inset 2px 2px 0 rgba(219, 39, 119, 0.3);
-  animation: scrollbarPulse 0.6s ease-in-out;
 }
 
 ::-webkit-scrollbar-thumb:active {
@@ -236,6 +227,7 @@ html {
   background-position: center;
   background-size: 11px 11px;
   box-shadow: 4px 4px 0px #000000, inset 2px 2px 0 rgba(8, 145, 178, 0.2);
+  animation: scrollbarPulse 0.6s ease-in-out;
 }
 
 /* Dark Mode Scrollbar */
@@ -255,10 +247,6 @@ html {
 
 .dark ::-webkit-scrollbar-thumb {
   background-color: #06B6D4;
-  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23FFFFFF" stroke="%23FFFFFF" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>');
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 12px 12px;
   border: 4px solid #0891B2;
   border-radius: 0;
   box-shadow: 5px 5px 0px #0891B2, inset 2px 2px 0 rgba(168, 85, 247, 0.3);
@@ -267,23 +255,19 @@ html {
 
 .dark ::-webkit-scrollbar-thumb:hover {
   background-color: #A855F7;
-  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23FFFFFF" stroke="%23FFFFFF" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>');
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 12px 12px;
   border-color: #DB2777;
   box-shadow: 6px 6px 0px #DB2777, inset 2px 2px 0 rgba(236, 72, 153, 0.4);
-  animation: scrollbarPulse 0.6s ease-in-out;
 }
 
 .dark ::-webkit-scrollbar-thumb:active {
   background-color: #EC4899;
-  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23FFFFFF" stroke="%23FFFFFF" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>');
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="%23FFFFFF"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 5.25 7.5 7.5 7.5-7.5m-15 6 7.5 7.5 7.5-7.5" /></svg>');
   background-repeat: no-repeat;
   background-position: center;
-  background-size: 12px 12px;
+  background-size: 11px 11px;
   border-color: #06B6D4;
   box-shadow: 4px 4px 0px #06B6D4, inset 2px 2px 0 rgba(6, 182, 212, 0.2);
+  animation: scrollbarPulse 0.6s ease-in-out;
 }
 
 /* Firefox Standard Scrollbar */
