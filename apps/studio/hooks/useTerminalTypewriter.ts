@@ -16,37 +16,38 @@ export function useTerminalTypewriter(
 
   useEffect(() => {
     let isMounted = true;
-    let timeouts: NodeJS.Timeout[] = [];
+    const timeouts: NodeJS.Timeout[] = [];
 
-    const typeAllLines = async () => {
-      const result: string[] = new Array(lines.length).fill('');
+    // Type each line sequentially
+    (async () => {
+      const result: string[] = [];
+      let totalElapsed = 0;
 
       for (let lineIdx = 0; lineIdx < lines.length; lineIdx++) {
         const line = lines[lineIdx];
+        const speed = line.speed ?? 50;
         const lineDelay = line.delay ?? 0;
-        const typeSpeed = line.speed ?? 50;
 
-        // Wait before typing this line
-        if (lineDelay > 0) {
-          await new Promise<void>((resolve) => {
-            const timeout = setTimeout(resolve, lineDelay);
-            timeouts.push(timeout);
-          });
-        }
+        // Wait for line delay
+        totalElapsed += lineDelay;
+        
+        await new Promise<void>((resolve) => {
+          const t = setTimeout(resolve, lineDelay);
+          timeouts.push(t);
+        });
 
-        // Type each character of this line
+        // Type each character
+        result[lineIdx] = '';
         for (let charIdx = 0; charIdx < line.text.length; charIdx++) {
-          if (!isMounted) return;
-
           await new Promise<void>((resolve) => {
-            const timeout = setTimeout(() => {
+            const t = setTimeout(() => {
               if (isMounted) {
-                result[lineIdx] += line.text.charAt(charIdx);
+                result[lineIdx] += line.text[charIdx];
                 setDisplayLines([...result]);
               }
               resolve();
-            }, typeSpeed);
-            timeouts.push(timeout);
+            }, speed);
+            timeouts.push(t);
           });
         }
       }
@@ -56,16 +57,12 @@ export function useTerminalTypewriter(
         setCursorVisible(false);
         options.onComplete?.();
       }
-    };
+    })();
 
-    // Cursor blinking animation
+    // Cursor animation
     const cursorInterval = setInterval(() => {
-      if (!isComplete) {
-        setCursorVisible((prev) => !prev);
-      }
+      setCursorVisible((prev) => !prev);
     }, 500);
-
-    typeAllLines();
 
     return () => {
       isMounted = false;
