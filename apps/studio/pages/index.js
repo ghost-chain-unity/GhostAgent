@@ -76,8 +76,8 @@ export default function Page() {
 
   return (
     <div className="min-h-screen bg-background relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-dark" />
-      <div className="absolute inset-0 bg-mesh-gradient" />
+      <div className="absolute inset-0 dark:bg-gradient-dark" />
+      <div className="absolute inset-0 dark:bg-mesh-gradient light:hidden" />
       
       <Navbar variant="glass">
         {!session ? (
@@ -100,7 +100,7 @@ export default function Page() {
       <main className="relative pt-32 pb-20 px-4">
         <div className="max-w-6xl mx-auto">
           <section className="text-center mb-32">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-neon-purple/10 border border-neon-purple/30 text-neon-purple text-sm font-medium mb-8">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-neon-purple/10 dark:bg-neon-purple/20 border border-neon-purple/30 text-neon-purple text-sm font-medium mb-8">
               <SparklesIcon className="h-4 w-4" />
               AI-Powered Code Generation
             </div>
@@ -167,7 +167,7 @@ export default function Page() {
               {features.map((feature, idx) => (
                 <div
                   key={idx}
-                  className={`group relative p-6 rounded-2xl bg-card/50 backdrop-blur-sm border border-white/10 transition-all duration-300 hover:border-white/20 hover:-translate-y-1 ${feature.glow} card-shine`}
+                  className={`group relative p-6 rounded-2xl bg-card/50 dark:bg-card/30 backdrop-blur-sm border border-neon-purple/20 dark:border-white/10 transition-all duration-300 hover:border-neon-purple/50 dark:hover:border-white/20 hover:-translate-y-1 ${feature.glow} card-shine`}
                 >
                   <div className={`inline-flex p-3 rounded-xl bg-gradient-to-br ${feature.gradient} mb-4`}>
                     <feature.icon className="h-6 w-6 text-white" />
@@ -185,7 +185,7 @@ export default function Page() {
 
           <section id="how-it-works" className="mb-32">
             <div className="text-center mb-16">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-neon-cyan/10 border border-neon-cyan/30 text-neon-cyan text-sm font-medium mb-6">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-neon-cyan/10 dark:bg-neon-cyan/20 border border-neon-cyan/30 text-neon-cyan text-sm font-medium mb-6">
                 <RocketLaunchIcon className="h-4 w-4" />
                 How It Works
               </div>
@@ -196,13 +196,13 @@ export default function Page() {
 
             <div className="grid md:grid-cols-3 gap-8">
               {[
-                { num: '01', title: 'Describe Your Project', desc: 'Tell Ghost Agent what you want to build in plain English', color: 'text-neon-purple', border: 'border-neon-purple/30 hover:border-neon-purple', shadow: 'hover:shadow-glow-purple' },
-                { num: '02', title: 'AI Generates Code', desc: 'Our multi-model AI creates production-ready code instantly', color: 'text-neon-cyan', border: 'border-neon-cyan/30 hover:border-neon-cyan', shadow: 'hover:shadow-glow-cyan' },
-                { num: '03', title: 'Deploy & Iterate', desc: 'Download, deploy to GitHub, and continue improving with AI', color: 'text-brutal-yellow', border: 'border-brutal-yellow/30 hover:border-brutal-yellow', shadow: 'hover:shadow-glow-yellow' },
+                { num: '01', title: 'Describe Your Project', desc: 'Tell Ghost Agent what you want to build in plain English', color: 'text-neon-purple', border: 'border-neon-purple/30 dark:border-neon-purple/20 hover:border-neon-purple/60 dark:hover:border-neon-purple/40', shadow: 'hover:shadow-glow-purple' },
+                { num: '02', title: 'AI Generates Code', desc: 'Our multi-model AI creates production-ready code instantly', color: 'text-neon-cyan', border: 'border-neon-cyan/30 dark:border-neon-cyan/20 hover:border-neon-cyan/60 dark:hover:border-neon-cyan/40', shadow: 'hover:shadow-glow-cyan' },
+                { num: '03', title: 'Deploy & Iterate', desc: 'Download, deploy to GitHub, and continue improving with AI', color: 'text-brutal-yellow', border: 'border-brutal-yellow/30 dark:border-brutal-yellow/20 hover:border-brutal-yellow/60 dark:hover:border-brutal-yellow/40', shadow: 'hover:shadow-glow-yellow' },
               ].map((step, idx) => (
                 <div
                   key={idx}
-                  className={`relative p-8 rounded-2xl bg-card/30 backdrop-blur-sm border ${step.border} transition-all duration-300 ${step.shadow}`}
+                  className={`relative p-8 rounded-2xl bg-card/50 dark:bg-card/30 backdrop-blur-sm border ${step.border} transition-all duration-300 ${step.shadow}`}
                 >
                   <div className={`text-6xl font-heading font-black ${step.color} mb-4 opacity-80`}>
                     {step.num}
@@ -216,8 +216,8 @@ export default function Page() {
 
           <section className="text-center">
             <div className="relative p-12 md:p-16 rounded-3xl overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-neon-purple/20 via-neon-blue/10 to-neon-cyan/20" />
-              <div className="absolute inset-0 border border-white/10 rounded-3xl" />
+              <div className="absolute inset-0 bg-gradient-to-br dark:from-neon-purple/20 dark:via-neon-blue/10 dark:to-neon-cyan/20 from-neon-purple/15 via-neon-blue/10 to-neon-cyan/15" />
+              <div className="absolute inset-0 border border-neon-purple/20 dark:border-white/10 rounded-3xl" />
               
               <div className="relative z-10">
                 <h2 className="text-4xl md:text-5xl font-heading font-black mb-4">
@@ -240,10 +240,10 @@ export default function Page() {
         </div>
       </main>
 
-      <footer className="relative border-t border-white/10 py-8 px-4">
+      <footer className="relative border-t border-neon-purple/10 dark:border-white/10 py-8 px-4">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="flex items-center gap-2">
-            <div className="p-1.5 rounded-lg bg-gradient-to-br from-neon-purple to-neon-pink">
+            <div className="p-1.5 rounded-lg bg-gradient-to-br from-neon-purple to-neon-pink shadow-glow-purple">
               <SparklesIcon className="h-4 w-4 text-white" />
             </div>
             <span className="font-heading font-bold text-sm">Ghost Agent</span>
