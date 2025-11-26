@@ -168,15 +168,15 @@ export default function Page(): React.ReactElement {
             <div className="flex items-center justify-center gap-6 mt-10 text-sm text-muted-foreground">
               <div className="flex items-center gap-2">
                 <CheckCircleIcon className="h-5 w-5 text-brutal-success" />
-                Free to start
+                Free Tier
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircleIcon className="h-5 w-5 text-brutal-success" />
-                No credit card
+                Usage-based
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircleIcon className="h-5 w-5 text-brutal-success" />
-                GitHub integration
+                GitHub Native
               </div>
             </div>
           </section>
