@@ -235,7 +235,7 @@ export default function ShowcasePage() {
           <p className="text-muted-foreground mb-6">Syntax-highlighted code display</p>
           
           <Card className="p-6 bg-muted/30 font-mono text-sm overflow-x-auto">
-            <pre className="text-foreground">
+            <pre className="text-foreground whitespace-pre-wrap break-words">
 {`import { Button } from '@/components/ui/button'
 
 export default function Example() {
