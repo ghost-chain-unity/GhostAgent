@@ -22,6 +22,7 @@ import { GithubIcon } from '@/components/icons/github-icon';
 import { Button } from '../components/ui/button';
 import { Navbar } from '../components/layout/navbar';
 import { HologramLogo } from '../components/logo/hologram-logo';
+import { TerminalSimulator } from '../components/terminal/terminal-simulator';
 import {
   Footer,
   FooterContent,
@@ -148,17 +149,15 @@ export default function Page(): React.ReactElement {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              {session ? (
-                <Button variant="brutal" size="lg" onClick={generate}>
-                  <RocketLaunchIcon className="h-5 w-5" />
-                  BUILD NOW
-                </Button>
-              ) : (
-                <Button variant="brutal" size="lg" onClick={() => signIn('github')}>
-                  <SparklesIcon className="h-5 w-5" />
-                  START BUILD
-                </Button>
-              )}
+              <Button 
+                variant="brutal" 
+                size="lg" 
+                onClick={() => (session ? generate() : signIn('github'))}
+                suppressHydrationWarning
+              >
+                <RocketLaunchIcon className="h-5 w-5" />
+                {session ? 'BUILD NOW' : 'START BUILD'}
+              </Button>
               <Button variant="outline-glow" size="lg">
                 <CodeBracketIcon className="h-5 w-5" />
                 View Demo
@@ -214,6 +213,26 @@ export default function Page(): React.ReactElement {
             </div>
           </section>
 
+          <section className="mb-32">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl md:text-4xl font-heading font-black mb-4 gradient-text">
+                Watch It In Action
+              </h2>
+              <p className="text-muted-foreground mb-8">See Ghost Agent fix code in real-time</p>
+            </div>
+            <div className="flex justify-center mb-32">
+              <TerminalSimulator
+                lines={[
+                  { text: 'ghost-agent fix', delay: 0, speed: 40 },
+                  { text: 'Debugged', delay: 500, speed: 50 },
+                  { text: 'Refactored', delay: 300, speed: 50 },
+                  { text: 'Dependencies updated', delay: 300, speed: 40 },
+                ]}
+                className="max-w-md w-full"
+              />
+            </div>
+          </section>
+
           <section id="how-it-works" className="mb-32">
             <div className="text-center mb-16">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-neon-cyan/10 dark:bg-neon-cyan/20 border border-neon-cyan/30 text-neon-cyan text-sm font-medium mb-6">
@@ -261,6 +280,7 @@ export default function Page(): React.ReactElement {
                   variant="brutal"
                   size="lg"
                   onClick={() => (session ? generate() : signIn('github'))}
+                  suppressHydrationWarning
                 >
                   {session ? 'BUILD NOW' : 'START BUILD'}
                   <ArrowRightIcon className="h-5 w-5" />
