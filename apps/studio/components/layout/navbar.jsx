@@ -5,13 +5,12 @@ import {
   MoonIcon,
   Bars3Icon,
   XMarkIcon,
-  SparklesIcon,
   CodeBracketIcon,
   RocketLaunchIcon,
 } from '@heroicons/react/24/outline';
 import { cn } from '../../lib/utils';
+import { HologramLogo } from '../logo/hologram-logo';
 import { Button } from '../ui/button';
-import { IconButton } from '../ui/icon-button';
 
 const Navbar = React.forwardRef(
   ({ className, variant = 'glass', children, ...props }, ref) => {
@@ -36,15 +35,14 @@ const Navbar = React.forwardRef(
         {...props}
       >
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="flex items-center gap-2">
-              <div className="p-2 rounded-xl bg-gradient-to-br from-neon-purple to-neon-pink shadow-glow-purple">
-                <SparklesIcon className="h-5 w-5 text-white" />
-              </div>
-              <span className="text-xl font-heading font-bold gradient-text">
-                Ghost Agent
-              </span>
+          <div className="flex items-center gap-3">
+            {/* Premium Hologram Logo */}
+            <div className="flex items-center justify-center">
+              <HologramLogo className="h-6 w-6" />
             </div>
+            <span className="text-xl font-heading font-bold gradient-text">
+              Ghost Agent
+            </span>
           </div>
 
           <div className="hidden md:flex items-center gap-1">

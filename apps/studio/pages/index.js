@@ -1,6 +1,5 @@
 import { useSession, signIn, signOut } from 'next-auth/react';
 import {
-  SparklesIcon,
   CodeBracketIcon,
   CpuChipIcon,
   BoltIcon,
@@ -10,10 +9,12 @@ import {
   CubeTransparentIcon,
   CommandLineIcon,
   CloudArrowUpIcon,
+  SparklesIcon,
 } from '@heroicons/react/24/outline';
 import { StarIcon } from '@heroicons/react/24/solid';
 import { Button } from '../components/ui/button';
 import { Navbar } from '../components/layout/navbar';
+import { HologramLogo } from '../components/logo/hologram-logo';
 
 export default function Page() {
   const { data: session, status } = useSession();
@@ -242,10 +243,8 @@ export default function Page() {
 
       <footer className="relative border-t border-neon-purple/10 dark:border-white/10 py-8 px-4">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-          <div className="flex items-center gap-2">
-            <div className="p-1.5 rounded-lg bg-gradient-to-br from-neon-purple to-neon-pink shadow-glow-purple">
-              <SparklesIcon className="h-4 w-4 text-white" />
-            </div>
+          <div className="flex items-center gap-3">
+            <HologramLogo className="h-5 w-5" />
             <span className="font-heading font-bold text-sm">Ghost Agent</span>
           </div>
           <p className="text-sm text-muted-foreground">
