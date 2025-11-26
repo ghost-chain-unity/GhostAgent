@@ -167,8 +167,8 @@ export default function Page(): JSX.Element {
                 onClick={() => (session ? generate() : signIn('github'))}
                 suppressHydrationWarning
               >
-                <RocketLaunchIcon className="h-5 w-5" />
                 {session ? 'BUILD NOW' : 'START BUILD'}
+                <ArrowRightIcon className="h-5 w-5" />
               </Button>
               <Button variant="outline-glow" size="lg">
                 <CodeBracketIcon className="h-5 w-5" />
