@@ -19,8 +19,7 @@ export function useTerminalTypewriter(
     let timeouts: NodeJS.Timeout[] = [];
 
     const typeAllLines = async () => {
-      const result: string[] = [];
-      let totalDelay = 0;
+      const result: string[] = new Array(lines.length).fill('');
 
       for (let lineIdx = 0; lineIdx < lines.length; lineIdx++) {
         const line = lines[lineIdx];
@@ -28,30 +27,28 @@ export function useTerminalTypewriter(
         const typeSpeed = line.speed ?? 50;
 
         // Wait before typing this line
-        totalDelay += lineDelay;
-        
+        if (lineDelay > 0) {
+          await new Promise<void>((resolve) => {
+            const timeout = setTimeout(resolve, lineDelay);
+            timeouts.push(timeout);
+          });
+        }
+
+        // Type each character of this line
         for (let charIdx = 0; charIdx < line.text.length; charIdx++) {
           if (!isMounted) return;
 
           await new Promise<void>((resolve) => {
             const timeout = setTimeout(() => {
               if (isMounted) {
-                if (!result[lineIdx]) {
-                  result[lineIdx] = '';
-                }
                 result[lineIdx] += line.text.charAt(charIdx);
                 setDisplayLines([...result]);
               }
               resolve();
-            }, totalDelay + typeSpeed);
+            }, typeSpeed);
             timeouts.push(timeout);
           });
-
-          totalDelay = 0;
         }
-
-        // Add delay before next line only
-        totalDelay = lineDelay;
       }
 
       if (isMounted) {
