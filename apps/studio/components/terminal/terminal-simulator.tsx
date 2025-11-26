@@ -10,12 +10,18 @@ export interface TerminalSimulatorProps {
   lines: TerminalLineConfig[];
   className?: string;
   onComplete?: () => void;
+  animationDone?: boolean;
+  onButtonClick?: () => void;
+  isLoggedIn?: boolean;
 }
 
 export function TerminalSimulator({
   lines,
   className = '',
   onComplete,
+  animationDone = false,
+  onButtonClick,
+  isLoggedIn = false,
 }: TerminalSimulatorProps) {
   const { displayLines, cursorVisible } = useTerminalTypewriter(lines, { onComplete });
   const [isMounted, setIsMounted] = useState(false);
@@ -60,6 +66,18 @@ export function TerminalSimulator({
           </>
         ) : (
           <div className="text-yellow-600/40">$ ghost-agent fix</div>
+        )}
+
+        {/* Button inside terminal */}
+        {animationDone && (
+          <div className="mt-6 pt-4 border-t border-brutal-yellow/20">
+            <button
+              onClick={onButtonClick}
+              className="w-full px-4 py-2 bg-brutal-yellow text-black font-bold rounded-lg hover:bg-yellow-400 transition-all duration-300 scale-104 shadow-[0_0_30px_rgba(250,204,21,0.6)]"
+            >
+              🚀 {isLoggedIn ? 'BUILD NOW' : 'START BUILD'}
+            </button>
+          </div>
         )}
       </div>
     </div>

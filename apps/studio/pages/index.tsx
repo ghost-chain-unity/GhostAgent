@@ -233,20 +233,15 @@ export default function Page(): JSX.Element {
               </h2>
               <p className="text-muted-foreground mb-8">See Ghost Agent fix code in real-time</p>
             </div>
-            <div className="flex flex-col items-center gap-8">
+            <div className="flex justify-center mb-32">
               <TerminalSimulator
                 lines={terminalLines}
                 className="max-w-md w-full"
                 onComplete={() => setAnimationDone(true)}
+                animationDone={animationDone}
+                onButtonClick={() => (session ? generate() : signIn('github'))}
+                isLoggedIn={!!session}
               />
-              {animationDone && (
-                <button
-                  onClick={() => (session ? generate() : signIn('github'))}
-                  className="px-6 py-3 bg-brutal-yellow text-black font-bold rounded-lg hover:bg-yellow-400 transition-all duration-300 scale-104 shadow-[0_0_30px_rgba(250,204,21,0.6)] dark:shadow-[0_0_30px_rgba(168,85,247,0.6)]"
-                >
-                  🚀 {session ? 'BUILD NOW' : 'START BUILD'}
-                </button>
-              )}
             </div>
           </section>
 
