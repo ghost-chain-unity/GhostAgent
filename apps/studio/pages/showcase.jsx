@@ -17,6 +17,7 @@ import {
 } from '@/components/ui/dropdown';
 import { HologramLogo } from '@/components/logo/hologram-logo';
 import { ExclamationCircleIcon, CheckCircleIcon, InformationCircleIcon } from '@heroicons/react/24/outline';
+import { CodeBlock } from '@/components/ui/code-block';
 
 export default function ShowcasePage() {
   const [copied, setCopied] = useState(null);
@@ -242,9 +243,8 @@ export default function ShowcasePage() {
           <h2 className="text-3xl font-heading font-bold mb-2">Code Block</h2>
           <p className="text-muted-foreground mb-6">Syntax-highlighted code display</p>
           
-          <Card className="p-6 bg-muted/30 font-mono text-sm overflow-x-auto">
-            <pre className="text-foreground whitespace-pre-wrap break-words">
-{`import { Button } from '@/components/ui/button'
+          <CodeBlock
+            code={`import { Button } from '@/components/ui/button'
 
 export default function Example() {
   return (
@@ -253,8 +253,9 @@ export default function Example() {
     </Button>
   )
 }`}
-            </pre>
-          </Card>
+            language="javascript"
+            showLineNumbers={true}
+          />
         </section>
 
         {/* Typography Section */}
