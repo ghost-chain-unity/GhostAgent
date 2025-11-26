@@ -152,27 +152,35 @@ export default function ShowcasePage() {
           
           <div className="space-y-3">
             <Alert variant="success">
-              <CheckCircleIcon className="h-4 w-4" />
-              <AlertTitle>Success</AlertTitle>
-              <AlertDescription>Your project was created successfully!</AlertDescription>
+              <CheckCircleIcon className="h-5 w-5 animate-bounce" style={{ animationDelay: '0ms' }} />
+              <div>
+                <AlertTitle>Success</AlertTitle>
+                <AlertDescription>Your project was created successfully!</AlertDescription>
+              </div>
             </Alert>
 
             <Alert variant="destructive">
-              <ExclamationCircleIcon className="h-4 w-4" />
-              <AlertTitle>Error</AlertTitle>
-              <AlertDescription>Something went wrong. Please try again.</AlertDescription>
+              <ExclamationCircleIcon className="h-5 w-5 animate-pulse" />
+              <div>
+                <AlertTitle>Error</AlertTitle>
+                <AlertDescription>Something went wrong. Please try again.</AlertDescription>
+              </div>
             </Alert>
 
             <Alert variant="warning">
-              <ExclamationCircleIcon className="h-4 w-4" />
-              <AlertTitle>Warning</AlertTitle>
-              <AlertDescription>This action cannot be undone.</AlertDescription>
+              <ExclamationCircleIcon className="h-5 w-5 animate-bounce" style={{ animationDelay: '100ms' }} />
+              <div>
+                <AlertTitle>Warning</AlertTitle>
+                <AlertDescription>This action cannot be undone.</AlertDescription>
+              </div>
             </Alert>
 
             <Alert variant="info">
-              <InformationCircleIcon className="h-4 w-4" />
-              <AlertTitle>Information</AlertTitle>
-              <AlertDescription>Check out our documentation for more details.</AlertDescription>
+              <InformationCircleIcon className="h-5 w-5 animate-pulse" />
+              <div>
+                <AlertTitle>Information</AlertTitle>
+                <AlertDescription>Check out our documentation for more details.</AlertDescription>
+              </div>
             </Alert>
           </div>
         </section>

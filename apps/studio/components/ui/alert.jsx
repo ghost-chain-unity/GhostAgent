@@ -3,7 +3,7 @@ import { cva } from 'class-variance-authority';
 import { cn } from '../../lib/utils';
 
 const alertVariants = cva(
-  'relative w-full rounded-lg border px-4 py-3 text-sm flex items-start gap-3 [&>svg]:flex-shrink-0 [&>svg]:mt-0.5 [&>svg]:text-current',
+  'relative w-full rounded-lg border px-4 py-3 text-sm flex flex-col gap-2 [&>svg]:h-5 [&>svg]:w-5 [&>svg]:flex-shrink-0 [&>svg]:text-current',
   {
     variants: {
       variant: {
@@ -39,7 +39,7 @@ Alert.displayName = 'Alert';
 const AlertTitle = React.forwardRef(({ className, ...props }, ref) => (
   <h5
     ref={ref}
-    className={cn('mb-1 font-heading font-bold leading-none tracking-tight', className)}
+    className={cn('font-heading font-bold leading-none tracking-tight', className)}
     {...props}
   />
 ));
