@@ -1,7 +1,14 @@
+// @ts-expect-error - React types issue with monorepo
 import * as React from 'react';
 import { cn } from '../../lib/utils';
 
-const Footer = React.forwardRef(({ className, children, ...props }, ref) => (
+interface FooterProps {
+  className?: string;
+  children?: React.ReactNode;
+  [key: string]: any;
+}
+
+const Footer = React.forwardRef<HTMLElement, FooterProps>(({ className, children, ...props }, ref) => (
   <footer
     ref={ref}
     className={cn(
@@ -15,7 +22,7 @@ const Footer = React.forwardRef(({ className, children, ...props }, ref) => (
 ));
 Footer.displayName = 'Footer';
 
-const FooterContent = React.forwardRef(({ className, children, ...props }, ref) => (
+const FooterContent = React.forwardRef<HTMLDivElement, FooterProps>(({ className, children, ...props }, ref) => (
   <div
     ref={ref}
     className={cn('mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8', className)}
@@ -26,7 +33,7 @@ const FooterContent = React.forwardRef(({ className, children, ...props }, ref) 
 ));
 FooterContent.displayName = 'FooterContent';
 
-const FooterGrid = React.forwardRef(({ className, children, ...props }, ref) => (
+const FooterGrid = React.forwardRef<HTMLDivElement, FooterProps>(({ className, children, ...props }, ref) => (
   <div
     ref={ref}
     className={cn(
@@ -40,7 +47,7 @@ const FooterGrid = React.forwardRef(({ className, children, ...props }, ref) => 
 ));
 FooterGrid.displayName = 'FooterGrid';
 
-const FooterSection = React.forwardRef(({ className, children, ...props }, ref) => (
+const FooterSection = React.forwardRef<HTMLDivElement, FooterProps>(({ className, children, ...props }, ref) => (
   <div
     ref={ref}
     className={cn('space-y-3 p-4 border-2 border-black bg-card hover:shadow-lg transition-shadow', className)}
