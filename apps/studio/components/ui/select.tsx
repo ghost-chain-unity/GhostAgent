@@ -100,7 +100,7 @@ const SelectContent = React.forwardRef<HTMLDivElement, SelectProps>(
 );
 SelectContent.displayName = SelectPrimitive.Content.displayName;
 
-const SelectLabel = React.forwardRef<HTMLLabelElement, SelectProps>(({ className, ...props }: SelectProps, ref: React.ForwardedRef<HTMLLabelElement>) => (
+const SelectLabel = React.forwardRef<HTMLDivElement, SelectProps>(({ className, ...props }: SelectProps, ref: React.ForwardedRef<HTMLDivElement>) => (
   <SelectPrimitive.Label
     ref={ref}
     className={cn('px-2 py-1.5 text-sm font-semibold', className)}
