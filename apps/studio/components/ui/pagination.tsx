@@ -76,7 +76,7 @@ const PaginationNext = ({ className, ...props }: PaginationProps): JSX.Element =
 );
 PaginationNext.displayName = 'PaginationNext';
 
-const PaginationEllipsis = ({ className, ...props }) => (
+const PaginationEllipsis = ({ className, ...props }: PaginationProps): JSX.Element => (
   <span
     aria-hidden
     className={cn('flex h-9 w-9 items-center justify-center', className)}
