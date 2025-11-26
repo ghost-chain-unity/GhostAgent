@@ -19,6 +19,15 @@ interface NavbarProps {
   [key: string]: any;
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+interface NavLinkProps {
+  href: string;
+  children: React.ReactNode;
+  mobile?: boolean;
+  className?: string;
+  [key: string]: any;
+}
+
 const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
   ({ className, variant = 'glass', children, ...props }: NavbarProps, ref: React.ForwardedRef<HTMLElement>) => {
     const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
@@ -124,7 +133,7 @@ const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
 );
 Navbar.displayName = 'Navbar';
 
-function NavLink({ href, children, mobile = false, className, ...props }) {
+function NavLink({ href, children, mobile = false, className, ...props }: NavLinkProps) {
   return (
     <a
       href={href}
