@@ -11,8 +11,16 @@ import {
 import { cn } from '../../lib/utils';
 import { HologramLogo } from '../logo/hologram-logo';
 
-const Navbar = React.forwardRef(
-  ({ className, variant = 'glass', children, ...props }, ref) => {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+interface NavbarProps {
+  className?: string;
+  variant?: 'glass' | 'solid' | 'transparent';
+  children?: React.ReactNode;
+  [key: string]: any;
+}
+
+const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
+  ({ className, variant = 'glass', children, ...props }: NavbarProps, ref: React.ForwardedRef<HTMLElement>) => {
     const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
     const { theme, setTheme } = useTheme();
     const [mounted, setMounted] = React.useState(false);
