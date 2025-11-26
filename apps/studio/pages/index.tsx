@@ -5,6 +5,7 @@
  */
 
 import { useSession, signIn, signOut } from 'next-auth/react';
+import { useState } from 'react';
 import { StarIcon } from '@heroicons/react/24/solid';
 import {
   CodeBracketIcon,
@@ -40,10 +41,11 @@ import {
 
 /**
  * Home page component
- * @returns {React.ReactElement} Landing page with hero, features, and CTA sections
+ * @returns {JSX.Element} Landing page with hero, features, and CTA sections
  */
-export default function Page(): React.ReactElement {
+export default function Page(): JSX.Element {
   const { data: session } = useSession();
+  const [animationDone, setAnimationDone] = useState(false);
 
   async function generate() {
     const res = await fetch(process.env.NEXT_PUBLIC_AGENT_URL + '/generate/project', {
@@ -154,6 +156,7 @@ export default function Page(): React.ReactElement {
                 size="lg" 
                 onClick={() => (session ? generate() : signIn('github'))}
                 suppressHydrationWarning
+                className={animationDone ? 'cta-highlight' : ''}
               >
                 <RocketLaunchIcon className="h-5 w-5" />
                 {session ? 'BUILD NOW' : 'START BUILD'}
@@ -229,6 +232,7 @@ export default function Page(): React.ReactElement {
                   { text: 'Dependencies updated', delay: 300, speed: 40 },
                 ]}
                 className="max-w-md w-full"
+                onComplete={() => setAnimationDone(true)}
               />
             </div>
           </section>

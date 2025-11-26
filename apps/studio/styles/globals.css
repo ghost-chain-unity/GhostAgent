@@ -5,6 +5,27 @@
 @tailwind utilities;
 
 /**
+ * CTA HIGHLIGHT ANIMATION - PREMIUM UX PATTERN
+ * Used for post-terminal-animation highlight effect
+ * Inspired by: Vercel onboarding, Railway deploy flow, Replit Ghostwriter CTA
+ */
+
+@keyframes ctaHighlight {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0px rgba(255, 255, 255, 0.25);
+  }
+  100% {
+    transform: scale(1.04);
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.25);
+  }
+}
+
+.cta-highlight {
+  animation: ctaHighlight 0.18s ease-out forwards !important;
+}
+
+/**
  * DESIGN SYSTEM - COLOR PALETTE LOCKED
  * 
  * ⚠️ CRITICAL: All colors are locked as of Phase 0.6 (Nov 26, 2025)
