@@ -45,6 +45,7 @@
 - [x] Sandbox service skeleton
 - [x] Basic GitHub service helpers
 - [x] Replit development environment setup
+- [x] **Phase 1.1**: Development Environment Enhancement (dev scripts, Docker Compose, environment management)
 
 ### ⚠️ Minimal/Incomplete
 - [x] **Architecture Decision Records (ADR)** - 13 ADRs complete ✅
@@ -221,24 +222,32 @@
 **Timeline**: Week 1-2  
 **Goal**: Solidify infrastructure, setup deployment pipelines
 
-### 1.1 Development Environment Enhancement
-- [ ] Setup proper environment variable management
-  - [ ] Create comprehensive .env.example files for all services
-  - [ ] Document all required environment variables
-  - [ ] Add environment validation on startup
-  - [ ] Create env checker script
-- [ ] Improve development scripts
-  - [ ] Add `pnpm dev:all` to run all services
-  - [ ] Add `pnpm dev:api` for backend only
-  - [ ] Add `pnpm dev:studio` for frontend only
-  - [ ] Add `pnpm dev:sandbox` for sandbox service
-  - [ ] Create `pnpm setup` untuk first-time setup
-- [ ] Docker Compose improvements
-  - [ ] Update docker-compose.yml untuk semua services
-  - [ ] Add health checks untuk setiap service
-  - [ ] Configure proper networking
-  - [ ] Add volume persistence
-  - [ ] Create docker-compose.dev.yml dan docker-compose.prod.yml
+### 1.1 Development Environment Enhancement ✅ COMPLETED
+- [x] Setup proper environment variable management
+  - [x] Create comprehensive .env.example files for all services
+  - [x] Document all required environment variables
+  - [x] Add environment validation on startup
+  - [x] Create env checker script (scripts/env-check.js)
+- [x] Improve development scripts
+  - [x] Add `pnpm dev:all` to run all services with concurrently
+  - [x] Add `pnpm dev:api` for backend only with env validation
+  - [x] Add `pnpm dev:studio` for frontend only with env validation
+  - [x] Add `pnpm dev:sandbox` for sandbox service
+  - [x] Create `pnpm setup` untuk first-time setup automation (scripts/setup.js)
+- [x] Docker Compose improvements
+  - [x] Update docker-compose.yml untuk semua services (PostgreSQL, API, Studio, Sandbox)
+  - [x] Add health checks untuk setiap service
+  - [x] Configure proper networking (ghost-network bridge)
+  - [x] Add volume persistence (postgres_data)
+  - [x] Create docker-compose.dev.yml dan docker-compose.prod.yml with environment-specific overrides
+- [x] Multi-stage Dockerfiles
+  - [x] Create Dockerfile for apps/api (development + production stages)
+  - [x] Create Dockerfile for apps/studio (development + builder + production stages)
+  - [x] Update Dockerfile for services/sandbox (development + production stages)
+- [x] Database Initialization
+  - [x] Create init-db.sql with PostgreSQL extensions (uuid-ossp, pgcrypto)
+  - [x] Setup audit logging schema with audit.log table
+  - [x] Create database initialization in docker-entrypoint-initdb.d
 
 ### 1.2 Code Quality & Standards
 - [ ] Setup ESLint & Prettier
