@@ -9,6 +9,7 @@ import {
   CubeTransparentIcon,
   CommandLineIcon,
   CloudArrowUpIcon,
+  SparklesIcon,
 } from '@heroicons/react/24/outline';
 import { GithubIcon } from '@/components/icons/github-icon';
 import { StarIcon } from '@heroicons/react/24/solid';
