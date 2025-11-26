@@ -27,8 +27,8 @@ const Navbar = React.forwardRef(
         ref={ref}
         className={cn(
           'fixed top-0 left-0 right-0 z-50 px-4 py-4 w-full',
-          variant === 'glass' && 'bg-white dark:bg-gray-900 border-b-2 border-black',
-          variant === 'solid' && 'bg-white dark:bg-gray-900 border-b-2 border-black',
+          variant === 'glass' && 'bg-white dark:bg-background border-b-2 border-black',
+          variant === 'solid' && 'bg-white dark:bg-background border-b-2 border-black',
           variant === 'transparent' && 'bg-transparent',
           className
         )}
