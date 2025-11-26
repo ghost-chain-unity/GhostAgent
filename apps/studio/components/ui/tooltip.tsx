@@ -6,7 +6,7 @@ const TooltipProvider = TooltipPrimitive.Provider;
 const Tooltip = TooltipPrimitive.Root;
 const TooltipTrigger = TooltipPrimitive.Trigger;
 
-const TooltipContent = React.forwardRef(
+const TooltipContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement> & { sideOffset?: number; variant?: 'default' | 'glass' | 'brutal' }>(
   ({ className, sideOffset = 4, variant = 'default', ...props }, ref) => (
     <TooltipPrimitive.Content
       ref={ref}
