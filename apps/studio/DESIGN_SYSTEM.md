@@ -282,6 +282,147 @@ Info:               #3B82F6 (Blue information)
 
 ---
 
+### Alert
+
+#### **Alert Component** (Status notifications)
+```jsx
+<Alert variant="success">
+  <AlertTitle>Success</AlertTitle>
+  <AlertDescription>Your project was created successfully</AlertDescription>
+</Alert>
+```
+**Variants (LOCKED):**
+- `default` - Neutral (border/text only)
+- `destructive` - Error state (red)
+- `success` - Success state (green) 
+- `warning` - Warning state (yellow)
+- `info` - Info state (cyan)
+- `glass` - Glass effect
+
+**Usage:** Success messages, error messages, notifications
+
+---
+
+### Tabs
+
+#### **Tabs Component** (Tabbed content)
+```jsx
+<Tabs defaultValue="tab1">
+  <TabsList>
+    <TabsTrigger value="tab1">Overview</TabsTrigger>
+    <TabsTrigger value="tab2">Details</TabsTrigger>
+  </TabsList>
+  <TabsContent value="tab1">Content here</TabsContent>
+  <TabsContent value="tab2">More content</TabsContent>
+</Tabs>
+```
+**Styles (LOCKED):**
+- Background: muted with rounded pill
+- Active tab: background color + shadow
+- Smooth transitions
+
+**Usage:** Content organization, feature tabs, navigation tabs
+
+---
+
+### Pagination
+
+#### **Pagination Component** (Page navigation)
+```jsx
+<Pagination>
+  <PaginationContent>
+    <PaginationPrevious href="#" />
+    <PaginationItem>
+      <PaginationLink href="#">1</PaginationLink>
+    </PaginationItem>
+    <PaginationNext href="#" />
+  </PaginationContent>
+</Pagination>
+```
+**Components:**
+- PaginationPrevious/Next - Navigation arrows
+- PaginationLink - Page number links
+- PaginationEllipsis - "..." indicator
+
+**Usage:** List pagination, search results
+
+---
+
+### Code Block
+
+#### **Code Block Component** (Code display)
+```jsx
+<CodeBlock
+  code={`const hello = () => "world"`}
+  language="javascript"
+  showLineNumbers={true}
+/>
+```
+**Features (LOCKED):**
+- Copy button (with feedback)
+- Language label
+- Optional line numbers
+- Syntax-ready structure
+- Monospace font (JetBrains Mono)
+
+**Usage:** Code examples, API documentation
+
+---
+
+### Sidebar
+
+#### **Sidebar Component** (Navigation drawer)
+```jsx
+<Sidebar>
+  <SidebarHeader>Logo</SidebarHeader>
+  <SidebarContent>
+    <SidebarNav>
+      <SidebarNavItem>
+        <SidebarNavLink href="/" isActive>Home</SidebarNavLink>
+      </SidebarNavItem>
+    </SidebarNav>
+  </SidebarContent>
+</Sidebar>
+```
+**Styles (LOCKED):**
+- Width: 256px (w-64)
+- Desktop: Fixed, full height
+- Mobile: Drawer overlay (SidebarDrawer)
+
+**Usage:** Main navigation, app layout
+
+---
+
+### Footer
+
+#### **Footer Component** (Page bottom)
+```jsx
+<Footer>
+  <FooterContent>
+    <FooterGrid>
+      <FooterSection>
+        <FooterTitle>Product</FooterTitle>
+        <FooterLink href="#">Features</FooterLink>
+      </FooterSection>
+    </FooterGrid>
+    <FooterDivider />
+    <FooterBottom>
+      <FooterCopyright>© Ghost Agent 2025</FooterCopyright>
+      <FooterSocial>...</FooterSocial>
+    </FooterBottom>
+  </FooterContent>
+</Footer>
+```
+**Components:**
+- FooterBrand - Logo/branding section
+- FooterGrid - Column layout
+- FooterDivider - Visual separator
+- FooterSocial - Social icons
+
+**Usage:** Page footer, copyright, links
+
+---
+
 ## Typography
 
 ### **Font Stack** (LOCKED - Nov 26, 2025)
