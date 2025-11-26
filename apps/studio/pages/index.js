@@ -91,7 +91,7 @@ export default function Page() {
   ];
 
   return (
-    <div className="relative w-full min-h-screen bg-white dark:bg-gray-950">
+    <div className="relative w-full min-h-screen bg-background">
       <div className="fixed inset-0 pointer-events-none z-0 hidden dark:block dark:bg-gradient-dark" />
       <div className="fixed inset-0 pointer-events-none z-0 hidden dark:block dark:bg-mesh-gradient" />
       
