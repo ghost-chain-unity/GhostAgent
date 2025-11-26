@@ -42,16 +42,24 @@ const CodeBlock = React.forwardRef(
         {/* Code */}
         <pre className="overflow-x-auto p-4 text-sm font-mono text-foreground">
           <code>
-            {lines.map((line, i) => (
-              <div key={i} className="flex items-start">
-                {showLineNumbers && (
-                  <span className="mr-4 inline-block w-8 select-none text-right text-muted-foreground">
-                    {i + 1}
-                  </span>
-                )}
-                <span>{line}</span>
-              </div>
-            ))}
+            {lines.map((line, i) => {
+              // Simple syntax highlighting for common keywords
+              const highlightedLine = line
+                .replace(/\b(import|export|from|function|const|let|var|return|if|else|for|while|class|interface|type|async|await|default)\b/g, '<span class="text-neon-cyan">$1</span>')
+                .replace(/(['"])(.*?)(['"])/g, '<span class="text-brutal-success">$1$2$3</span>')
+                .replace(/\b\d+\b/g, '<span class="text-neon-yellow">$&</span>');
+              
+              return (
+                <div key={i} className="flex items-start">
+                  {showLineNumbers && (
+                    <span className="mr-4 inline-block w-8 select-none text-right text-muted-foreground">
+                      {i + 1}
+                    </span>
+                  )}
+                  <span dangerouslySetInnerHTML={{ __html: highlightedLine }} />
+                </div>
+              );
+            })}
           </code>
         </pre>
       </div>
