@@ -1,5 +1,4 @@
 import * as React from 'react';
-import { HologramLogo } from '../logo/hologram-logo';
 import { cn } from '../../lib/utils';
 
 const Footer = React.forwardRef(({ className, children, ...props }, ref) => (

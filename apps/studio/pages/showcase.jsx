@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { ExclamationCircleIcon, CheckCircleIcon, InformationCircleIcon } from '@heroicons/react/24/outline';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -16,17 +17,9 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown';
 import { HologramLogo } from '@/components/logo/hologram-logo';
-import { ExclamationCircleIcon, CheckCircleIcon, InformationCircleIcon } from '@heroicons/react/24/outline';
 import { CodeBlock } from '@/components/ui/code-block';
 
 export default function ShowcasePage() {
-  const [copied, setCopied] = useState(null);
-
-  const copyToClipboard = (text, id) => {
-    navigator.clipboard.writeText(text);
-    setCopied(id);
-    setTimeout(() => setCopied(null), 2000);
-  };
 
   return (
     <div className="min-h-screen bg-background">
