@@ -39,6 +39,8 @@ const buttonVariants = cva(
           'bg-transparent text-foreground font-semibold rounded-xl relative overflow-hidden before:absolute before:inset-0 before:p-[2px] before:rounded-xl before:bg-gradient-to-r before:from-neon-purple before:via-neon-blue before:to-neon-cyan before:-z-10 after:absolute after:inset-[2px] after:rounded-[10px] after:bg-background after:-z-10 hover:shadow-glow-purple transition-all duration-300',
         neon:
           'bg-neon-cyan/20 text-neon-cyan font-semibold border border-neon-cyan/50 rounded-xl hover:bg-neon-cyan/30 hover:border-neon-cyan hover:shadow-glow-cyan transition-all duration-300',
+        glass:
+          'glass text-white rounded-xl px-4 py-2 focus:bg-white/15 focus:ring-2 focus:ring-white/30 hover:bg-white/10 transition-all',
       },
       size: {
         default: 'h-10 px-4 py-2',
