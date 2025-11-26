@@ -1,6 +1,4 @@
-import React from 'react';
-
-export function GithubIcon(props: React.SVGProps<SVGSVGElement>) {
+export function GithubIcon(props) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
