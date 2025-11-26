@@ -22,6 +22,12 @@ The project is structured as a monorepo using Turborepo and pnpm workspaces, enc
 - **Iconography**: Heroicons integration.
 - **Component Variants**: Includes "glass," "brutal," and "gradient" styles for UI components.
 - **Branding**: Features a rotating hexagon lens logo, specified in `BRANDING.md`.
+- **Custom Scrollbar (Phase 0.6)**: Neobrutalist animated scrollbar with:
+  - Default state: Yellow (#FACC15) brutal design with 2px black border and hard shadows
+  - Active/Drag state: Neon purple (#7C3AED light mode, #A855F7 dark mode) with Heroicons double chevron icon
+  - Blurred background track with glassmorphic backdrop-filter
+  - Smooth 0.3s cubic-bezier transitions
+  - Both light and dark modes fully themed
 
 ### Technical Implementations
 - **Monorepo Tool**: Turborepo for managing workspaces.
