@@ -1,0 +1,48 @@
+version: '3.9'
+
+# Production overrides - extends docker-compose.yml
+# Usage: docker-compose -f docker-compose.yml -f docker-compose.prod.yml up
+
+services:
+  postgres:
+    environment:
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --lc-collate=C --lc-ctype=C"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      target: production
+    environment:
+      NODE_ENV: production
+      LOG_LEVEL: warn
+    restart: always
+    healthcheck:
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  studio:
+    build:
+      context: .
+      dockerfile: apps/studio/Dockerfile
+      target: production
+    environment:
+      NODE_ENV: production
+    restart: always
+    healthcheck:
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  sandbox:
+    build:
+      context: services/sandbox
+      dockerfile: Dockerfile
+      target: production
+    environment:
+      NODE_ENV: production
+      LOG_LEVEL: error
+    restart: always

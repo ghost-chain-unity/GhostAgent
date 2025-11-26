@@ -1,0 +1,50 @@
+version: '3.9'
+
+# Development overrides - extends docker-compose.yml
+# Usage: docker-compose -f docker-compose.yml -f docker-compose.dev.yml up
+
+services:
+  postgres:
+    environment:
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/init-db.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      target: development
+    environment:
+      NODE_ENV: development
+      LOG_LEVEL: debug
+    volumes:
+      - ./apps/api/src:/app/apps/api/src
+      - ./apps/api/tsconfig.json:/app/apps/api/tsconfig.json
+    command: pnpm dev
+
+  studio:
+    build:
+      context: .
+      dockerfile: apps/studio/Dockerfile
+      target: development
+    environment:
+      NODE_ENV: development
+    volumes:
+      - ./apps/studio/pages:/app/apps/studio/pages
+      - ./apps/studio/components:/app/apps/studio/components
+      - ./apps/studio/styles:/app/apps/studio/styles
+      - ./apps/studio/public:/app/apps/studio/public
+    command: pnpm dev
+
+  sandbox:
+    build:
+      context: services/sandbox
+      dockerfile: Dockerfile
+      target: development
+    environment:
+      NODE_ENV: development
+      LOG_LEVEL: debug
+    volumes:
+      - ./services/sandbox/src:/app/src
