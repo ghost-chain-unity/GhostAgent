@@ -28,28 +28,26 @@ interface NavLinkProps {
   [key: string]: any;
 }
 
-const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
-  ({ className, variant = 'glass', children, ...props }: NavbarProps, ref: React.ForwardedRef<HTMLElement>) => {
-    const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
-    const { theme, setTheme } = useTheme();
-    const [mounted, setMounted] = React.useState(false);
+function Navbar({ className, variant = 'glass', children, ...props }: NavbarProps): JSX.Element {
+  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = React.useState(false);
 
-    React.useEffect(() => {
-      setMounted(true);
-    }, []);
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
 
-    return (
-      <nav
-        ref={ref}
-        className={cn(
-          'fixed top-0 left-0 right-0 z-50 px-4 py-4 w-full',
-          variant === 'glass' && 'bg-white dark:bg-background border-b-2 border-black',
-          variant === 'solid' && 'bg-white dark:bg-background border-b-2 border-black',
-          variant === 'transparent' && 'bg-transparent',
-          className
-        )}
-        {...props}
-      >
+  return (
+    <nav
+      className={cn(
+        'fixed top-0 left-0 right-0 z-50 px-4 py-4 w-full',
+        variant === 'glass' && 'bg-white dark:bg-background border-b-2 border-black',
+        variant === 'solid' && 'bg-white dark:bg-background border-b-2 border-black',
+        variant === 'transparent' && 'bg-transparent',
+        className
+      )}
+      {...props}
+    >
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
             {/* Premium Hologram Logo */}
@@ -126,12 +124,10 @@ const Navbar = React.forwardRef<HTMLElement, NavbarProps>(
               </div>
             </div>
           </div>
-        )}
-      </nav>
-    );
-  }
-);
-Navbar.displayName = 'Navbar';
+      )}
+    </nav>
+  );
+}
 
 function NavLink({ href, children, mobile = false, className, ...props }: NavLinkProps) {
   return (
