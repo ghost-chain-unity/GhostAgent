@@ -1,3 +1,4 @@
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function GithubIcon(props: any): JSX.Element {
   return (
     <svg
