@@ -38,23 +38,34 @@ module.exports = {
           DEFAULT: 'hsl(var(--card))',
           foreground: 'hsl(var(--card-foreground))',
         },
+        /**
+         * BRUTAL COLOR TOKENS - LOCKED (Phase 0.6 - Nov 26, 2025)
+         * Core neobrutalist colors used for CTA buttons and accents
+         * DO NOT MODIFY - See ADR-010 for change protocol
+         */
         brutal: {
-          yellow: '#FACC15',
-          lime: '#84CC16',
-          cyan: '#22D3EE',
-          pink: '#EC4899',
-          orange: '#F97316',
-          black: '#0A0A0A',
-          white: '#FAFAFA',
-          success: '#22C55E',
-          error: '#EF4444',
+          yellow: '#FACC15',    /* Primary CTA yellow - LOCKED */
+          lime: '#84CC16',      /* Lime accent - LOCKED */
+          cyan: '#22D3EE',      /* Cyan accent - LOCKED */
+          pink: '#EC4899',      /* Pink accent - LOCKED */
+          orange: '#F97316',    /* Orange accent - LOCKED */
+          black: '#0A0A0A',     /* True black borders - LOCKED */
+          white: '#FAFAFA',     /* Off-white - LOCKED */
+          success: '#22C55E',   /* Success green - LOCKED */
+          error: '#EF4444',     /* Error red - LOCKED */
         },
+        /**
+         * NEON COLOR TOKENS - LOCKED (Phase 0.6 - Nov 26, 2025)
+         * Light mode: Saturated neon colors for contrast
+         * Dark mode: Uses CSS variables that brighten these
+         * DO NOT MODIFY - See ADR-010 for change protocol
+         */
         neon: {
-          purple: '#7C3AED',
-          blue: '#2563EB',
-          cyan: '#0891B2',
-          pink: '#DB2777',
-          yellow: '#FACC15',
+          purple: '#7C3AED',    /* Light mode primary - LOCKED */
+          blue: '#2563EB',      /* Light mode secondary - LOCKED */
+          cyan: '#0891B2',      /* Light mode tertiary - LOCKED */
+          pink: '#DB2777',      /* Light mode accent - LOCKED */
+          yellow: '#FACC15',    /* Both modes CTA - LOCKED */
         },
       },
       fontFamily: {

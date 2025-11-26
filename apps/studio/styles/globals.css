@@ -2,61 +2,79 @@
 @tailwind components;
 @tailwind utilities;
 
+/**
+ * DESIGN SYSTEM - COLOR PALETTE LOCKED
+ * 
+ * ⚠️ CRITICAL: All colors are locked as of Phase 0.6 (Nov 26, 2025)
+ * Do not modify without explicit team approval and ADR update
+ * 
+ * See: docs/adr/010-frontend-design-strategy.md
+ * See: apps/studio/DESIGN_SYSTEM.md
+ */
+
 @layer base {
   :root {
-    --background: 0 0% 98%;
-    --foreground: 0 0% 8%;
+    /**
+     * LIGHT MODE COLORS - LOCKED
+     * Used for default light theme
+     */
+    --background: 0 0% 98%;        /* #F7F5FF - off-white with purple tint */
+    --foreground: 0 0% 8%;          /* #0D0D14 - almost black */
     
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 8%;
+    --card: 0 0% 100%;              /* #FFFFFF - pure white */
+    --card-foreground: 0 0% 8%;     /* #0D0D14 - same as foreground */
     
-    --primary: 270 91% 65%;
+    --primary: 270 91% 65%;         /* #7C3AED - neon purple */
     --primary-foreground: 0 0% 100%;
     
-    --secondary: 0 0% 88%;
+    --secondary: 0 0% 88%;          /* #E0E0E0 - light gray */
     --secondary-foreground: 0 0% 8%;
     
-    --muted: 0 0% 85%;
-    --muted-foreground: 0 0% 40%;
+    --muted: 0 0% 85%;              /* #D8D8D8 - muted gray */
+    --muted-foreground: 0 0% 40%;   /* #999999 - gray text */
     
-    --accent: 199 89% 48%;
+    --accent: 199 89% 48%;          /* #0891B2 - neon cyan */
     --accent-foreground: 0 0% 100%;
     
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 84.2% 60.2%;   /* #EF4444 - error red */
     --destructive-foreground: 0 0% 100%;
     
-    --border: 0 0% 85%;
-    --input: 0 0% 88%;
-    --ring: 270 91% 65%;
+    --border: 0 0% 85%;             /* #D8D8D8 - light border */
+    --input: 0 0% 88%;              /* #E0E0E0 - input background */
+    --ring: 270 91% 65%;            /* #7C3AED - focus ring */
     
     --radius: 0.75rem;
   }
 
   .dark {
-    --background: 0 0% 4%;
-    --foreground: 0 0% 98%;
+    /**
+     * DARK MODE COLORS - LOCKED
+     * Used for dark theme (user preference)
+     */
+    --background: 0 0% 4%;          /* #0A0A0A - true black */
+    --foreground: 0 0% 98%;         /* #FAFAFA - off-white */
     
-    --card: 0 0% 7%;
-    --card-foreground: 0 0% 98%;
+    --card: 0 0% 7%;                /* #121218 - dark gray */
+    --card-foreground: 0 0% 98%;    /* #FAFAFA - off-white */
     
-    --primary: 270 91% 65%;
+    --primary: 270 91% 65%;         /* #A855F7 - brighter purple for dark */
     --primary-foreground: 0 0% 100%;
     
-    --secondary: 0 0% 15%;
+    --secondary: 0 0% 15%;          /* #262626 - dark secondary */
     --secondary-foreground: 0 0% 98%;
     
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 65%;
+    --muted: 0 0% 15%;              /* #262626 - muted dark */
+    --muted-foreground: 0 0% 65%;   /* #A6A6A6 - light gray text */
     
-    --accent: 199 89% 48%;
+    --accent: 199 89% 48%;          /* #06B6D4 - bright cyan for dark */
     --accent-foreground: 0 0% 100%;
     
-    --destructive: 0 62.8% 50.6%;
+    --destructive: 0 62.8% 50.6%;   /* #EF4444 - error red */
     --destructive-foreground: 0 0% 98%;
     
-    --border: 0 0% 18%;
-    --input: 0 0% 18%;
-    --ring: 270 91% 65%;
+    --border: 0 0% 18%;             /* #2E2E38 - dark border */
+    --input: 0 0% 18%;              /* #2E2E38 - dark input */
+    --ring: 270 91% 65%;            /* #A855F7 - focus ring */
   }
 }
 
@@ -80,6 +98,7 @@
 }
 
 @layer utilities {
+  /* LOCKED: Background gradients for dark mode only */
   .bg-mesh-gradient {
     background: 
       radial-gradient(ellipse 80% 50% at 50% -20%, rgba(168, 85, 247, 0.3) 0%, transparent 50%),
@@ -100,6 +119,7 @@
     @apply translate-x-1 translate-y-1 shadow-brutal-hover;
   }
 
+  /* LOCKED: Gradient text (purple → pink → cyan) */
   .gradient-text {
     @apply bg-gradient-to-r from-neon-purple via-neon-pink to-neon-cyan bg-clip-text text-transparent;
     background-size: 200% auto;
@@ -123,6 +143,7 @@
     display: none;
   }
 
+  /* LOCKED: Shine effect on hover */
   .card-shine {
     position: relative;
     overflow: hidden;

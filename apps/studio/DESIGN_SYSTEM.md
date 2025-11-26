@@ -1,0 +1,459 @@
+# Ghost Agent Design System v1.0 (LOCKED)
+
+**Status:** Production Ready | **Phase:** 0.6 Complete | **Date:** Nov 26, 2025
+
+⚠️ **CRITICAL: All colors and design tokens are LOCKED. Do not modify without explicit approval.**
+
+## Table of Contents
+1. [Color Palette](#color-palette)
+2. [Component Library](#component-library)
+3. [Typography](#typography)
+4. [Spacing & Layout](#spacing--layout)
+5. [Effects & Animations](#effects--animations)
+6. [Development Guidelines](#development-guidelines)
+
+---
+
+## Color Palette
+
+### Light Mode (Default for Light Theme)
+
+#### **Neutral Colors** (LOCKED)
+```
+Background:         #F7F5FF (Off-white with purple tint)
+Foreground:         #0D0D14 (Almost black, text color)
+Card:               #FFFFFF (Pure white)
+Card Foreground:    #0D0D14 (Same as foreground)
+Border:             #D8D5E8 (Light purple-gray)
+Muted:              #E8E6F0 (Lighter border)
+Muted Foreground:   #666666 (Gray text)
+```
+
+#### **Neon Colors** (LOCKED - SATURATED FOR LIGHT MODE)
+```
+Neon Purple:        #7C3AED (Primary accent) ⚠️ LOCKED
+Neon Blue:          #2563EB (Secondary accent) ⚠️ LOCKED
+Neon Cyan:          #0891B2 (Tertiary accent) ⚠️ LOCKED
+Neon Pink:          #DB2777 (Highlight accent) ⚠️ LOCKED
+Neon Yellow:        #FACC15 (CTA button) ⚠️ LOCKED
+```
+
+#### **Status Colors** (LOCKED)
+```
+Success:            #22C55E (Green checkmarks)
+Error:              #EF4444 (Red warnings)
+Warning:            #FACC15 (Yellow alerts)
+Info:               #3B82F6 (Blue information)
+```
+
+#### **Shadow Definitions** (LOCKED)
+```
+Glow Purple:        0 0 30px rgba(124, 58, 237, 0.5)
+Glow Cyan:          0 0 30px rgba(8, 145, 178, 0.5)
+Glow Yellow:        0 0 30px rgba(250, 204, 21, 0.5)
+Glow Pink:          0 0 30px rgba(219, 39, 119, 0.5)
+Brutal:             6px 6px 0px 0px #0A0A0A
+Brutal Small:       4px 4px 0px 0px #0A0A0A
+Brutal Hover:       3px 3px 0px 0px #0A0A0A
+```
+
+### Dark Mode (Theme-Aware)
+
+#### **Neutral Colors** (LOCKED)
+```
+Background:         #0A0A0A (True black)
+Foreground:         #FAFAFA (Off-white)
+Card:               #121218 (Dark gray)
+Card Foreground:    #FAFAFA (Off-white)
+Border:             #2E2E38 (Subtle gray)
+Muted:              #1F1F27 (Darker gray)
+Muted Foreground:   #A8A8B8 (Light gray text)
+```
+
+#### **Neon Colors** (LOCKED - BRIGHTER FOR DARK MODE)
+```
+Neon Purple:        #A855F7 (Brighter purple) ⚠️ LOCKED
+Neon Blue:          #3B82F6 (Brighter blue) ⚠️ LOCKED
+Neon Cyan:          #06B6D4 (Brighter cyan) ⚠️ LOCKED
+Neon Pink:          #EC4899 (Brighter pink) ⚠️ LOCKED
+Neon Yellow:        #FACC15 (Same yellow) ⚠️ LOCKED
+```
+
+#### **Status Colors** (LOCKED - Same as Light)
+```
+Success:            #22C55E (Green checkmarks)
+Error:              #EF4444 (Red warnings)
+Warning:            #FACC15 (Yellow alerts)
+Info:               #3B82F6 (Blue information)
+```
+
+---
+
+## Component Library
+
+### Buttons
+
+#### **Brutal Button** (Primary CTA)
+```jsx
+<Button variant="brutal" size="lg">
+  Get Started Free
+</Button>
+```
+**Styles (LOCKED):**
+- Background: #FACC15 (Yellow)
+- Text Color: #0A0A0A (Black)
+- Border: 4px solid #0A0A0A
+- Shadow: 6px 6px 0px #0A0A0A
+- Font: Font-black, uppercase
+- Hover: Translate x1, y1, shadow reduces to 3px 3px
+
+**Usage:** Primary CTAs, main actions that need attention
+
+---
+
+#### **Gradient Button** (Purple→Pink)
+```jsx
+<Button variant="gradient" size="lg">
+  Start Building
+</Button>
+```
+**Styles (LOCKED):**
+- Background: Linear-gradient(135deg, #7C3AED → #DB2777)
+- Text Color: White
+- Shadow: 0 0 30px rgba(124, 58, 237, 0.5)
+- Hover: Scale 1.02, shadow increases
+
+**Usage:** Secondary CTAs, featured actions
+
+---
+
+#### **Outline Glow Button**
+```jsx
+<Button variant="outline-glow" size="lg">
+  View Demo
+</Button>
+```
+**Styles (LOCKED):**
+- Background: Transparent
+- Border: 2px solid neon-purple
+- Shadow: Hover glow-purple
+- Hover: Border brightens, glow appears
+
+**Usage:** Secondary actions, links that need emphasis
+
+---
+
+#### **Glass Button**
+```jsx
+<Button variant="glass" size="sm">
+  Toggle Theme
+</Button>
+```
+**Styles (LOCKED):**
+- Background: rgba(255, 255, 255, 0.03)
+- Backdrop-filter: blur(16px)
+- Border: 1px solid rgba(255, 255, 255, 0.08)
+- Hover: bg-white/20
+
+**Usage:** Navbar actions, secondary navigation
+
+---
+
+### Cards
+
+#### **Feature Card** (Glass + Gradient)
+```jsx
+<Card variant="glass">
+  <CardHeader>
+    <Icon className="h-6 w-6" />
+    <CardTitle>Multi-Model AI</CardTitle>
+  </CardHeader>
+</Card>
+```
+**Styles (LOCKED):**
+- Background: gradient(rgba(124,58,237,0.08) → rgba(37,99,235,0.08))
+- Backdrop-filter: blur(20px)
+- Border: 1px solid rgba(124,58,237,0.2)
+- Hover: -translate-y-1, shadow increases
+- Shine effect: Light sweep on hover
+
+**Usage:** Feature showcase, benefit highlights
+
+---
+
+#### **Step Card** (How It Works)
+```jsx
+<Card className="p-8 border-neon-purple/30">
+  <div className="text-6xl font-black text-neon-purple">01</div>
+  <h3>Describe Your Project</h3>
+</Card>
+```
+**Styles (LOCKED):**
+- Background: card/50 with backdrop-blur-sm
+- Border: 2px colored (purple, cyan, yellow)
+- Number: Large font-black in neon color
+- Hover: Glow effect, border brightens
+
+**Usage:** Process steps, sequential information
+
+---
+
+### Badges
+
+#### **Feature Badge** (Yellow + Black)
+```jsx
+<Badge variant="brutal" className="mb-6">
+  Features
+</Badge>
+```
+**Styles (LOCKED):**
+- Background: #FACC15 (Yellow)
+- Text: Black, font-bold, uppercase
+- Border: 2px solid #0A0A0A
+- Shadow: 4px 4px 0px #0A0A0A
+
+**Usage:** Section headers, category labels
+
+---
+
+#### **Neon Badge** (Gradient Text)
+```jsx
+<Badge variant="glass" className="mb-8">
+  <SparklesIcon className="h-4 w-4" />
+  AI-Powered Code Generation
+</Badge>
+```
+**Styles (LOCKED):**
+- Background: neon-purple/10 with border neon-purple/30
+- Text: neon-purple
+- Border: 1px solid
+
+**Usage:** Feature highlights, AI indicators
+
+---
+
+### Navigation
+
+#### **Navbar** (Glass Effect)
+```jsx
+<Navbar variant="glass">
+  <Logo />
+  <NavLinks />
+  <AuthButton />
+</Navbar>
+```
+**Styles (LOCKED):**
+- Background: bg-background/80 with backdrop-blur-xl
+- Border-bottom: 1px solid white/5
+- Logo gradient: purple→pink
+- Logo shadow: glow-purple
+
+**Usage:** Top navigation bar (fixed)
+
+---
+
+## Typography
+
+### **Font Stack** (LOCKED)
+```css
+Headings:   "Space Grotesk", sans-serif (Font 900 weight)
+Body:       "Inter", sans-serif (Font 400-600 weight)
+Code:       "JetBrains Mono", monospace (Font 400-500 weight)
+```
+
+### **Font Sizes** (LOCKED)
+```
+h1: text-5xl md:text-7xl (Hero title)
+h2: text-4xl md:text-5xl (Section title)
+h3: text-xl font-heading font-bold (Card title)
+Body: text-base (Default)
+Small: text-sm (Secondary text)
+Muted: text-xs (Minimal text)
+```
+
+### **Font Weights** (LOCKED)
+```
+Headings:   900 (Bold, neobrutalist)
+Body:       400-600 (Readable)
+Bold:       700 (Emphasis)
+Heavy:      900 (All-caps, badges)
+```
+
+---
+
+## Spacing & Layout
+
+### **Container** (LOCKED)
+```
+Max-width: max-w-6xl (1152px)
+Padding: px-4 (responsive)
+Gap: gap-6 (between elements)
+```
+
+### **Sections** (LOCKED)
+```
+Hero padding:       pt-32 pb-20
+Section margin:     mb-32
+Card padding:       p-6 to p-8
+Component gap:      gap-2 to gap-6
+```
+
+### **Grid** (LOCKED)
+```
+Desktop:   3 columns (lg:grid-cols-3)
+Tablet:    2 columns (md:grid-cols-2)
+Mobile:    1 column  (default)
+Gap:       gap-6
+```
+
+---
+
+## Effects & Animations
+
+### **Glassmorphism** (LOCKED)
+```css
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(124, 58, 237, 0.2);
+}
+```
+
+### **Glow Effects** (LOCKED)
+```css
+.glow-purple     { box-shadow: 0 0 30px rgba(124, 58, 237, 0.5); }
+.glow-cyan       { box-shadow: 0 0 30px rgba(8, 145, 178, 0.5); }
+.glow-yellow     { box-shadow: 0 0 30px rgba(250, 204, 21, 0.5); }
+.glow-pink       { box-shadow: 0 0 30px rgba(219, 39, 119, 0.5); }
+```
+
+### **Transitions** (LOCKED)
+```css
+All transitions:    duration-300 ease (default)
+Hover effects:      -translate-y-1, shadow increase
+Button press:       translate-x-1 translate-y-1
+Shine effect:       left sweep on hover
+```
+
+### **Animations** (LOCKED)
+```
+Shimmer:      2s linear infinite
+Float:        3s ease-in-out infinite
+Pulse-glow:   2s ease-in-out infinite
+Gradient-shift: 3s ease infinite
+```
+
+---
+
+## Development Guidelines
+
+### ✅ DO
+
+1. **Use locked colors only:**
+   ```css
+   /* ✅ GOOD */
+   background: #7C3AED; /* Neon Purple - locked */
+   background: #FACC15; /* Yellow - locked */
+   ```
+
+2. **Use button variants:**
+   ```jsx
+   /* ✅ GOOD */
+   <Button variant="brutal" /> /* Yellow CTA */
+   <Button variant="gradient" /> /* Purple-pink */
+   <Button variant="glass" /> /* Frosted glass */
+   ```
+
+3. **Use component library:**
+   ```jsx
+   /* ✅ GOOD */
+   <Card variant="glass">
+   <Badge variant="brutal">
+   <Navbar variant="glass">
+   ```
+
+4. **Document color changes:**
+   ```css
+   /* 2025-11-26: Locked purple #7C3AED - approved by team */
+   ```
+
+---
+
+### ❌ DON'T
+
+1. **Do NOT modify colors:**
+   ```css
+   /* ❌ BAD - LOCKED */
+   background: #8B5CF6; /* Different purple */
+   background: #FCD34D; /* Different yellow */
+   ```
+
+2. **Do NOT create new button variants:**
+   ```jsx
+   /* ❌ BAD - Use existing variants */
+   <Button variant="custom-purple" />
+   ```
+
+3. **Do NOT inline colors:**
+   ```jsx
+   /* ❌ BAD */
+   <div className="bg-[#7C3AED]">
+   
+   /* ✅ GOOD - Use Tailwind */
+   <div className="bg-neon-purple">
+   ```
+
+4. **Do NOT change shadows or borders:**
+   ```css
+   /* ❌ BAD */
+   border: 2px solid #000; /* Should be 4px */
+   box-shadow: 4px 4px 0px #000; /* Should be 6px */
+   ```
+
+---
+
+## Modification Protocol
+
+**Before changing ANY design token:**
+
+1. Create GitHub Issue: `design: {feature-name}`
+2. Link to this ADR and DESIGN_SYSTEM.md
+3. Explain why change is needed
+4. Get team approval
+5. Update this document with date stamp
+6. Update ADR-010 with change log
+
+**Example:**
+```markdown
+**2025-12-01: Changed Neon Purple from #7C3AED to #8B5CF6**
+Reason: User testing showed better contrast on light mode
+Approved by: @designer, @product-lead
+Files changed: tailwind.config.js, globals.css
+```
+
+---
+
+## File Reference
+
+**All design tokens defined in:**
+- `apps/studio/styles/globals.css` - CSS color variables
+- `apps/studio/tailwind.config.js` - Tailwind color config
+- `apps/studio/components/ui/*.jsx` - Component variants
+
+**Do not edit colors elsewhere. Centralize all changes.**
+
+---
+
+## Questions?
+
+Refer to:
+1. This document (DESIGN_SYSTEM.md)
+2. ADR-010 (frontend-design-strategy.md)
+3. Component source files in `components/ui/`
+4. Storybook (when available)
+
+---
+
+**Last Updated:** Nov 26, 2025
+**Status:** LOCKED - Phase 0.6 Complete
+**Next Review:** Phase 1 (Infrastructure)
