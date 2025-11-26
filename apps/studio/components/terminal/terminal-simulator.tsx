@@ -33,11 +33,11 @@ export function TerminalSimulator({
 
   return (
     <div
-      className={`relative p-6 rounded-xl bg-black/80 backdrop-blur-sm border border-brutal-yellow/40 shadow-2xl overflow-hidden ${className}`}
+      className={`relative p-6 rounded-none bg-black border-4 border-brutal-yellow shadow-brutal overflow-hidden ${className}`}
       suppressHydrationWarning
     >
       {/* Terminal header */}
-      <div className="flex items-center gap-2 mb-4 pb-3 border-b border-brutal-yellow/20">
+      <div className="flex items-center gap-2 mb-4 pb-3 border-b-2 border-brutal-yellow">
         <div className="flex gap-1.5">
           <div className="w-3 h-3 rounded-full bg-red-500" />
           <div className="w-3 h-3 rounded-full bg-yellow-500" />
@@ -71,7 +71,7 @@ export function TerminalSimulator({
 
         {/* Button inside terminal */}
         {animationDone && (
-          <div className="mt-6 pt-4 border-t border-brutal-yellow/20">
+          <div className="mt-6 pt-4 border-t-2 border-brutal-yellow">
             <Button
               variant="brutal"
               size="lg"
