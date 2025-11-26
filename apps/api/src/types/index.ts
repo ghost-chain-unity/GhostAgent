@@ -62,3 +62,30 @@ export interface JwtPayload {
   iat: number;
   exp: number;
 }
+
+export type ApiKeyScope = 'read:projects' | 'write:projects' | 'read:api' | 'write:api' | 'admin';
+
+export interface ApiKeyPayload {
+  apiKeyId: string;
+  userId: string;
+  scopes: ApiKeyScope[];
+  createdAt: number;
+  expiresAt?: number;
+}
+
+export interface CreateApiKeyResponse {
+  id: string;
+  key: string;
+  scopes: ApiKeyScope[];
+  createdAt: string;
+}
+
+export interface ListApiKeysResponse {
+  keys: Array<{
+    id: string;
+    name: string;
+    scopes: ApiKeyScope[];
+    createdAt: string;
+    lastUsedAt?: string;
+  }>;
+}

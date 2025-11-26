@@ -14,7 +14,6 @@ import type { RouterRequest } from '../services/router/types.js';
 export async function generateRoutes(app: FastifyInstance) {
   const llmClient = new LLMClient();
   const modelRouter = new ModelRouter();
-  const promptBuilder = createPromptBuilder();
 
   app.post<{ Body: GenerateInput }>(
     '/api/v1/generate',
@@ -63,8 +62,6 @@ export async function generateRoutes(app: FastifyInstance) {
             description: validated.prompt,
             language: validated.language,
             framework: validated.template,
-          },
-          {
             includeTests: validated.advanced?.includeTests ?? true,
             includeReadme: validated.advanced?.includeREADME ?? true,
           }
@@ -75,13 +72,13 @@ export async function generateRoutes(app: FastifyInstance) {
         try {
           const result = await llmClient.generate({
             model: modelSelection.primaryModel,
-            prompt: builtPrompt.prompt,
+            prompt: builtPrompt.userPrompt,
             maxTokens: validated.advanced?.maxTokens,
             temperature: validated.advanced?.temperature,
             topP: validated.advanced?.topP,
           });
 
-          llmResponse = result.text;
+          llmResponse = result.generatedText;
         } catch (llmError) {
           app.log.error({ error: llmError, model: modelSelection.primaryModel }, 'LLM generation failed');
 
