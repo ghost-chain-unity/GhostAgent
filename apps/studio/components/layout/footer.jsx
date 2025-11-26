@@ -142,4 +142,4 @@ export {
   FooterBottom,
   FooterCopyright,
   FooterSocial,
-};
+}; // Fixed exports - all components included
