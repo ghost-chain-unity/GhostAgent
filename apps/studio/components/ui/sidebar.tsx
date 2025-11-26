@@ -4,7 +4,7 @@ import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
 import { cn } from '../../lib/utils';
 import { Button } from './button';
 
-const Sidebar = React.forwardRef(({ className, ...props }, ref) => (
+const Sidebar = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
   <aside
     ref={ref}
     className={cn(
@@ -16,7 +16,7 @@ const Sidebar = React.forwardRef(({ className, ...props }, ref) => (
 ));
 Sidebar.displayName = 'Sidebar';
 
-const SidebarHeader = React.forwardRef(({ className, ...props }, ref) => (
+const SidebarHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
   <div
     ref={ref}
     className={cn('border-b px-6 py-4', className)}
@@ -25,7 +25,7 @@ const SidebarHeader = React.forwardRef(({ className, ...props }, ref) => (
 ));
 SidebarHeader.displayName = 'SidebarHeader';
 
-const SidebarContent = React.forwardRef(({ className, ...props }, ref) => (
+const SidebarContent = React.forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(({ className, ...props }, ref) => (
   <nav
     ref={ref}
     className={cn('flex-1 overflow-y-auto px-4 py-6', className)}
@@ -34,7 +34,7 @@ const SidebarContent = React.forwardRef(({ className, ...props }, ref) => (
 ));
 SidebarContent.displayName = 'SidebarContent';
 
-const SidebarFooter = React.forwardRef(({ className, ...props }, ref) => (
+const SidebarFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
   <div
     ref={ref}
     className={cn('border-t px-6 py-4', className)}
@@ -43,7 +43,7 @@ const SidebarFooter = React.forwardRef(({ className, ...props }, ref) => (
 ));
 SidebarFooter.displayName = 'SidebarFooter';
 
-const SidebarNav = React.forwardRef(({ className, ...props }, ref) => (
+const SidebarNav = React.forwardRef<HTMLUListElement, React.HTMLAttributes<HTMLUListElement>>(({ className, ...props }, ref) => (
   <ul
     ref={ref}
     className={cn('space-y-2', className)}
@@ -52,7 +52,7 @@ const SidebarNav = React.forwardRef(({ className, ...props }, ref) => (
 ));
 SidebarNav.displayName = 'SidebarNav';
 
-const SidebarNavItem = React.forwardRef(({ className, ...props }, ref) => (
+const SidebarNavItem = React.forwardRef<HTMLLIElement, React.HTMLAttributes<HTMLLIElement>>(({ className, ...props }, ref) => (
   <li
     ref={ref}
     className={cn('', className)}
@@ -61,7 +61,7 @@ const SidebarNavItem = React.forwardRef(({ className, ...props }, ref) => (
 ));
 SidebarNavItem.displayName = 'SidebarNavItem';
 
-const SidebarNavLink = React.forwardRef(
+const SidebarNavLink = React.forwardRef<HTMLAnchorElement, React.AnchorHTMLAttributes<HTMLAnchorElement> & { isActive?: boolean }>(
   ({ className, isActive, ...props }, ref) => (
     <a
       ref={ref}
@@ -78,7 +78,7 @@ SidebarNavLink.displayName = 'SidebarNavLink';
 
 // Mobile Drawer Sidebar
 const SidebarDrawer = SheetPrimitive.Root;
-const SidebarDrawerTrigger = React.forwardRef(({ className, ...props }, ref) => (
+const SidebarDrawerTrigger = React.forwardRef<HTMLButtonElement, React.HTMLAttributes<HTMLButtonElement>>(({ className, ...props }, ref) => (
   <Button
     ref={ref}
     variant="ghost"
@@ -92,7 +92,7 @@ const SidebarDrawerTrigger = React.forwardRef(({ className, ...props }, ref) => 
 ));
 SidebarDrawerTrigger.displayName = 'SidebarDrawerTrigger';
 
-const SidebarDrawerContent = React.forwardRef(({ className, ...props }, ref) => (
+const SidebarDrawerContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
   <SheetPrimitive.Content
     ref={ref}
     className={cn(
