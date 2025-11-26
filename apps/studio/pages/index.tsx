@@ -155,41 +155,19 @@ export default function Page(): JSX.Element {
               <span className="gradient-text">Ghost Agent</span>
             </h1>
             
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-10">
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-12">
               Transform your ideas into production-ready code with the power of AI.
               Generate full-stack projects, fix bugs automatically, and ship faster than ever.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <Button 
-                variant="brutal" 
-                size="lg" 
-                onClick={() => (session ? generate() : signIn('github'))}
-                suppressHydrationWarning
-              >
-                {session ? 'BUILD NOW' : 'START BUILD'}
-                <ArrowRightIcon className="h-5 w-5" />
-              </Button>
-              <Button variant="outline-glow" size="lg">
-                <CodeBracketIcon className="h-5 w-5" />
-                View Demo
-              </Button>
-            </div>
-
-            <div className="flex items-center justify-center gap-6 mt-10 text-sm text-muted-foreground">
-              <div className="flex items-center gap-2">
-                <CheckCircleIcon className="h-5 w-5 text-brutal-success" />
-                Free Tier
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircleIcon className="h-5 w-5 text-brutal-success" />
-                Usage-based
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircleIcon className="h-5 w-5 text-brutal-success" />
-                GitHub Native
-              </div>
-            </div>
+            <TerminalSimulator
+              lines={terminalLines}
+              className="max-w-md w-full mx-auto"
+              onComplete={() => setAnimationDone(true)}
+              animationDone={animationDone}
+              onButtonClick={() => (session ? generate() : signIn('github'))}
+              isLoggedIn={!!session}
+            />
           </section>
 
           <section id="features" className="mb-32">
@@ -225,24 +203,6 @@ export default function Page(): JSX.Element {
             </div>
           </section>
 
-          <section className="mb-32">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-heading font-black mb-4 gradient-text">
-                Watch It In Action
-              </h2>
-              <p className="text-muted-foreground mb-8">See Ghost Agent fix code in real-time</p>
-            </div>
-            <div className="flex justify-center mb-32">
-              <TerminalSimulator
-                lines={terminalLines}
-                className="max-w-md w-full"
-                onComplete={() => setAnimationDone(true)}
-                animationDone={animationDone}
-                onButtonClick={() => (session ? generate() : signIn('github'))}
-                isLoggedIn={!!session}
-              />
-            </div>
-          </section>
 
           <section id="how-it-works" className="mb-32">
             <div className="text-center mb-16">
