@@ -3,7 +3,7 @@ import { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
 import { v4 as uuidv4 } from 'uuid';
 import { getDb } from '../db/index.js';
 import { projects, projectFiles } from '../db/schema.js';
-import type { GenerateRequest, GenerateResponse } from '../types/index.js';
+import type { GenerateResponse } from '../types/index.js';
 import { GenerateSchema, type GenerateInput } from '../types/validation.js';
 
 export async function generateRoutes(app: FastifyInstance) {

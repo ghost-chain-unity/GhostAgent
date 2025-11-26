@@ -4,8 +4,8 @@
  * @module pages/index
  */
 
-import type { GetServerSideProps } from 'next';
 import { useSession, signIn, signOut } from 'next-auth/react';
+import { StarIcon } from '@heroicons/react/24/solid';
 import {
   CodeBracketIcon,
   CpuChipIcon,
@@ -19,7 +19,6 @@ import {
   SparklesIcon,
 } from '@heroicons/react/24/outline';
 import { GithubIcon } from '@/components/icons/github-icon';
-import { StarIcon } from '@heroicons/react/24/solid';
 import { Button } from '../components/ui/button';
 import { Navbar } from '../components/layout/navbar';
 import { HologramLogo } from '../components/logo/hologram-logo';
@@ -36,15 +35,14 @@ import {
   FooterDivider,
   FooterBottom,
   FooterCopyright,
-  FooterSocial,
 } from '../components/layout/footer';
 
 /**
  * Home page component
  * @returns {React.ReactElement} Landing page with hero, features, and CTA sections
  */
-export default function Page() {
-  const { data: session, status } = useSession();
+export default function Page(): React.ReactElement {
+  const { data: session } = useSession();
 
   async function generate() {
     const res = await fetch(process.env.NEXT_PUBLIC_AGENT_URL + '/generate/project', {
@@ -53,8 +51,10 @@ export default function Page() {
       body: JSON.stringify({ template: 'starter', name: 'my-project' }),
     });
     const data = await res.json();
-    console.log(data);
-    alert('Generated: ' + JSON.stringify(data).slice(0, 100));
+    // Log to ensure generation was successful
+    if (data) {
+      alert('Generated: ' + JSON.stringify(data).slice(0, 100));
+    }
   }
 
   const features = [
