@@ -59,7 +59,7 @@ export function TerminalSimulator({
                   {/* Cursor at end of active line */}
                   {activeLineIdx === idx && (
                     <span
-                      className={`inline-block w-2 h-4 bg-yellow-500 ml-0.5 align-text-bottom ${
+                      className={`inline-block w-px h-4 bg-yellow-500 ml-1 align-middle ${
                         cursorVisible ? 'opacity-100' : 'opacity-0'
                       } transition-opacity`}
                     />
