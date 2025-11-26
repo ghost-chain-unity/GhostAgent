@@ -6,7 +6,7 @@ const Footer = React.forwardRef(({ className, children, ...props }, ref) => (
   <footer
     ref={ref}
     className={cn(
-      'w-full border-t-4 border-black bg-white/5 dark:bg-white/10 mt-20',
+      'relative z-40 w-full border-t-4 border-black bg-black dark:bg-gray-900 mt-20',
       className
     )}
     {...props}

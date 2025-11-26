@@ -91,11 +91,11 @@ export default function Page() {
   ];
 
   return (
-    <div className="bg-background relative">
-      <div className="fixed inset-0 dark:bg-gradient-dark pointer-events-none" />
-      <div className="fixed inset-0 dark:bg-mesh-gradient light:hidden pointer-events-none" />
+    <div className="bg-black dark:bg-gray-950 relative w-full">
+      <div className="fixed inset-0 dark:bg-gradient-dark pointer-events-none z-0" />
+      <div className="fixed inset-0 dark:bg-mesh-gradient light:hidden pointer-events-none z-0" />
       
-      <div className="relative min-h-screen flex flex-col">
+      <div className="relative z-10 min-h-screen flex flex-col">
       <Navbar variant="glass">
         {!session ? (
           <Button variant="gradient" size="sm" onClick={() => signIn('github')}>
