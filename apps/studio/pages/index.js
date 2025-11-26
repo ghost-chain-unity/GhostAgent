@@ -91,10 +91,11 @@ export default function Page() {
   ];
 
   return (
-    <div className="min-h-screen bg-background relative overflow-hidden">
-      <div className="absolute inset-0 dark:bg-gradient-dark" />
-      <div className="absolute inset-0 dark:bg-mesh-gradient light:hidden" />
+    <div className="bg-background relative">
+      <div className="fixed inset-0 dark:bg-gradient-dark pointer-events-none" />
+      <div className="fixed inset-0 dark:bg-mesh-gradient light:hidden pointer-events-none" />
       
+      <div className="relative min-h-screen flex flex-col">
       <Navbar variant="glass">
         {!session ? (
           <Button variant="gradient" size="sm" onClick={() => signIn('github')}>
@@ -255,6 +256,7 @@ export default function Page() {
           </section>
         </div>
       </main>
+      </div>
 
       <Footer>
         <FooterContent>
