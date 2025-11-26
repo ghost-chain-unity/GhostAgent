@@ -1,4 +1,4 @@
-export function GithubIcon(props) {
+export function GithubIcon(props: any): JSX.Element {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
