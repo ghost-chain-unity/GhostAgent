@@ -31,16 +31,14 @@ const inputVariants = cva(
   }
 );
 
-const Input = React.forwardRef<HTMLInputElement, InputProps>(({ className, type, variant, ...props }: InputProps, ref: React.ForwardedRef<HTMLInputElement>) => {
+function Input({ className, type, variant, ...props }: InputProps): JSX.Element {
   return (
     <input
       type={type}
       className={cn(inputVariants({ variant, className }))}
-      ref={ref}
       {...props}
     />
   );
-});
-Input.displayName = 'Input';
+}
 
 export { Input, inputVariants };
