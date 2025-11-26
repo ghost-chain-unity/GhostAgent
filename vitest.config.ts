@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitest/config';
-import path from 'path';
+import { fileURLToPath } from 'url';
+import { dirname, resolve } from 'path';
 
 export default defineConfig({
   test: {
@@ -27,9 +28,9 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@ghostagent': path.resolve(__dirname, './packages'),
-      '@': path.resolve(__dirname, './apps/studio'),
-      '@api': path.resolve(__dirname, './apps/api'),
+      '@ghostagent': resolve(dirname(fileURLToPath(import.meta.url)), './packages'),
+      '@': resolve(dirname(fileURLToPath(import.meta.url)), './apps/studio'),
+      '@api': resolve(dirname(fileURLToPath(import.meta.url)), './apps/api'),
     },
   },
 });
