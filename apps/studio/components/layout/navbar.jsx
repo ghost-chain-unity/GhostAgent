@@ -60,7 +60,7 @@ const Navbar = React.forwardRef(
             {mounted && (
               <button
                 onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                className="p-2 border border-black/20 dark:border-white/20 rounded-lg text-black/60 dark:text-white/80 hover:text-black dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 hover:border-black/40 dark:hover:border-white/40 transition-all hover:translate-y-1"
+                className="p-2 border-2 border-black dark:border-white rounded-none text-black dark:text-white bg-white dark:bg-gray-900 hover:shadow-brutal-lg transition-all hover:translate-y-1 active:translate-y-0"
                 aria-label="Toggle theme"
               >
                 {theme === 'dark' ? (
@@ -77,7 +77,7 @@ const Navbar = React.forwardRef(
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 border border-black/20 dark:border-white/20 rounded-lg text-black/60 dark:text-white/80 hover:text-black dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 hover:border-black/40 dark:hover:border-white/40 transition-all hover:translate-y-1"
+              className="md:hidden p-2 border-2 border-black dark:border-white rounded-none text-black dark:text-white bg-white dark:bg-gray-900 hover:shadow-brutal-lg transition-all hover:translate-y-1 active:translate-y-0"
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? (
