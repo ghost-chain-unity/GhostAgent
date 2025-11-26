@@ -104,7 +104,11 @@ export function TerminalSimulator({
             variant="brutal"
             size="lg"
             onClick={onButtonClick}
-            className="w-full"
+            className={`w-full ${
+              isDark
+                ? ''
+                : 'bg-neon-purple text-white border-neon-purple hover:shadow-glow-purple'
+            }`}
           >
             {isLoggedIn ? 'BUILD NOW' : 'START BUILD'}
           </Button>
