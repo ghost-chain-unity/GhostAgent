@@ -39,7 +39,7 @@ export function TerminalSimulator({
     <div
       className={`relative p-6 rounded-none shadow-brutal overflow-hidden ${
         isDark
-          ? 'bg-brutal-yellow border-4 border-brutal-yellow'
+          ? 'bg-brutal-yellow border-4 border-black'
           : 'bg-purple-100 border-4 border-neon-purple'
       } ${className}`}
       suppressHydrationWarning
