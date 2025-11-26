@@ -187,6 +187,77 @@ import { HologramLogo } from '@/components/logo/hologram-logo'
 
 ---
 
+## Typography (LOCKED - Nov 26, 2025)
+
+### Font Stack Specification
+
+**Headings (LOCKED)**
+```
+Font:      Space Grotesk
+Weights:   700 (primary), 600 (secondary)
+Source:    Google Fonts
+Style:     Geometric sans-serif, tech-forward
+Usage:     h1, h2, h3 headlines, hero text
+```
+
+**Body Text (LOCKED)**
+```
+Font:      Manrope
+Weights:   200-800 (flexible scale)
+Primary:   400 (default), 500 (semi-bold), 600 (bold)
+Source:    Google Fonts
+Style:     Minimalist, contemporary, elegant
+Usage:     Paragraph text, descriptions, UI labels
+```
+
+**Code (LOCKED)**
+```
+Font:      JetBrains Mono
+Weights:   400 (regular), 500 (medium), 600 (bold)
+Source:    Google Fonts
+Style:     Monospace, developer-optimized
+Usage:     Code blocks, terminal output, technical text
+```
+
+### Why This Combination?
+- **Visual Consistency:** All from Google Fonts (no loading delays)
+- **Brand Personality:** Space Grotesk (tech) + Manrope (elegant) = sophisticated AI brand
+- **Performance:** Optimized font loading with display=swap
+- **Accessibility:** High legibility, proper contrast across light/dark modes
+
+### Font Import (LOCKED)
+```css
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@200;300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+```
+
+**Location:** `apps/studio/styles/globals.css` (Line 1)
+
+### Modification Requirements (LOCKED)
+
+To change ANY font:
+1. **Create GitHub Issue:** `design: font change proposal`
+2. **Include:** Visual mockup, browser/OS testing, performance impact
+3. **Approve by:** Design lead + Product lead + Engineering lead
+4. **Update files:**
+   - `apps/studio/styles/globals.css` (@import statement)
+   - `apps/studio/tailwind.config.js` (fontFamily config)
+   - `apps/studio/DESIGN_SYSTEM.md` (this section)
+   - `apps/studio/BRANDING.md` (typography section)
+   - `docs/adr/010-frontend-design-strategy.md` (ADR update)
+
+5. **Test in:**
+   - Light mode (desktop, tablet, mobile)
+   - Dark mode (desktop, tablet, mobile)
+   - Zoomed: 75%, 100%, 125%, 150%
+   - All major browsers (Chrome, Firefox, Safari, Edge)
+
+**Current Lock Status:**
+- ✅ Space Grotesk (headings) - LOCKED Nov 26, 2025
+- ✅ Manrope (body) - LOCKED Nov 26, 2025
+- ✅ JetBrains Mono (code) - LOCKED Nov 26, 2025
+
+---
+
 ## Branding Applications
 
 ### Primary Usage

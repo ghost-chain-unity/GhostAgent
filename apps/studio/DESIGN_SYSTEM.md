@@ -284,12 +284,22 @@ Info:               #3B82F6 (Blue information)
 
 ## Typography
 
-### **Font Stack** (LOCKED)
+### **Font Stack** (LOCKED - Nov 26, 2025)
 ```css
-Headings:   "Space Grotesk", sans-serif (Font 900 weight)
-Body:       "Inter", sans-serif (Font 400-600 weight)
-Code:       "JetBrains Mono", monospace (Font 400-500 weight)
+Headings:   "Space Grotesk", sans-serif (Font 400-700 weight) ⚠️ LOCKED
+Body:       "Manrope", sans-serif (Font 200-800 weight) ⚠️ LOCKED
+Code:       "JetBrains Mono", monospace (Font 400-700 weight) ⚠️ LOCKED
 ```
+
+**Font Sources (Google Fonts - Optimized):**
+```css
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@200;300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+```
+
+**Why These Fonts?**
+- **Space Grotesk:** Geometric, tech-forward personality (headings = impact)
+- **Manrope:** Minimalist, contemporary, elegant (body = readability + fancy look)
+- **JetBrains Mono:** Developer-friendly, consistent with tech aesthetic (code = clarity)
 
 ### **Font Sizes** (LOCKED)
 ```
@@ -303,11 +313,20 @@ Muted: text-xs (Minimal text)
 
 ### **Font Weights** (LOCKED)
 ```
-Headings:   900 (Bold, neobrutalist)
-Body:       400-600 (Readable)
-Bold:       700 (Emphasis)
-Heavy:      900 (All-caps, badges)
+Headings:   700 (Bold, impactful - Space Grotesk)
+Body:       400-600 (Readable - Manrope)
+Bold:       700 (Emphasis - Manrope)
+Heavy:      800 (All-caps, badges - Manrope)
+Code:       500-600 (Monospace clarity - JetBrains Mono)
 ```
+
+**Weight Usage Guide:**
+- h1, h2: 700 (Space Grotesk) - Maximum impact
+- h3: 600 (Space Grotesk) - Clear hierarchy
+- Body: 400 (Manrope) - Default readability
+- Bold text: 600 (Manrope) - Emphasis
+- Badges: 700-800 (Manrope) - High visibility
+- Code blocks: 500 (JetBrains Mono) - Clarity
 
 ---
 
@@ -444,14 +463,19 @@ Gradient-shift: 3s ease infinite
 
 ## Modification Protocol
 
-**Before changing ANY design token:**
+**Before changing ANY design token (including fonts):**
 
 1. Create GitHub Issue: `design: {feature-name}`
 2. Link to this ADR and DESIGN_SYSTEM.md
 3. Explain why change is needed
-4. Get team approval
+4. Get team approval from:
+   - @design-lead (visual consistency)
+   - @product-lead (brand impact)
+   - @engineering-lead (performance/compatibility)
 5. Update this document with date stamp
 6. Update ADR-010 with change log
+7. Update tailwind.config.js AND globals.css
+8. Test in both light/dark modes across devices
 
 **Example:**
 ```markdown
