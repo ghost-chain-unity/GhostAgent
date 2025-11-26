@@ -10,6 +10,7 @@ interface SelectProps {
   variant?: 'default' | 'glass' | 'brutal';
   position?: 'popper' | 'item-aligned';
   sideOffset?: number;
+  value?: string;
   isActive?: boolean;
   size?: string;
   [key: string]: any;
@@ -109,9 +110,10 @@ const SelectLabel = React.forwardRef<HTMLDivElement, SelectProps>(({ className, 
 ));
 SelectLabel.displayName = SelectPrimitive.Label.displayName;
 
-const SelectItem = React.forwardRef<HTMLDivElement, SelectProps>(({ className, children, ...props }: SelectProps, ref: React.ForwardedRef<HTMLDivElement>) => (
+const SelectItem = React.forwardRef<HTMLDivElement, SelectProps>(({ className, children, value = '', ...props }: SelectProps, ref: React.ForwardedRef<HTMLDivElement>) => (
   <SelectPrimitive.Item
     ref={ref}
+    value={value}
     className={cn(
       'relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-2 pr-8 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
       className
