@@ -3,17 +3,17 @@ import React from 'react';
 /**
  * Premium SVG Hologram Logo for Ghost Agent
  * 
- * CONCEPTUAL DESIGN:
- * - Ghost Shape: Ethereal, invisible, omnipresent (core brand identity)
- * - Neural Network: Brain/AI intelligence patterns around the ghost
- * - Code Elements: Circuit lines representing code generation
- * - Holographic Layers: Multi-dimensional, digital nature
+ * INSPIRED BY: Snapchat minimalist style + modern tech aesthetic
  * 
- * MEANING: An intelligent ghost agent that generates code through AI
- * - The ghost is the "agent" (autonomous, intelligent, helpful)
- * - The neural network = AI capability
- * - The circuit patterns = code generation
- * - Together: An ethereal intelligence that manifests as code
+ * CONCEPTUAL DESIGN:
+ * - CLEAN GEOMETRIC GHOST: Modern, minimalist sheet-like silhouette
+ * - BOLD EYES: Intelligent, aware, ready to generate code
+ * - FLOWING OUTLINE: Premium, ethereal, holographic appearance
+ * - NEON HOLOGRAM: Multi-colored gradient layers create tech elegance
+ * 
+ * MEANING: 
+ * "A sophisticated AI agent (ghost) that watches your code needs
+ *  and manifests solutions with intelligence and precision"
  */
 export const HologramLogo = ({ className = 'h-5 w-5' }) => {
   return (
@@ -24,33 +24,28 @@ export const HologramLogo = ({ className = 'h-5 w-5' }) => {
       xmlns="http://www.w3.org/2000/svg"
     >
       <defs>
-        {/* Gradient definitions for hologram effect */}
-        <linearGradient id="holo-purple" x1="0%" y1="0%" x2="100%" y2="100%">
+        {/* Primary gradients for ghost body */}
+        <linearGradient id="ghost-primary" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#7C3AED" />
-          <stop offset="100%" stopColor="#A855F7" />
+          <stop offset="100%" stopColor="#DB2777" />
         </linearGradient>
 
-        <linearGradient id="holo-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id="ghost-accent" x1="100%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" stopColor="#0891B2" />
           <stop offset="100%" stopColor="#06B6D4" />
         </linearGradient>
 
-        <linearGradient id="holo-pink" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#DB2777" />
-          <stop offset="100%" stopColor="#EC4899" />
-        </linearGradient>
-
-        {/* Glow filters */}
-        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="1.5" result="coloredBlur" />
+        {/* Holographic glow */}
+        <filter id="hologram-glow">
+          <feGaussianBlur stdDeviation="1.2" result="coloredBlur" />
           <feMerge>
             <feMergeNode in="coloredBlur" />
             <feMergeNode in="SourceGraphic" />
           </feMerge>
         </filter>
 
-        <filter id="glow-strong" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="2.5" result="coloredBlur" />
+        <filter id="sharp-glow">
+          <feGaussianBlur stdDeviation="0.8" result="coloredBlur" />
           <feMerge>
             <feMergeNode in="coloredBlur" />
             <feMergeNode in="SourceGraphic" />
@@ -58,87 +53,59 @@ export const HologramLogo = ({ className = 'h-5 w-5' }) => {
         </filter>
       </defs>
 
-      {/* BACKGROUND: Neural Network Nodes (AI Intelligence) */}
-      {/* Top-left node */}
-      <circle cx="20" cy="20" r="1.5" fill="url(#holo-purple)" opacity="0.6" filter="url(#glow)" />
-      {/* Top-right node */}
-      <circle cx="80" cy="25" r="1.5" fill="url(#holo-cyan)" opacity="0.6" filter="url(#glow)" />
-      {/* Bottom-left node */}
-      <circle cx="15" cy="75" r="1.5" fill="url(#holo-pink)" opacity="0.6" filter="url(#glow)" />
-      {/* Bottom-right node */}
-      <circle cx="85" cy="80" r="1.5" fill="url(#holo-purple)" opacity="0.6" filter="url(#glow)" />
+      {/* HOLOGRAPHIC AURA - Outer layers for dimensional depth */}
+      <circle cx="50" cy="50" r="48" stroke="url(#ghost-accent)" strokeWidth="0.6" opacity="0.15" />
+      <circle cx="50" cy="50" r="45" stroke="url(#ghost-primary)" strokeWidth="0.6" opacity="0.2" />
 
-      {/* Neural connections (code pathways) */}
-      <line x1="20" y1="20" x2="50" y2="50" stroke="url(#holo-purple)" strokeWidth="0.8" opacity="0.3" />
-      <line x1="80" y1="25" x2="50" y2="50" stroke="url(#holo-cyan)" strokeWidth="0.8" opacity="0.3" />
-      <line x1="15" y1="75" x2="50" y2="50" stroke="url(#holo-pink)" strokeWidth="0.8" opacity="0.3" />
-      <line x1="85" y1="80" x2="50" y2="50" stroke="url(#holo-purple)" strokeWidth="0.8" opacity="0.3" />
-
-      {/* MAIN ELEMENT: Ghost Shape (Ethereal Agent) */}
-      <g filter="url(#glow-strong)">
-        {/* Ghost head (rounded square) */}
-        <rect
-          x="38"
-          y="30"
-          width="24"
-          height="24"
-          rx="6"
-          fill="url(#holo-purple)"
-          opacity="0.85"
-        />
-
-        {/* Ghost tail (wavy bottom) - represents flowing, ethereal nature */}
+      {/* MAIN GHOST BODY - Clean geometric sheet shape */}
+      <g filter="url(#hologram-glow)">
+        {/* Ghost silhouette - rounded square with wavy tail */}
         <path
-          d="M 40 54 Q 40 60, 44 62 Q 44 58, 48 60 Q 48 57, 52 60 Q 52 57, 56 60 Q 56 58, 60 62 Q 60 60, 60 54"
-          fill="url(#holo-pink)"
-          opacity="0.85"
+          d="M 35 28 L 65 28 Q 68 28 68 31 L 68 48 Q 68 52 65 54 L 60 58 L 62 62 Q 62 65 60 65 L 58 65 Q 56 65 55 62 L 52 58 L 50 58 L 48 58 L 45 62 Q 44 65 42 65 L 40 65 Q 38 65 38 62 L 40 58 L 35 54 Q 32 52 32 48 L 32 31 Q 32 28 35 28 Z"
+          fill="url(#ghost-primary)"
+          opacity="0.9"
         />
 
-        {/* Ghost eyes (code/AI symbols) */}
-        <circle cx="44" cy="40" r="1.5" fill="#FACC15" opacity="0.9" />
-        <circle cx="56" cy="40" r="1.5" fill="#FACC15" opacity="0.9" />
+        {/* LEFT EYE - Expressive, intelligent */}
+        <circle cx="42" cy="38" r="2.8" fill="#FACC15" opacity="0.95" />
 
-        {/* Ghost mouth (code bracket - representing generation) */}
+        {/* RIGHT EYE - Matching expression */}
+        <circle cx="58" cy="38" r="2.8" fill="#FACC15" opacity="0.95" />
+
+        {/* PUPIL/CORE - Cyan accent for depth */}
+        <circle cx="42" cy="38" r="1.2" fill="url(#ghost-accent)" opacity="0.8" />
+        <circle cx="58" cy="38" r="1.2" fill="url(#ghost-accent)" opacity="0.8" />
+
+        {/* SMILE ACCENT - Subtle code-like marking */}
         <path
-          d="M 46 46 L 48 46 L 48 48 L 46 48"
-          stroke="url(#holo-cyan)"
-          strokeWidth="1"
-          opacity="0.8"
+          d="M 44 48 Q 50 50 56 48"
+          stroke="url(#ghost-accent)"
+          strokeWidth="0.9"
+          opacity="0.6"
+          strokeLinecap="round"
         />
-        <path
-          d="M 54 46 L 52 46 L 52 48 L 54 48"
-          stroke="url(#holo-cyan)"
-          strokeWidth="1"
-          opacity="0.8"
-        />
-
-        {/* Central core (AI heart) */}
-        <circle cx="50" cy="45" r="2.5" fill="url(#holo-cyan)" opacity="0.7" />
       </g>
 
-      {/* FOREGROUND: Holographic rings (dimensional depth) */}
-      <circle
-        cx="50"
-        cy="50"
-        r="30"
-        stroke="url(#holo-purple)"
-        strokeWidth="0.8"
-        opacity="0.3"
-      />
-      <circle
-        cx="50"
-        cy="50"
-        r="35"
-        stroke="url(#holo-cyan)"
-        strokeWidth="0.8"
-        opacity="0.2"
-      />
+      {/* HOLOGRAPHIC OUTLINE - Accent layer for premium look */}
+      <g filter="url(#sharp-glow)">
+        {/* Ghost outline in cyan for dimensional effect */}
+        <path
+          d="M 35 28 L 65 28 Q 68 28 68 31 L 68 48 Q 68 52 65 54 L 60 58 L 62 62 Q 62 65 60 65 L 58 65 Q 56 65 55 62 L 52 58 L 50 58 L 48 58 L 45 62 Q 44 65 42 65 L 40 65 Q 38 65 38 62 L 40 58 L 35 54 Q 32 52 32 48 L 32 31 Q 32 28 35 28 Z"
+          stroke="url(#ghost-accent)"
+          strokeWidth="0.7"
+          opacity="0.4"
+        />
+      </g>
 
-      {/* Energy pulses (code generation in action) */}
-      <circle cx="50" cy="20" r="1" fill="url(#holo-pink)" opacity="0.5" />
-      <circle cx="30" cy="50" r="1" fill="url(#holo-cyan)" opacity="0.5" />
-      <circle cx="70" cy="50" r="1" fill="url(#holo-purple)" opacity="0.5" />
-      <circle cx="50" cy="80" r="1" fill="url(#holo-pink)" opacity="0.5" />
+      {/* ENERGY SPARKLES - Tech markers */}
+      {/* Top sparkle */}
+      <circle cx="50" cy="22" r="0.8" fill="#FACC15" opacity="0.6" />
+      {/* Side sparkles */}
+      <circle cx="72" cy="50" r="0.7" fill="url(#ghost-accent)" opacity="0.5" />
+      <circle cx="28" cy="50" r="0.7" fill="#DB2777" opacity="0.5" />
+      {/* Bottom sparkles */}
+      <circle cx="45" cy="75" r="0.6" fill="#7C3AED" opacity="0.4" />
+      <circle cx="55" cy="75" r="0.6" fill="#06B6D4" opacity="0.4" />
     </svg>
   );
 };
