@@ -9,8 +9,8 @@ import {
   CubeTransparentIcon,
   CommandLineIcon,
   CloudArrowUpIcon,
-  SparklesIcon,
 } from '@heroicons/react/24/outline';
+import { GithubIcon } from '@/components/icons/github-icon';
 import { StarIcon } from '@heroicons/react/24/solid';
 import { Button } from '../components/ui/button';
 import { Navbar } from '../components/layout/navbar';
@@ -101,7 +101,7 @@ export default function Page() {
             onClick={() => signIn('github')}
             className="bg-purple-500 dark:bg-purple-600 border-purple-600 dark:border-purple-700 text-white hover:shadow-brutal-lg"
           >
-            <SparklesIcon className="h-4 w-4" />
+            <GithubIcon className="h-4 w-4" />
             Sign in with GitHub
           </Button>
         ) : (
