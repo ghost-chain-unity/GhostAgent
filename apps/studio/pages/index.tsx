@@ -151,12 +151,12 @@ export default function Page(): React.ReactElement {
               {session ? (
                 <Button variant="brutal" size="lg" onClick={generate}>
                   <RocketLaunchIcon className="h-5 w-5" />
-                  Generate Project
+                  BUILD NOW
                 </Button>
               ) : (
                 <Button variant="brutal" size="lg" onClick={() => signIn('github')}>
                   <SparklesIcon className="h-5 w-5" />
-                  Get Started Free
+                  START BUILD
                 </Button>
               )}
               <Button variant="outline-glow" size="lg">
@@ -262,7 +262,7 @@ export default function Page(): React.ReactElement {
                   size="lg"
                   onClick={() => (session ? generate() : signIn('github'))}
                 >
-                  {session ? 'Start Building' : 'Get Started Free'}
+                  {session ? 'BUILD NOW' : 'START BUILD'}
                   <ArrowRightIcon className="h-5 w-5" />
                 </Button>
               </div>
