@@ -4,11 +4,20 @@ import { createLogger, setupLogger } from './middleware/logger.js';
 import { setupCors } from './middleware/cors.js';
 import { setupErrorHandler } from './middleware/error.js';
 import { setupApiKeyAuth, setupJwtAuth } from './middleware/auth.js';
+import { 
+  setupGlobalRateLimit, 
+  createRateLimitMiddleware, 
+  RateLimitPresets,
+  getGlobalStore 
+} from './middleware/rateLimit.js';
 import { initializeDb } from './db/index.js';
 import { healthRoutes } from './routes/health.js';
 import { projectRoutes } from './routes/projects.js';
+import { fileRoutes } from './routes/files.js';
 import { generateRoutes } from './routes/generate.js';
 import { modelRoutes } from './routes/models.js';
+import { apiKeyRoutes } from './routes/api-keys.js';
+import { templateRoutes } from './routes/templates.js';
 
 const PORT = parseInt(process.env.PORT ?? '3001');
 const HOST = process.env.HOST ?? '0.0.0.0';
@@ -31,6 +40,9 @@ async function start() {
     await setupApiKeyAuth(app);
     await setupJwtAuth(app);
 
+    // Setup global rate limiting (adaptive: uses authenticated limits for API key/JWT users)
+    await setupGlobalRateLimit(app);
+
     // Initialize database
     try {
       initializeDb(DATABASE_URL);
@@ -42,8 +54,11 @@ async function start() {
     // Register routes with API versioning
     await healthRoutes(app);
     await projectRoutes(app);
+    await fileRoutes(app);
     await generateRoutes(app);
     await modelRoutes(app);
+    await apiKeyRoutes(app);
+    await templateRoutes(app);
 
     // Add API info endpoint
     app.get('/api/info', async () => ({

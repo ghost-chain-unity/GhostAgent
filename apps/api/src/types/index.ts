@@ -58,3 +58,38 @@ export interface JwtPayload {
   iat: number;
   exp: number;
 }
+
+export type ApiKeyScope = 'read:projects' | 'write:projects' | 'generate';
+
+export interface ApiKeyPayload {
+  apiKeyId: string;
+  userId: string;
+  scopes: ApiKeyScope[];
+}
+
+export interface ApiKey {
+  id: string;
+  userId: string;
+  name: string;
+  keyPrefix: string;
+  scopes: ApiKeyScope[];
+  expiresAt: Date | null;
+  lastUsedAt: Date | null;
+  revokedAt: Date | null;
+  createdAt: Date;
+}
+
+export interface CreateApiKeyResponse {
+  id: string;
+  name: string;
+  key: string;
+  keyPrefix: string;
+  scopes: ApiKeyScope[];
+  expiresAt: Date | null;
+  createdAt: Date;
+}
+
+export interface ListApiKeysResponse {
+  apiKeys: Omit<ApiKey, 'userId'>[];
+  total: number;
+}

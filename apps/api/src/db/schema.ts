@@ -1,5 +1,8 @@
-import { pgTable, uuid, varchar, text, timestamp, boolean, json, integer, bigint } from 'drizzle-orm/pg-core';
+import { pgTable, uuid, varchar, text, timestamp, boolean, json, integer, bigint, index } from 'drizzle-orm/pg-core';
 import { relations } from 'drizzle-orm';
+
+export const API_KEY_SCOPES = ['read:projects', 'write:projects', 'generate'] as const;
+export type ApiKeyScope = typeof API_KEY_SCOPES[number];
 
 export const users = pgTable('users', {
   id: uuid('id').primaryKey().defaultRandom(),
@@ -71,11 +74,33 @@ export const auditLogs = pgTable('audit_logs', {
   createdAt: timestamp('created_at').defaultNow(),
 });
 
+export const apiKeys = pgTable('api_keys', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  userId: uuid('user_id').references(() => users.id, { onDelete: 'cascade' }).notNull(),
+  name: varchar('name', { length: 100 }).notNull(),
+  keyHash: varchar('key_hash', { length: 64 }).notNull().unique(),
+  keyPrefix: varchar('key_prefix', { length: 12 }).notNull(),
+  scopes: json('scopes').$type<ApiKeyScope[]>().notNull(),
+  expiresAt: timestamp('expires_at'),
+  lastUsedAt: timestamp('last_used_at'),
+  lastUsedIp: varchar('last_used_ip', { length: 45 }),
+  revokedAt: timestamp('revoked_at'),
+  createdAt: timestamp('created_at').defaultNow(),
+}, (table) => ({
+  keyHashIdx: index('api_keys_key_hash_idx').on(table.keyHash),
+  userIdIdx: index('api_keys_user_id_idx').on(table.userId),
+}));
+
 // Relations
 export const usersRelations = relations(users, ({ many }: any) => ({
   projects: many(projects),
   sessions: many(sessions),
   auditLogs: many(auditLogs),
+  apiKeys: many(apiKeys),
+}));
+
+export const apiKeysRelations = relations(apiKeys, ({ one }: any) => ({
+  user: one(users, { fields: [apiKeys.userId], references: [users.id] }),
 }));
 
 export const projectsRelations = relations(projects, ({ one, many }: any) => ({
