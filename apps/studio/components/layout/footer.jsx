@@ -6,7 +6,7 @@ const Footer = React.forwardRef(({ className, children, ...props }, ref) => (
   <footer
     ref={ref}
     className={cn(
-      'w-full border-t-4 border-black bg-background',
+      'w-full border-t-4 border-black bg-black/5 dark:bg-black/40 mt-20',
       className
     )}
     {...props}
@@ -19,7 +19,7 @@ Footer.displayName = 'Footer';
 const FooterContent = React.forwardRef(({ className, children, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn('mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8', className)}
+    className={cn('mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8', className)}
     {...props}
   >
     {children}
@@ -44,7 +44,7 @@ FooterGrid.displayName = 'FooterGrid';
 const FooterSection = React.forwardRef(({ className, children, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn('space-y-3 p-4 border-2 border-black bg-background', className)}
+    className={cn('space-y-3 p-4 border-2 border-black bg-card hover:shadow-lg transition-shadow', className)}
     {...props}
   >
     {children}
