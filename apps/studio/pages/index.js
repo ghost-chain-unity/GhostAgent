@@ -228,16 +228,16 @@ export default function Page() {
             </div>
           </section>
 
-          <section className="text-center">
-            <div className="relative p-12 md:p-16 rounded-3xl overflow-hidden">
+          <section className="w-full text-center flex flex-col items-center">
+            <div className="relative p-12 md:p-16 rounded-3xl overflow-hidden max-w-2xl">
               <div className="absolute inset-0 bg-gradient-to-br dark:from-neon-purple/20 dark:via-neon-blue/10 dark:to-neon-cyan/20 from-neon-purple/15 via-neon-blue/10 to-neon-cyan/15" />
               <div className="absolute inset-0 border border-neon-purple/20 dark:border-white/10 rounded-3xl" />
               
-              <div className="relative z-10">
+              <div className="relative z-10 flex flex-col items-center">
                 <h2 className="text-4xl md:text-5xl font-heading font-black mb-4">
                   Ready to build something <span className="gradient-text">amazing</span>?
                 </h2>
-                <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto">
+                <p className="text-lg text-muted-foreground mb-8">
                   Join developers worldwide who are shipping faster with Ghost Agent
                 </p>
                 <Button
