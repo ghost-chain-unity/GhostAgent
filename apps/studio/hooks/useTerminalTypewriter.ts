@@ -2,8 +2,8 @@ import { useState, useEffect } from 'react';
 
 export interface TerminalLineConfig {
   text: string;
-  delay?: number; // delay before typing this line
-  speed?: number; // typing speed in ms per character
+  delay?: number;
+  speed?: number;
 }
 
 export function useTerminalTypewriter(
@@ -20,7 +20,7 @@ export function useTerminalTypewriter(
 
     const typeAllLines = async () => {
       const result: string[] = [];
-      let currentDelay = 0;
+      let totalDelay = 0;
 
       for (let lineIdx = 0; lineIdx < lines.length; lineIdx++) {
         const line = lines[lineIdx];
@@ -28,28 +28,30 @@ export function useTerminalTypewriter(
         const typeSpeed = line.speed ?? 50;
 
         // Wait before typing this line
-        await new Promise((resolve) => {
-          const timeout = setTimeout(resolve, currentDelay + lineDelay);
-          timeouts.push(timeout);
-        });
-
-        // Type each character
+        totalDelay += lineDelay;
+        
         for (let charIdx = 0; charIdx < line.text.length; charIdx++) {
           if (!isMounted) return;
 
-          await new Promise((resolve) => {
+          await new Promise<void>((resolve) => {
             const timeout = setTimeout(() => {
               if (isMounted) {
-                result[lineIdx] = (result[lineIdx] ?? '') + line.text.charAt(charIdx);
+                if (!result[lineIdx]) {
+                  result[lineIdx] = '';
+                }
+                result[lineIdx] += line.text.charAt(charIdx);
                 setDisplayLines([...result]);
               }
-              resolve(null);
-            }, typeSpeed);
+              resolve();
+            }, totalDelay + typeSpeed);
             timeouts.push(timeout);
           });
+
+          totalDelay = 0;
         }
 
-        currentDelay = 0;
+        // Add delay before next line only
+        totalDelay = lineDelay;
       }
 
       if (isMounted) {
