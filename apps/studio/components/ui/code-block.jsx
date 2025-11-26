@@ -43,22 +43,68 @@ const CodeBlock = React.forwardRef(
         <pre className="overflow-x-auto p-4 text-sm font-mono text-foreground">
           <code>
             {lines.map((line, i) => {
-              // Comprehensive syntax highlighting with inline styles
-              let highlightedLine = line
-                // Keywords - Cyan #0891B2
-                .replace(/\b(import|export|from|function|const|let|var|return|if|else|for|while|class|interface|type|async|await|default|new|extends|implements)\b/g, '<span style="color: #0891B2; font-weight: 500;">$1</span>')
-                // Strings - Green #22C55E
-                .replace(/(['"`])(.*?)\1/g, '<span style="color: #22C55E;">$1$2$1</span>')
-                // Numbers - Yellow #FACC15
-                .replace(/\b(\d+)\b/g, '<span style="color: #FACC15;">$1</span>')
-                // Semicolons - Purple #7C3AED
-                .replace(/;/g, '<span style="color: #7C3AED;">;</span>')
-                // Class names (dot notation) - Pink #DB2777
-                .replace(/\.([a-zA-Z_$][a-zA-Z0-9_$]*)/g, '.<span style="color: #DB2777;">$1</span>')
-                // Function calls - Cyan #0891B2
-                .replace(/([a-zA-Z_$][a-zA-Z0-9_$]*)\s*\(/g, '<span style="color: #0891B2; font-weight: 500;">$1</span>(')
-                // Brackets and braces - Orange #F97316
-                .replace(/([{}[\]():])/g, '<span style="color: #F97316;">$1</span>');
+              // Tokenize and highlight line
+              const tokens = [];
+              let remaining = line;
+              const keywords = /^(import|export|from|function|const|let|var|return|if|else|for|while|class|interface|type|async|await|default|new|extends|implements)\b/;
+              const stringMatch = /^(['"`])(.*?)\1/;
+              const numberMatch = /^\d+/;
+              const symbolMatch = /^[{}\[\]();:]/;
+              const dotClassMatch = /^\.([a-zA-Z_$][a-zA-Z0-9_$]*)/;
+              
+              while (remaining.length > 0) {
+                if (remaining.match(/^\s+/)) {
+                  const match = remaining.match(/^\s+/);
+                  tokens.push({ type: 'whitespace', text: match[0] });
+                  remaining = remaining.slice(match[0].length);
+                } else if (remaining.match(stringMatch)) {
+                  const match = remaining.match(stringMatch);
+                  tokens.push({ type: 'string', text: match[0] });
+                  remaining = remaining.slice(match[0].length);
+                } else if (remaining.match(numberMatch)) {
+                  const match = remaining.match(numberMatch);
+                  tokens.push({ type: 'number', text: match[0] });
+                  remaining = remaining.slice(match[0].length);
+                } else if (remaining.match(keywords)) {
+                  const match = remaining.match(keywords);
+                  tokens.push({ type: 'keyword', text: match[0] });
+                  remaining = remaining.slice(match[0].length);
+                } else if (remaining.match(dotClassMatch)) {
+                  const match = remaining.match(dotClassMatch);
+                  tokens.push({ type: 'dotclass', text: match[0] });
+                  remaining = remaining.slice(match[0].length);
+                } else if (remaining.match(/^[a-zA-Z_$][a-zA-Z0-9_$]*(?=\()/)) {
+                  const match = remaining.match(/^[a-zA-Z_$][a-zA-Z0-9_$]*(?=\()/);
+                  tokens.push({ type: 'function', text: match[0] });
+                  remaining = remaining.slice(match[0].length);
+                } else if (remaining.match(symbolMatch)) {
+                  const match = remaining.match(symbolMatch);
+                  tokens.push({ type: 'symbol', text: match[0] });
+                  remaining = remaining.slice(match[0].length);
+                } else if (remaining.match(/^;/)) {
+                  tokens.push({ type: 'semicolon', text: ';' });
+                  remaining = remaining.slice(1);
+                } else {
+                  const match = remaining.match(/^[^{}\[\]();:\s"'`\d]/);
+                  if (match) {
+                    tokens.push({ type: 'text', text: match[0] });
+                    remaining = remaining.slice(1);
+                  } else {
+                    tokens.push({ type: 'text', text: remaining.charAt(0) });
+                    remaining = remaining.slice(1);
+                  }
+                }
+              }
+              
+              const colors = {
+                keyword: '#0891B2',
+                string: '#22C55E',
+                number: '#FACC15',
+                symbol: '#F97316',
+                semicolon: '#7C3AED',
+                dotclass: '#DB2777',
+                function: '#0891B2',
+              };
               
               return (
                 <div key={i} className="flex items-start">
@@ -67,7 +113,17 @@ const CodeBlock = React.forwardRef(
                       {i + 1}
                     </span>
                   )}
-                  <span dangerouslySetInnerHTML={{ __html: highlightedLine }} />
+                  <span>
+                    {tokens.map((token, j) => 
+                      colors[token.type] ? (
+                        <span key={j} style={{ color: colors[token.type], fontWeight: token.type === 'keyword' || token.type === 'function' ? 500 : 'normal' }}>
+                          {token.text}
+                        </span>
+                      ) : (
+                        <span key={j}>{token.text}</span>
+                      )
+                    )}
+                  </span>
                 </div>
               );
             })}
