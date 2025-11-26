@@ -5,7 +5,7 @@
  */
 
 import { useSession, signIn, signOut } from 'next-auth/react';
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { StarIcon } from '@heroicons/react/24/solid';
 import {
   CodeBracketIcon,
@@ -46,6 +46,16 @@ import {
 export default function Page(): JSX.Element {
   const { data: session } = useSession();
   const [animationDone, setAnimationDone] = useState(false);
+
+  const terminalLines = useMemo(
+    () => [
+      { text: 'ghost-agent fix', delay: 0, speed: 40 },
+      { text: 'Debugged', delay: 500, speed: 50 },
+      { text: 'Refactored', delay: 300, speed: 50 },
+      { text: 'Dependencies updated', delay: 300, speed: 40 },
+    ],
+    []
+  );
 
   async function generate() {
     const res = await fetch(process.env.NEXT_PUBLIC_AGENT_URL + '/generate/project', {
@@ -225,12 +235,7 @@ export default function Page(): JSX.Element {
             </div>
             <div className="flex justify-center mb-32">
               <TerminalSimulator
-                lines={[
-                  { text: 'ghost-agent fix', delay: 0, speed: 40 },
-                  { text: 'Debugged', delay: 500, speed: 50 },
-                  { text: 'Refactored', delay: 300, speed: 50 },
-                  { text: 'Dependencies updated', delay: 300, speed: 40 },
-                ]}
+                lines={terminalLines}
                 className="max-w-md w-full"
                 onComplete={() => setAnimationDone(true)}
               />
