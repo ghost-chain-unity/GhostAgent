@@ -93,20 +93,22 @@ export function TerminalSimulator({
         )}
 
         {/* Button inside terminal */}
-        {animationDone && (
-          <div className={`mt-6 pt-4 border-t-2 animate-in fade-in slide-in-from-bottom-4 duration-500 ${
-            isDark ? 'border-black' : 'border-neon-purple'
-          }`}>
-            <Button
-              variant="brutal"
-              size="lg"
-              onClick={onButtonClick}
-              className="w-full"
-            >
-              {isLoggedIn ? 'BUILD NOW' : 'START BUILD'}
-            </Button>
-          </div>
-        )}
+        <div
+          className={`mt-6 pt-4 border-t-2 transition-all duration-700 ease-out ${
+            animationDone
+              ? 'opacity-100 translate-y-0'
+              : 'opacity-0 translate-y-4 pointer-events-none'
+          } ${isDark ? 'border-black' : 'border-neon-purple'}`}
+        >
+          <Button
+            variant="brutal"
+            size="lg"
+            onClick={onButtonClick}
+            className="w-full"
+          >
+            {isLoggedIn ? 'BUILD NOW' : 'START BUILD'}
+          </Button>
+        </div>
       </div>
     </div>
   );
