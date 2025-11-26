@@ -73,7 +73,7 @@ export function TerminalSimulator({
           <div className="mt-6 pt-4 border-t border-brutal-yellow/20">
             <button
               onClick={onButtonClick}
-              className="w-full px-4 py-2 bg-brutal-yellow text-black font-bold rounded-lg hover:bg-yellow-400 transition-all duration-300 scale-104 shadow-[0_0_30px_rgba(250,204,21,0.6)]"
+              className="w-full px-4 py-3 bg-brutal-yellow text-black font-black rounded-none border-2 border-black hover:shadow-brutal-lg transition-all duration-300 hover:scale-105 shadow-brutal-sm"
             >
               🚀 {isLoggedIn ? 'BUILD NOW' : 'START BUILD'}
             </button>
