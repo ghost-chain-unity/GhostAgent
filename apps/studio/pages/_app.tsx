@@ -7,7 +7,6 @@
 import type { AppProps } from 'next/app';
 import { SessionProvider } from 'next-auth/react';
 import { ThemeProvider } from '../lib/theme-provider';
-import { TooltipProvider } from '../components/ui/tooltip';
 import '../styles/globals.css';
 
 /**
@@ -18,13 +17,11 @@ import '../styles/globals.css';
  * @param {Object} props.pageProps.session - NextAuth session
  * @returns {React.ReactElement} App with all providers
  */
-export default function App({ Component, pageProps: { session, ...pageProps } }: AppProps) {
+export default function App({ Component, pageProps: { session, ...pageProps } }: AppProps): React.ReactElement {
   return (
     <SessionProvider session={session}>
       <ThemeProvider>
-        <TooltipProvider>
-          <Component {...pageProps} />
-        </TooltipProvider>
+        <Component {...pageProps} />
       </ThemeProvider>
     </SessionProvider>
   );
