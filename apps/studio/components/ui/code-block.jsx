@@ -109,7 +109,7 @@ const CodeBlock = React.forwardRef(
               return (
                 <div key={i} className="flex">
                   {showLineNumbers && (
-                    <span className="inline-block w-12 flex-shrink-0 select-none text-right text-muted-foreground pr-3">
+                    <span className="inline-block w-7 flex-shrink-0 select-none text-right text-muted-foreground pr-2">
                       {i + 1}
                     </span>
                   )}
