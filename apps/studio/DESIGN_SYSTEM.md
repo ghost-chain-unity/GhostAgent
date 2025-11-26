@@ -5,12 +5,42 @@
 ⚠️ **CRITICAL: All colors and design tokens are LOCKED. Do not modify without explicit approval.**
 
 ## Table of Contents
-1. [Color Palette](#color-palette)
-2. [Component Library](#component-library)
-3. [Typography](#typography)
-4. [Spacing & Layout](#spacing--layout)
-5. [Effects & Animations](#effects--animations)
-6. [Development Guidelines](#development-guidelines)
+1. [Logo Specification](#logo-specification)
+2. [Color Palette](#color-palette)
+3. [Component Library](#component-library)
+4. [Typography](#typography)
+5. [Spacing & Layout](#spacing--layout)
+6. [Effects & Animations](#effects--animations)
+7. [Development Guidelines](#development-guidelines)
+
+---
+
+## Logo Specification
+
+### Ghost Agent Logo (LOCKED)
+
+**Status:** ✅ Production Ready | **Locked:** Nov 26, 2025
+
+The Ghost Agent logo is a **rotating geometric hexagon lens** representing an invisible intelligent presence—an AI that watches and transforms code with precision and ethereal grace.
+
+**Key Characteristics (LOCKED):**
+- Rotating hexagonal lens (360° rotation, 20s cycle)
+- Central yellow core (#FACC15) = intelligence marker
+- Holographic gradient aura (purple → pink → cyan)
+- 4 connection nodes = AI network presence
+- Smooth glow effects (ethereal dimension)
+
+**Usage:**
+```jsx
+import { HologramLogo } from '@/components/logo/hologram-logo'
+
+<HologramLogo className="h-5 w-5" /> {/* Navbar */}
+<HologramLogo className="h-16 w-16" /> {/* Large */}
+```
+
+**File Location:** `apps/studio/components/logo/hologram-logo.jsx`
+
+**Full Specifications:** See `BRANDING.md` for complete logo documentation
 
 ---
 
