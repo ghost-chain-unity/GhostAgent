@@ -8,17 +8,14 @@ import { useSession, signIn, signOut } from 'next-auth/react';
 import { useState, useMemo } from 'react';
 import { StarIcon } from '@heroicons/react/24/solid';
 import {
-  CodeBracketIcon,
   CpuChipIcon,
   BoltIcon,
   ArrowRightIcon,
-  CheckCircleIcon,
   RocketLaunchIcon,
   CubeTransparentIcon,
   CommandLineIcon,
   CloudArrowUpIcon,
   SparklesIcon,
-  GlobeAltIcon,
   EnvelopeIcon,
 } from '@heroicons/react/24/outline';
 import { GithubIcon } from '@/components/icons/github-icon';
