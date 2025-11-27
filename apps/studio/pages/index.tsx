@@ -130,7 +130,7 @@ export default function Page(): JSX.Element {
       <main className="relative flex-1 pt-32 pb-20 px-4 flex flex-col">
         <div className="w-full max-w-6xl mx-auto flex flex-col">
           <section className="w-full text-center mb-32 flex flex-col items-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-neon-purple/10 dark:bg-neon-purple/20 border border-neon-purple/30 text-neon-purple text-sm font-medium mb-8">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-neon-purple/10 border border-neon-purple/30 dark:border-yellow-300/30 text-neon-purple dark:text-yellow-300 text-sm font-medium mb-8">
               <SparklesIcon className="h-4 w-4" />
               AI-Powered Code Generation
             </div>
@@ -173,7 +173,7 @@ export default function Page(): JSX.Element {
               {features.map((feature, idx) => (
                 <div
                   key={idx}
-                  className={`group relative p-6 rounded-2xl bg-card/50 dark:bg-card/30 backdrop-blur-sm border border-neon-purple/20 dark:border-white/10 transition-all duration-300 hover:border-neon-purple/50 dark:hover:border-white/20 hover:-translate-y-1 ${feature.glow} card-shine`}
+                  className={`group relative p-6 rounded-2xl bg-card/50 dark:bg-card/30 backdrop-blur-sm border border-neon-purple/20 dark:border-yellow-300/20 transition-all duration-300 hover:border-neon-purple/50 dark:hover:border-yellow-300/50 hover:-translate-y-1 ${feature.glow} card-shine`}
                 >
                   <div className={`inline-flex p-3 rounded-xl bg-gradient-to-br ${feature.gradient} mb-4`}>
                     <feature.icon className="h-6 w-6 text-white" />
@@ -224,7 +224,7 @@ export default function Page(): JSX.Element {
           <section className="w-full text-center flex flex-col items-center">
             <div className="relative p-8 md:p-12 rounded-3xl overflow-hidden w-full">
               <div className="absolute inset-0 bg-gradient-to-br dark:from-neon-purple/20 dark:via-neon-blue/10 dark:to-neon-cyan/20 from-neon-purple/15 via-neon-blue/10 to-neon-cyan/15" />
-              <div className="absolute inset-0 border border-neon-purple/20 dark:border-white/10 rounded-3xl" />
+              <div className="absolute inset-0 border border-neon-purple/20 dark:border-yellow-300/20 rounded-3xl" />
               
               <div className="relative z-10 flex flex-col items-center">
                 <h2 className="text-4xl md:text-5xl font-heading font-black mb-4">

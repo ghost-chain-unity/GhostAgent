@@ -103,7 +103,7 @@ export default function SupportPage(): JSX.Element {
                 <input 
                   type="text" 
                   placeholder="Search help articles..." 
-                  className="w-full px-4 py-3 rounded-xl border-2 border-neon-purple/30 bg-card/50 dark:bg-card/30 focus:outline-none focus:border-neon-purple"
+                  className="w-full px-4 py-3 rounded-xl border-2 border-neon-purple/30 dark:border-yellow-300/30 bg-card/50 dark:bg-card/30 focus:outline-none focus:border-neon-purple dark:focus:border-yellow-300"
                 />
               </div>
             </section>
@@ -111,7 +111,7 @@ export default function SupportPage(): JSX.Element {
             <section className="mb-20">
               <div className="grid md:grid-cols-3 gap-8">
                 {supportOptions.map((option, idx) => (
-                  <div key={idx} className="p-8 rounded-2xl bg-card/50 dark:bg-card/30 backdrop-blur-sm border-2 border-neon-purple/20 dark:border-white/10 hover:border-neon-purple/50 dark:hover:border-white/20 transition-all">
+                  <div key={idx} className="p-8 rounded-2xl bg-card/50 dark:bg-card/30 backdrop-blur-sm border-2 border-neon-purple/20 dark:border-yellow-300/20 hover:border-neon-purple/50 dark:hover:border-yellow-300/50 transition-all">
                     <div className="inline-flex p-3 rounded-xl bg-gradient-to-br from-neon-purple to-neon-blue mb-4">
                       <option.icon className="h-6 w-6 text-white" />
                     </div>
@@ -158,7 +158,7 @@ export default function SupportPage(): JSX.Element {
 
               <div className="space-y-6">
                 {faqs.map((faq, idx) => (
-                  <div key={idx} className="p-6 rounded-2xl bg-card/50 dark:bg-card/30 backdrop-blur-sm border-2 border-neon-purple/20 dark:border-white/10 hover:border-neon-purple/50 dark:hover:border-white/20 transition-all">
+                  <div key={idx} className="p-6 rounded-2xl bg-card/50 dark:bg-card/30 backdrop-blur-sm border-2 border-neon-purple/20 dark:border-yellow-300/20 hover:border-neon-purple/50 dark:hover:border-yellow-300/50 transition-all">
                     <h3 className="text-lg font-heading font-bold text-foreground mb-3">
                       {faq.question}
                     </h3>

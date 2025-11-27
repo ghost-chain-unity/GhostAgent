@@ -108,7 +108,7 @@ export default function FeaturesPage(): JSX.Element {
             <section className="mb-20">
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {features.map((feature, idx) => (
-                  <div key={idx} className="p-8 rounded-2xl bg-card/50 dark:bg-card/30 backdrop-blur-sm border-2 border-neon-purple/20 dark:border-white/10 hover:border-neon-purple/50 dark:hover:border-white/20 transition-all transform hover:scale-105">
+                  <div key={idx} className="p-8 rounded-2xl bg-card/50 dark:bg-card/30 backdrop-blur-sm border-2 border-neon-purple/20 dark:border-yellow-300/20 hover:border-neon-purple/50 dark:hover:border-yellow-300/50 transition-all transform hover:scale-105">
                     <div className="inline-flex p-3 rounded-xl bg-gradient-to-br from-neon-purple to-neon-blue mb-4">
                       <feature.icon className="h-6 w-6 text-white" />
                     </div>
@@ -137,7 +137,7 @@ export default function FeaturesPage(): JSX.Element {
               </h2>
               <div className="grid md:grid-cols-3 gap-8">
                 {testimonials.map((testimonial, idx) => (
-                  <div key={idx} className="p-6 rounded-2xl bg-card/50 dark:bg-card/30 backdrop-blur-sm border-2 border-neon-purple/20 dark:border-white/10">
+                  <div key={idx} className="p-6 rounded-2xl bg-card/50 dark:bg-card/30 backdrop-blur-sm border-2 border-neon-purple/20 dark:border-yellow-300/20">
                     <div className="flex gap-1 mb-4">
                       {[...Array(5)].map((_, i) => (
                         <StarIcon key={i} className="h-4 w-4 text-yellow-400 fill-yellow-400" />
@@ -153,7 +153,7 @@ export default function FeaturesPage(): JSX.Element {
 
             <section className="relative p-12 rounded-3xl overflow-hidden w-full text-center flex flex-col items-center mb-20">
               <div className="absolute inset-0 bg-gradient-to-br dark:from-neon-purple/20 dark:via-neon-blue/10 dark:to-neon-cyan/20 from-neon-purple/15 via-neon-blue/10 to-neon-cyan/15" />
-              <div className="absolute inset-0 border border-neon-purple/20 dark:border-white/10 rounded-3xl" />
+              <div className="absolute inset-0 border border-neon-purple/20 dark:border-yellow-300/20 rounded-3xl" />
               
               <div className="relative z-10 flex flex-col items-center">
                 <h2 className="text-4xl md:text-5xl font-heading font-black mb-4">
