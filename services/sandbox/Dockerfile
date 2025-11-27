@@ -1,4 +1,4 @@
-# Multi-stage build for Sandbox Service
+# Multi-stage build for Sandbox Service (TypeScript)
 FROM node:20-alpine AS base
 
 WORKDIR /app
@@ -6,17 +6,23 @@ WORKDIR /app
 # Install build dependencies
 RUN apk add --no-cache python3 make g++ git
 
-COPY package.json ./
+COPY package.json tsconfig.json ./
 RUN npm install
+
+# Build stage
+FROM base AS builder
+
+COPY src ./src
+RUN npm run build
 
 # Development stage
 FROM base AS development
 
 COPY . .
 
-EXPOSE 3002
+EXPOSE 4002
 
-CMD ["npm", "start"]
+CMD ["npm", "run", "dev"]
 
 # Production stage
 FROM node:20-alpine AS production
@@ -31,11 +37,15 @@ RUN apk add --no-cache python3 bash git
 COPY package.json ./
 RUN npm install --production
 
-COPY . .
+# Copy built artifacts from builder stage
+COPY --from=builder /app/dist ./dist
 
-EXPOSE 3002
+# Create workspaces directory
+RUN mkdir -p /app/workspaces
+
+EXPOSE 4002
 
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
-  CMD wget --quiet --tries=1 --spider http://localhost:3002 || exit 1
+  CMD wget --quiet --tries=1 --spider http://localhost:4002/health || exit 1
 
 CMD ["npm", "start"]
