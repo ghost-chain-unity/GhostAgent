@@ -31,9 +31,9 @@ export default function PricingPage(): JSX.Element {
     },
     {
       name: 'Pro',
-      price: '$29',
-      period: '/month',
-      description: 'For active developers',
+      price: '$0.99',
+      period: '/generation',
+      description: 'Pay only for what you use',
       features: [
         'Unlimited projects',
         'All AI models',
@@ -42,7 +42,7 @@ export default function PricingPage(): JSX.Element {
         'Custom templates',
         'API access',
       ],
-      cta: 'Start Free Trial',
+      cta: 'Start Building',
       highlighted: true,
     },
     {
@@ -114,38 +114,42 @@ export default function PricingPage(): JSX.Element {
                 {plans.map((plan, idx) => (
                   <div 
                     key={idx} 
-                    className={`p-8 rounded-2xl backdrop-blur-sm border-2 transition-all ${
+                    className={`relative p-8 transition-all ${
                       plan.highlighted
-                        ? 'bg-gradient-to-br from-neon-purple/10 to-neon-blue/10 border-neon-purple/50 scale-105 shadow-glow-purple'
-                        : 'bg-card/50 dark:bg-card/30 border-neon-purple/20 dark:border-white/10'
+                        ? 'rounded-none border-4 border-black dark:border-white/50 bg-yellow-300 dark:bg-neon-purple scale-105 shadow-brutal-lg'
+                        : 'rounded-2xl border-2 border-neon-purple/20 dark:border-white/10 backdrop-blur-sm bg-card/50 dark:bg-card/30'
                     }`}
                   >
-                    {plan.highlighted && <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-yellow-300 dark:bg-neon-purple text-black dark:text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">Best Value</div>}
-                    <h3 className="text-2xl font-heading font-bold text-foreground mb-2">
+                    {plan.highlighted && (
+                      <div className="absolute -top-3 -right-3 bg-black dark:bg-white text-yellow-300 dark:text-neon-purple px-4 py-2 rounded-none border-2 border-black dark:border-white font-heading font-black uppercase text-sm">
+                        Best Value
+                      </div>
+                    )}
+                    <h3 className={`text-2xl font-heading font-black mb-2 uppercase tracking-wider ${plan.highlighted ? 'text-black dark:text-white' : 'text-foreground'}`}>
                       {plan.name}
                     </h3>
-                    <div className="mb-4">
-                      <div className="text-4xl font-black text-foreground">
-                        {plan.price === '$0' ? '$0' : annual && plan.price !== 'Custom' ? `$${(parseInt(plan.price.slice(1)) * 12 * 0.8).toFixed(0)}/yr` : plan.price}
+                    <div className="mb-6">
+                      <div className={`text-5xl font-black mb-1 ${plan.highlighted ? 'text-black dark:text-white' : 'text-foreground'}`}>
+                        {plan.price}
                       </div>
-                      {plan.period && !annual && <div className="text-muted-foreground">{plan.period}</div>}
-                      <p className="text-sm text-muted-foreground mt-2">{plan.description}</p>
+                      {plan.period && <div className={`font-heading font-bold uppercase tracking-wide ${plan.highlighted ? 'text-black/70 dark:text-white/70' : 'text-muted-foreground'}`}>{plan.period}</div>}
+                      <p className={`text-sm mt-2 ${plan.highlighted ? 'text-black/60 dark:text-white/60' : 'text-muted-foreground'}`}>{plan.description}</p>
                     </div>
 
                     <Button 
-                      variant={plan.highlighted ? 'brutal' : 'outline-glow'}
+                      variant="brutal" 
                       size="lg" 
-                      className="w-full mb-8"
+                      className={`w-full mb-8 ${plan.highlighted ? 'bg-black dark:bg-white text-yellow-300 dark:text-neon-purple border-2 border-black dark:border-white' : ''}`}
                       onClick={() => session ? window.location.href = '/' : signIn('github')}
                     >
                       {plan.cta}
                     </Button>
 
-                    <ul className="space-y-3">
+                    <ul className={`space-y-3 ${plan.highlighted ? 'text-black dark:text-white' : ''}`}>
                       {plan.features.map((feature, fidx) => (
-                        <li key={fidx} className="flex items-center gap-3 text-muted-foreground">
-                          <CheckIcon className="h-5 w-5 text-neon-purple flex-shrink-0" />
-                          <span>{feature}</span>
+                        <li key={fidx} className="flex items-center gap-3">
+                          <CheckIcon className={`h-5 w-5 flex-shrink-0 ${plan.highlighted ? 'text-black dark:text-white' : 'text-neon-purple'}`} />
+                          <span className={plan.highlighted ? 'text-black/80 dark:text-white/80' : 'text-muted-foreground'}>{feature}</span>
                         </li>
                       ))}
                     </ul>
