@@ -94,12 +94,18 @@ export default function ContactPage(): JSX.Element {
               <div className="space-y-4">
                 <h3 className="text-2xl font-heading font-bold text-foreground mb-4">Quick Contact</h3>
                 <a href="mailto:hello@ghostagent.dev" className="block p-6 rounded-xl border-4 border-neon-purple dark:border-yellow-300 bg-neon-purple/20 dark:bg-yellow-300 hover:shadow-brutal-lg transition-all">
-                  <div className="font-heading font-bold text-neon-purple dark:text-black">📧 Email Support</div>
-                  <div className="text-sm text-neon-purple/70 dark:text-black/70 mt-2">hello@ghostagent.dev</div>
+                  <div className="flex items-center gap-2 font-heading font-bold text-neon-purple dark:text-black mb-2">
+                    <EnvelopeIcon className="h-5 w-5" />
+                    Email Support
+                  </div>
+                  <div className="text-sm text-neon-purple/70 dark:text-black/70">hello@ghostagent.dev</div>
                 </a>
                 <a href="tel:+15551234567" className="block p-6 rounded-xl border-4 border-neon-purple dark:border-yellow-300 bg-neon-purple/20 dark:bg-yellow-300 hover:shadow-brutal-lg transition-all">
-                  <div className="font-heading font-bold text-neon-purple dark:text-black">☎️ Call Us</div>
-                  <div className="text-sm text-neon-purple/70 dark:text-black/70 mt-2">+1 (555) 123-4567</div>
+                  <div className="flex items-center gap-2 font-heading font-bold text-neon-purple dark:text-black mb-2">
+                    <PhoneIcon className="h-5 w-5" />
+                    Call Us
+                  </div>
+                  <div className="text-sm text-neon-purple/70 dark:text-black/70">+1 (555) 123-4567</div>
                 </a>
                 <div className="p-6 rounded-xl border-2 border-neon-purple/30 dark:border-yellow-300/30 bg-card/50 dark:bg-card/30">
                   <div className="font-heading font-bold text-foreground">⏱️ Response Time</div>
