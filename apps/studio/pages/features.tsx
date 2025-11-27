@@ -15,7 +15,7 @@ import {
 } from '@heroicons/react/24/outline';
 import { Button } from '../components/ui/button';
 import { Navbar } from '../components/layout/navbar';
-import { Footer, FooterContent, FooterGrid, FooterSection, FooterBrand, FooterBrandText, FooterTitle, FooterText, FooterLink, FooterDivider, FooterBottom, FooterCopyright } from '../components/layout/footer';
+import { GhostAgentFooter } from '../components/layout/footer';
 import { HologramLogo } from '../components/logo/hologram-logo';
 import { useSession, signIn } from 'next-auth/react';
 
@@ -147,48 +147,7 @@ export default function FeaturesPage(): JSX.Element {
         </main>
       </div>
 
-      <Footer>
-        <FooterContent>
-          <FooterGrid>
-            <FooterSection>
-              <FooterBrand>
-                <HologramLogo className="h-6 w-6" />
-                <FooterBrandText>
-                  <FooterTitle className="text-lg">Ghost Agent</FooterTitle>
-                  <FooterText>AI-Powered Code Generation</FooterText>
-                </FooterBrandText>
-              </FooterBrand>
-            </FooterSection>
-
-            <FooterSection>
-              <FooterTitle>Product</FooterTitle>
-              <FooterLink href="/features">Features</FooterLink>
-              <FooterLink href="/pricing">Pricing</FooterLink>
-              <FooterLink href="/support">Support</FooterLink>
-            </FooterSection>
-
-            <FooterSection>
-              <FooterTitle>Company</FooterTitle>
-              <FooterLink href="/">Home</FooterLink>
-              <FooterLink href="/contact">Contact</FooterLink>
-              <FooterLink href="#github">GitHub</FooterLink>
-            </FooterSection>
-
-            <FooterSection>
-              <FooterTitle>Legal</FooterTitle>
-              <FooterLink href="#privacy">Privacy Policy</FooterLink>
-              <FooterLink href="#terms">Terms of Service</FooterLink>
-              <FooterLink href="#security">Security</FooterLink>
-            </FooterSection>
-          </FooterGrid>
-
-          <FooterDivider />
-
-          <FooterBottom>
-            <FooterCopyright>© 2025 Ghost Agent. All rights reserved. • Built with AI & Passion</FooterCopyright>
-          </FooterBottom>
-        </FooterContent>
-      </Footer>
+      <GhostAgentFooter />
     </div>
   );
 }

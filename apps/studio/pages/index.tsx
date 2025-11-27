@@ -23,20 +23,7 @@ import { Button } from '../components/ui/button';
 import { Navbar } from '../components/layout/navbar';
 import { HologramLogo } from '../components/logo/hologram-logo';
 import { TerminalSimulator } from '../components/terminal/terminal-simulator';
-import {
-  Footer,
-  FooterContent,
-  FooterGrid,
-  FooterSection,
-  FooterBrand,
-  FooterBrandText,
-  FooterTitle,
-  FooterText,
-  FooterLink,
-  FooterDivider,
-  FooterBottom,
-  FooterCopyright,
-} from '../components/layout/footer';
+import { GhostAgentFooter } from '../components/layout/footer';
 
 /**
  * Home page component
@@ -262,68 +249,7 @@ export default function Page(): JSX.Element {
       </main>
       </div>
 
-      <Footer>
-        <FooterContent>
-          <FooterGrid>
-            <FooterSection>
-              <FooterBrand>
-                <HologramLogo className="h-6 w-6" />
-                <FooterBrandText>
-                  <FooterTitle className="text-lg">Ghost Agent</FooterTitle>
-                  <FooterText>AI-Powered Code Generation</FooterText>
-                </FooterBrandText>
-              </FooterBrand>
-              <div className="mt-4 pt-3 border-t-2 border-black dark:border-white/20">
-                <p className="text-xs font-semibold text-black dark:text-white mb-2 uppercase tracking-wide">Follow us</p>
-                <div className="flex gap-3">
-                  <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="p-2 rounded-none border-2 border-black bg-transparent hover:bg-black hover:text-white transition-all" aria-label="GitHub">
-                    <GithubIcon className="h-4 w-4" />
-                  </a>
-                  <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="p-2 rounded-none border-2 border-black bg-transparent hover:bg-black hover:text-white transition-all" aria-label="Twitter">
-                    <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7z" /></svg>
-                  </a>
-                  <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="p-2 rounded-none border-2 border-black bg-transparent hover:bg-black hover:text-white transition-all" aria-label="LinkedIn">
-                    <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" /><circle cx="4" cy="4" r="2" /></svg>
-                  </a>
-                  <a href="mailto:hello@ghostagent.dev" className="p-2 rounded-none border-2 border-black bg-transparent hover:bg-black hover:text-white transition-all" aria-label="Email">
-                    <EnvelopeIcon className="h-4 w-4" />
-                  </a>
-                </div>
-              </div>
-            </FooterSection>
-
-            <FooterSection>
-              <FooterTitle>Product</FooterTitle>
-              <FooterLink href="/features">Features</FooterLink>
-              <FooterLink href="/pricing">Pricing</FooterLink>
-              <FooterLink href="/support">Support</FooterLink>
-              <FooterLink href="/contact">Contact</FooterLink>
-            </FooterSection>
-
-            <FooterSection>
-              <FooterTitle>Company</FooterTitle>
-              <FooterLink href="/">Home</FooterLink>
-              <FooterLink href="/design-system">Design System</FooterLink>
-              <FooterLink href="#github">GitHub</FooterLink>
-              <FooterLink href="/showcase">Showcase</FooterLink>
-            </FooterSection>
-
-            <FooterSection>
-              <FooterTitle>Legal</FooterTitle>
-              <FooterLink href="#privacy">Privacy Policy</FooterLink>
-              <FooterLink href="#terms">Terms of Service</FooterLink>
-              <FooterLink href="#security">Security</FooterLink>
-              <FooterLink href="#cookies">Cookie Policy</FooterLink>
-            </FooterSection>
-          </FooterGrid>
-
-          <FooterDivider />
-
-          <FooterBottom>
-            <FooterCopyright>© 2025 Ghost Agent. All rights reserved. • Built with AI & Passion</FooterCopyright>
-          </FooterBottom>
-        </FooterContent>
-      </Footer>
+      <GhostAgentFooter />
     </div>
   );
 }
