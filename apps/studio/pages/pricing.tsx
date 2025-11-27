@@ -102,9 +102,9 @@ export default function PricingPage(): JSX.Element {
               <span className={`font-semibold ${!annual ? 'text-foreground' : 'text-muted-foreground'}`}>Monthly</span>
               <button 
                 onClick={() => setAnnual(!annual)} 
-                className="relative inline-flex h-8 w-14 items-center rounded-full border-2 border-black dark:border-white bg-yellow-300 dark:bg-neon-purple transition-all"
+                className="relative inline-flex h-8 w-14 items-center rounded-full border-2 border-black dark:border-white bg-neon-purple dark:bg-yellow-300 transition-all"
               >
-                <span className={`inline-block h-6 w-6 transform rounded-full bg-black dark:bg-white transition ${annual ? 'translate-x-7' : 'translate-x-1'}`} />
+                <span className={`inline-block h-6 w-6 transform rounded-full bg-white dark:bg-black transition ${annual ? 'translate-x-7' : 'translate-x-1'}`} />
               </button>
               <span className={`font-semibold ${annual ? 'text-foreground' : 'text-muted-foreground'}`}>Annual <span className="text-yellow-500">-20%</span></span>
             </section>
