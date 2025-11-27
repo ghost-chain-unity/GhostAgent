@@ -66,6 +66,10 @@ externalPort = 3003
 localPort = 38637
 externalPort = 3000
 
+[[ports]]
+localPort = 38851
+externalPort = 3002
+
 [deployment]
 deploymentTarget = "autoscale"
 run = ["bash", "-c", "cd apps/studio && pnpm start"]

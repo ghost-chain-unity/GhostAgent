@@ -116,40 +116,40 @@ export default function PricingPage(): JSX.Element {
                     key={idx} 
                     className={`relative p-6 transition-all ${
                       plan.highlighted
-                        ? 'rounded-none border-4 border-black dark:border-white/50 bg-yellow-300 dark:bg-neon-purple scale-105 shadow-brutal-lg'
+                        ? 'rounded-none border-4 border-neon-purple/50 dark:border-yellow-300 bg-neon-purple/20 dark:bg-yellow-300 scale-105 shadow-brutal-lg'
                         : 'rounded-2xl border-2 border-neon-purple/20 dark:border-white/10 backdrop-blur-sm bg-card/50 dark:bg-card/30'
                     }`}
                   >
                     {plan.highlighted && (
-                      <div className="absolute -top-3 -right-3 bg-black dark:bg-white text-yellow-300 dark:text-neon-purple px-3 py-1 rounded-none border-2 border-black dark:border-white font-heading font-black uppercase text-xs">
+                      <div className="absolute -top-3 -right-3 bg-neon-purple dark:bg-yellow-300 text-white dark:text-black px-3 py-1 rounded-none border-2 border-neon-purple dark:border-yellow-300 font-heading font-black uppercase text-xs">
                         Best Value
                       </div>
                     )}
-                    <h3 className={`text-xl font-heading font-black mb-2 uppercase tracking-wider ${plan.highlighted ? 'text-black dark:text-white' : 'text-foreground'}`}>
+                    <h3 className={`text-xl font-heading font-black mb-2 uppercase tracking-wider ${plan.highlighted ? 'text-neon-purple dark:text-black' : 'text-foreground'}`}>
                       {plan.name}
                     </h3>
                     <div className="mb-4">
-                      <div className={`text-4xl font-black mb-1 ${plan.highlighted ? 'text-black dark:text-white' : 'text-foreground'}`}>
+                      <div className={`text-4xl font-black mb-1 ${plan.highlighted ? 'text-neon-purple dark:text-black' : 'text-foreground'}`}>
                         {plan.price}
                       </div>
-                      {plan.period && <div className={`font-heading font-bold uppercase tracking-wide text-xs ${plan.highlighted ? 'text-black/70 dark:text-white/70' : 'text-muted-foreground'}`}>{plan.period}</div>}
-                      <p className={`text-xs mt-1 ${plan.highlighted ? 'text-black/60 dark:text-white/60' : 'text-muted-foreground'}`}>{plan.description}</p>
+                      {plan.period && <div className={`font-heading font-bold uppercase tracking-wide text-xs ${plan.highlighted ? 'text-neon-purple/70 dark:text-black/70' : 'text-muted-foreground'}`}>{plan.period}</div>}
+                      <p className={`text-xs mt-1 ${plan.highlighted ? 'text-neon-purple/60 dark:text-black/60' : 'text-muted-foreground'}`}>{plan.description}</p>
                     </div>
 
                     <Button 
                       variant="brutal" 
                       size="sm"
-                      className={`w-full mb-5 ${plan.highlighted ? 'bg-black dark:bg-white text-yellow-300 dark:text-neon-purple border-2 border-black dark:border-white' : ''}`}
+                      className={`w-full mb-5 ${plan.highlighted ? 'bg-neon-purple dark:bg-yellow-300 text-white dark:text-black border-2 border-neon-purple dark:border-yellow-300' : ''}`}
                       onClick={() => session ? window.location.href = '/' : signIn('github')}
                     >
                       {plan.cta}
                     </Button>
 
-                    <ul className={`space-y-2 ${plan.highlighted ? 'text-black dark:text-white' : ''}`}>
+                    <ul className={`space-y-2 ${plan.highlighted ? 'text-neon-purple dark:text-black' : ''}`}>
                       {plan.features.map((feature, fidx) => (
                         <li key={fidx} className="flex items-center gap-2">
-                          <CheckIcon className={`h-4 w-4 flex-shrink-0 ${plan.highlighted ? 'text-black dark:text-white' : 'text-neon-purple'}`} />
-                          <span className={`text-sm ${plan.highlighted ? 'text-black/80 dark:text-white/80' : 'text-muted-foreground'}`}>{feature}</span>
+                          <CheckIcon className={`h-4 w-4 flex-shrink-0 ${plan.highlighted ? 'text-neon-purple dark:text-black' : 'text-neon-purple'}`} />
+                          <span className={`text-sm ${plan.highlighted ? 'text-neon-purple/80 dark:text-black/80' : 'text-muted-foreground'}`}>{feature}</span>
                         </li>
                       ))}
                     </ul>
