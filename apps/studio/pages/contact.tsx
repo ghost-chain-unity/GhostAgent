@@ -159,40 +159,45 @@ export default function ContactPage(): JSX.Element {
               </div>
 
               {/* Contact Info */}
-              <div className="space-y-6">
-                <div>
-                  <h2 className="text-2xl font-heading font-bold text-foreground mb-6">
+              <div className="space-y-0">
+                <div className="mb-8">
+                  <h2 className="text-2xl font-heading font-bold text-foreground uppercase tracking-wider">
                     Other ways to reach us
                   </h2>
                 </div>
 
-                {contactInfo.map((info, idx) => (
-                  <a
-                    key={idx}
-                    href={info.href}
-                    className="p-6 rounded-2xl bg-card/50 dark:bg-card/30 backdrop-blur-sm border-2 border-neon-purple/20 dark:border-white/10 hover:border-neon-purple/50 dark:hover:border-white/20 transition-all group"
-                  >
-                    <div className="flex items-start gap-4">
-                      <div className="inline-flex p-3 rounded-xl bg-gradient-to-br from-neon-purple to-neon-blue">
-                        <info.icon className="h-6 w-6 text-white" />
+                <div className="space-y-0 border-4 border-black dark:border-white/20">
+                  {contactInfo.map((info, idx) => (
+                    <a
+                      key={idx}
+                      href={info.href}
+                      className={`p-6 flex items-center gap-4 transition-all hover:bg-black dark:hover:bg-white/10 group ${
+                        idx < contactInfo.length - 1 ? 'border-b-4 border-black dark:border-white/20' : ''
+                      }`}
+                    >
+                      <div className="inline-flex p-3 bg-yellow-300 dark:bg-neon-purple border-2 border-black dark:border-white/40 rounded-none flex-shrink-0">
+                        <info.icon className="h-6 w-6 text-black dark:text-white" />
                       </div>
-                      <div>
-                        <h3 className="text-lg font-heading font-bold text-foreground group-hover:text-neon-purple transition-colors">
+                      <div className="flex-1">
+                        <h3 className="text-lg font-heading font-bold text-foreground group-hover:text-yellow-500 dark:group-hover:text-neon-purple transition-colors uppercase tracking-wide">
                           {info.title}
                         </h3>
-                        <p className="text-muted-foreground">
+                        <p className="text-muted-foreground text-sm mt-1">
                           {info.value}
                         </p>
                       </div>
-                    </div>
-                  </a>
-                ))}
+                      <div className="hidden md:inline text-muted-foreground group-hover:text-foreground transition-colors">
+                        →
+                      </div>
+                    </a>
+                  ))}
+                </div>
 
-                <div className="p-6 rounded-2xl bg-gradient-to-br from-neon-purple/10 to-neon-blue/10 border-2 border-neon-purple/30">
-                  <h3 className="text-lg font-heading font-bold text-foreground mb-2">
+                <div className="mt-6 p-6 bg-yellow-300 dark:bg-neon-purple border-4 border-black dark:border-white/40 rounded-none">
+                  <h3 className="text-lg font-heading font-bold text-black dark:text-white mb-2 uppercase tracking-wide">
                     Response Time
                   </h3>
-                  <p className="text-muted-foreground">
+                  <p className="text-black dark:text-white/90 text-sm">
                     We typically respond to all inquiries within 24 hours during business days.
                   </p>
                 </div>
