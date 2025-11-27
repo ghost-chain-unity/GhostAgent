@@ -294,18 +294,18 @@ export default function Page(): JSX.Element {
 
             <FooterSection>
               <FooterTitle>Product</FooterTitle>
-              <FooterLink href="#features">Features</FooterLink>
-              <FooterLink href="#showcase">Components</FooterLink>
-              <FooterLink href="/design-system">Design System</FooterLink>
-              <FooterLink href="#pricing">Pricing</FooterLink>
+              <FooterLink href="/features">Features</FooterLink>
+              <FooterLink href="/pricing">Pricing</FooterLink>
+              <FooterLink href="/support">Support</FooterLink>
+              <FooterLink href="/contact">Contact</FooterLink>
             </FooterSection>
 
             <FooterSection>
-              <FooterTitle>Developers</FooterTitle>
-              <FooterLink href="#api">API Docs</FooterLink>
+              <FooterTitle>Company</FooterTitle>
+              <FooterLink href="/">Home</FooterLink>
+              <FooterLink href="/design-system">Design System</FooterLink>
               <FooterLink href="#github">GitHub</FooterLink>
-              <FooterLink href="#examples">Examples</FooterLink>
-              <FooterLink href="#support">Support</FooterLink>
+              <FooterLink href="/showcase">Showcase</FooterLink>
             </FooterSection>
 
             <FooterSection>
@@ -313,7 +313,7 @@ export default function Page(): JSX.Element {
               <FooterLink href="#privacy">Privacy Policy</FooterLink>
               <FooterLink href="#terms">Terms of Service</FooterLink>
               <FooterLink href="#security">Security</FooterLink>
-              <FooterLink href="#contact">Contact</FooterLink>
+              <FooterLink href="#cookies">Cookie Policy</FooterLink>
             </FooterSection>
           </FooterGrid>
 

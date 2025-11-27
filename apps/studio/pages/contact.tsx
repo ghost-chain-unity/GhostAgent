@@ -24,7 +24,7 @@ export default function ContactPage(): JSX.Element {
   });
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     // Here you would send the form data to your backend
     console.log('Form submitted:', formData);
@@ -104,7 +104,7 @@ export default function ContactPage(): JSX.Element {
                       type="text"
                       placeholder="Your name"
                       value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData({ ...formData, name: e.target.value })}
                       required
                       className="w-full"
                     />
@@ -116,7 +116,7 @@ export default function ContactPage(): JSX.Element {
                       type="email"
                       placeholder="you@example.com"
                       value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData({ ...formData, email: e.target.value })}
                       required
                       className="w-full"
                     />
@@ -128,7 +128,7 @@ export default function ContactPage(): JSX.Element {
                       type="text"
                       placeholder="How can we help?"
                       value={formData.subject}
-                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                      onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData({ ...formData, subject: e.target.value })}
                       required
                       className="w-full"
                     />
@@ -139,7 +139,7 @@ export default function ContactPage(): JSX.Element {
                     <Textarea
                       placeholder="Your message..."
                       value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setFormData({ ...formData, message: e.target.value })}
                       required
                       className="w-full"
                       rows={5}
