@@ -70,6 +70,8 @@ export async function setupApiKeyAuth(app: FastifyInstance) {
         apiKeyId: apiKeyRecord.id,
         userId: apiKeyRecord.userId,
         scopes: apiKeyRecord.scopes as ApiKeyScope[],
+        createdAt: apiKeyRecord.createdAt ? new Date(apiKeyRecord.createdAt).getTime() : Date.now(),
+        expiresAt: apiKeyRecord.expiresAt ? new Date(apiKeyRecord.expiresAt).getTime() : undefined,
       };
 
       (request as any).apiKey = payload;
