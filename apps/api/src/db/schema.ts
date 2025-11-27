@@ -4,6 +4,9 @@ import { relations } from 'drizzle-orm';
 export const API_KEY_SCOPES = ['read:projects', 'write:projects', 'generate'] as const;
 export type ApiKeyScope = typeof API_KEY_SCOPES[number];
 
+export const GITHUB_TOKEN_SCOPES = ['repo', 'read:user', 'user:email', 'read:org'] as const;
+export type GitHubTokenScope = typeof GITHUB_TOKEN_SCOPES[number];
+
 export const users = pgTable('users', {
   id: uuid('id').primaryKey().defaultRandom(),
   email: varchar('email', { length: 255 }).notNull().unique(),
@@ -14,6 +17,22 @@ export const users = pgTable('users', {
   createdAt: timestamp('created_at').defaultNow(),
   updatedAt: timestamp('updated_at').defaultNow(),
 });
+
+export const githubTokens = pgTable('github_tokens', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  userId: uuid('user_id').references(() => users.id, { onDelete: 'cascade' }).notNull(),
+  accessToken: text('access_token').notNull(),
+  refreshToken: text('refresh_token'),
+  expiresAt: timestamp('expires_at'),
+  scopes: json('scopes').$type<GitHubTokenScope[]>().notNull(),
+  githubUserId: varchar('github_user_id', { length: 100 }).notNull(),
+  githubUsername: varchar('github_username', { length: 100 }),
+  createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at').defaultNow(),
+}, (table) => ({
+  userIdIdx: index('github_tokens_user_id_idx').on(table.userId),
+  githubUserIdIdx: index('github_tokens_github_user_id_idx').on(table.githubUserId),
+}));
 
 export const projects = pgTable('projects', {
   id: uuid('id').primaryKey().defaultRandom(),
@@ -97,6 +116,11 @@ export const usersRelations = relations(users, ({ many }: any) => ({
   sessions: many(sessions),
   auditLogs: many(auditLogs),
   apiKeys: many(apiKeys),
+  githubTokens: many(githubTokens),
+}));
+
+export const githubTokensRelations = relations(githubTokens, ({ one }: any) => ({
+  user: one(users, { fields: [githubTokens.userId], references: [users.id] }),
 }));
 
 export const apiKeysRelations = relations(apiKeys, ({ one }: any) => ({

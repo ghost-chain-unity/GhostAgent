@@ -18,6 +18,7 @@ import { generateRoutes } from './routes/generate.js';
 import { modelRoutes } from './routes/models.js';
 import { apiKeyRoutes } from './routes/api-keys.js';
 import { templateRoutes } from './routes/templates.js';
+import { webhookRoutes } from './routes/webhooks.js';
 
 const PORT = parseInt(process.env.PORT ?? '3001');
 const HOST = process.env.HOST ?? '0.0.0.0';
@@ -59,6 +60,7 @@ async function start() {
     await modelRoutes(app);
     await apiKeyRoutes(app);
     await templateRoutes(app);
+    await webhookRoutes(app);
 
     // Add API info endpoint
     app.get('/api/info', async () => ({
