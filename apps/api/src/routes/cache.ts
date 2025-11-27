@@ -21,7 +21,7 @@ interface StatsQuery {
 }
 
 export async function cacheRoutes(fastify: FastifyInstance): Promise<void> {
-  fastify.get('/cache/health', async (_req: FastifyRequest, reply: FastifyReply) => {
+  fastify.get('/api/v1/cache/health', async (_req: FastifyRequest, reply: FastifyReply) => {
     const health = await cacheAnalytics.getHealthStatus();
     const stats = getCacheStats();
 
@@ -39,7 +39,7 @@ export async function cacheRoutes(fastify: FastifyInstance): Promise<void> {
   });
 
   fastify.get<{ Querystring: StatsQuery }>(
-    '/cache/stats',
+    '/api/v1/cache/stats',
     async (req: FastifyRequest<{ Querystring: StatsQuery }>, reply: FastifyReply) => {
       const { date, detailed } = req.query;
       
@@ -69,7 +69,7 @@ export async function cacheRoutes(fastify: FastifyInstance): Promise<void> {
     }
   );
 
-  fastify.get('/cache/stats/weekly', async (_req: FastifyRequest, reply: FastifyReply) => {
+  fastify.get('/api/v1/cache/stats/weekly', async (_req: FastifyRequest, reply: FastifyReply) => {
     const weeklyStats = await cacheAnalytics.getWeeklyMetrics();
 
     reply.send({
@@ -79,7 +79,7 @@ export async function cacheRoutes(fastify: FastifyInstance): Promise<void> {
   });
 
   fastify.post<{ Body: InvalidateParams }>(
-    '/cache/invalidate',
+    '/api/v1/cache/invalidate',
     async (req: FastifyRequest<{ Body: InvalidateParams }>, reply: FastifyReply) => {
       const { pattern, prefix, tag, type, id } = req.body;
 
@@ -128,7 +128,7 @@ export async function cacheRoutes(fastify: FastifyInstance): Promise<void> {
     }
   );
 
-  fastify.delete('/cache/all', async (_req: FastifyRequest, reply: FastifyReply) => {
+  fastify.delete('/api/v1/cache/all', async (_req: FastifyRequest, reply: FastifyReply) => {
     const results = await cacheInvalidator.invalidateAll();
 
     reply.send({
@@ -141,7 +141,7 @@ export async function cacheRoutes(fastify: FastifyInstance): Promise<void> {
   });
 
   fastify.get<{ Params: { prefix: string } }>(
-    '/cache/keys/:prefix',
+    '/api/v1/cache/keys/:prefix',
     async (req: FastifyRequest<{ Params: { prefix: string } }>, reply: FastifyReply) => {
       const { prefix } = req.params;
       const keys = await cacheInvalidator.getKeysByPrefix(prefix);
@@ -158,7 +158,7 @@ export async function cacheRoutes(fastify: FastifyInstance): Promise<void> {
   );
 
   fastify.get<{ Params: { key: string } }>(
-    '/cache/get/:key',
+    '/api/v1/cache/get/:key',
     async (req: FastifyRequest<{ Params: { key: string } }>, reply: FastifyReply) => {
       const { key } = req.params;
       
@@ -185,7 +185,7 @@ export async function cacheRoutes(fastify: FastifyInstance): Promise<void> {
   );
 
   fastify.delete<{ Params: { key: string } }>(
-    '/cache/key/:key',
+    '/api/v1/cache/key/:key',
     async (req: FastifyRequest<{ Params: { key: string } }>, reply: FastifyReply) => {
       const { key } = req.params;
       
@@ -208,7 +208,7 @@ export async function cacheRoutes(fastify: FastifyInstance): Promise<void> {
     }
   );
 
-  fastify.post('/cache/metrics/reset', async (_req: FastifyRequest, reply: FastifyReply) => {
+  fastify.post('/api/v1/cache/metrics/reset', async (_req: FastifyRequest, reply: FastifyReply) => {
     await cacheAnalytics.resetMetrics();
 
     reply.send({
