@@ -93,22 +93,22 @@ export default function ContactPage(): JSX.Element {
               {/* Quick Contact Options */}
               <div className="space-y-4">
                 <h3 className="text-2xl font-heading font-bold text-foreground mb-4">Quick Contact</h3>
-                <a href="mailto:hello@ghostagent.dev" className="block p-6 rounded-xl border-4 border-black dark:border-white/40 bg-yellow-300 dark:bg-neon-purple hover:shadow-brutal-lg transition-all">
-                  <div className="font-heading font-bold text-black dark:text-white">📧 Email Support</div>
-                  <div className="text-sm text-black/70 dark:text-white/70 mt-2">hello@ghostagent.dev</div>
+                <a href="mailto:hello@ghostagent.dev" className="block p-6 rounded-xl border-4 border-neon-purple dark:border-yellow-300 bg-neon-purple/20 dark:bg-yellow-300 hover:shadow-brutal-lg transition-all">
+                  <div className="font-heading font-bold text-neon-purple dark:text-black">📧 Email Support</div>
+                  <div className="text-sm text-neon-purple/70 dark:text-black/70 mt-2">hello@ghostagent.dev</div>
                 </a>
-                <a href="tel:+15551234567" className="block p-6 rounded-xl border-4 border-black dark:border-white/40 bg-yellow-300 dark:bg-neon-purple hover:shadow-brutal-lg transition-all">
-                  <div className="font-heading font-bold text-black dark:text-white">☎️ Call Us</div>
-                  <div className="text-sm text-black/70 dark:text-white/70 mt-2">+1 (555) 123-4567</div>
+                <a href="tel:+15551234567" className="block p-6 rounded-xl border-4 border-neon-purple dark:border-yellow-300 bg-neon-purple/20 dark:bg-yellow-300 hover:shadow-brutal-lg transition-all">
+                  <div className="font-heading font-bold text-neon-purple dark:text-black">☎️ Call Us</div>
+                  <div className="text-sm text-neon-purple/70 dark:text-black/70 mt-2">+1 (555) 123-4567</div>
                 </a>
-                <div className="p-6 rounded-xl border-2 border-neon-purple/30 dark:border-white/20 bg-card/50 dark:bg-card/30">
+                <div className="p-6 rounded-xl border-2 border-neon-purple/30 dark:border-yellow-300/30 bg-card/50 dark:bg-card/30">
                   <div className="font-heading font-bold text-foreground">⏱️ Response Time</div>
                   <div className="text-sm text-muted-foreground mt-2">Usually within 1 business day</div>
                 </div>
               </div>
 
               {/* Simplified Contact Form */}
-              <div className="p-8 rounded-2xl bg-card/50 dark:bg-card/30 backdrop-blur-sm border-2 border-neon-purple/20 dark:border-white/10">
+              <div className="p-8 rounded-2xl bg-card/50 dark:bg-card/30 backdrop-blur-sm border-2 border-neon-purple/20 dark:border-yellow-300/20">
                 <h2 className="text-2xl font-heading font-bold text-foreground mb-6">
                   Send a message
                 </h2>
@@ -155,7 +155,7 @@ export default function ContactPage(): JSX.Element {
                   </Button>
 
                   {submitted && (
-                    <div className="p-4 rounded-lg bg-neon-purple/20 border border-neon-purple text-neon-purple text-sm">
+                    <div className="p-4 rounded-lg bg-neon-purple/20 dark:bg-yellow-300/20 border border-neon-purple dark:border-yellow-300 text-neon-purple dark:text-black text-sm">
                       ✓ Message sent! We'll respond shortly.
                     </div>
                   )}
@@ -170,17 +170,17 @@ export default function ContactPage(): JSX.Element {
                   </h2>
                 </div>
 
-                <div className="space-y-0 border-4 border-black dark:border-white/20">
+                <div className="space-y-0 border-4 border-neon-purple dark:border-yellow-300">
                   {contactInfo.map((info, idx) => (
                     <a
                       key={idx}
                       href={info.href}
-                      className={`p-6 flex items-center gap-4 transition-all hover:bg-black dark:hover:bg-white/10 group ${
-                        idx < contactInfo.length - 1 ? 'border-b-4 border-black dark:border-white/20' : ''
+                      className={`p-6 flex items-center gap-4 transition-all hover:bg-neon-purple/10 dark:hover:bg-yellow-300/10 group ${
+                        idx < contactInfo.length - 1 ? 'border-b-4 border-neon-purple dark:border-yellow-300' : ''
                       }`}
                     >
-                      <div className="inline-flex p-3 bg-yellow-300 dark:bg-neon-purple border-2 border-black dark:border-white/40 rounded-none flex-shrink-0">
-                        <info.icon className="h-6 w-6 text-black dark:text-white" />
+                      <div className="inline-flex p-3 bg-neon-purple dark:bg-yellow-300 border-2 border-neon-purple dark:border-yellow-300 rounded-none flex-shrink-0">
+                        <info.icon className="h-6 w-6 text-white dark:text-black" />
                       </div>
                       <div className="flex-1">
                         <h3 className="text-lg font-heading font-bold text-foreground group-hover:text-yellow-500 dark:group-hover:text-neon-purple transition-colors uppercase tracking-wide">
@@ -197,11 +197,11 @@ export default function ContactPage(): JSX.Element {
                   ))}
                 </div>
 
-                <div className="mt-6 p-6 bg-yellow-300 dark:bg-neon-purple border-4 border-black dark:border-white/40 rounded-none">
-                  <h3 className="text-lg font-heading font-bold text-black dark:text-white mb-2 uppercase tracking-wide">
+                <div className="mt-6 p-6 bg-neon-purple dark:bg-yellow-300 border-4 border-neon-purple dark:border-yellow-300 rounded-none">
+                  <h3 className="text-lg font-heading font-bold text-white dark:text-black mb-2 uppercase tracking-wide">
                     Response Time
                   </h3>
-                  <p className="text-black dark:text-white/90 text-sm">
+                  <p className="text-white dark:text-black/90 text-sm">
                     We typically respond to all inquiries within 24 hours during business days.
                   </p>
                 </div>
@@ -210,7 +210,7 @@ export default function ContactPage(): JSX.Element {
 
             <section className="relative p-12 rounded-3xl overflow-hidden w-full text-center flex flex-col items-center mb-20">
               <div className="absolute inset-0 bg-gradient-to-br dark:from-neon-purple/20 dark:via-neon-blue/10 dark:to-neon-cyan/20 from-neon-purple/15 via-neon-blue/10 to-neon-cyan/15" />
-              <div className="absolute inset-0 border border-neon-purple/20 dark:border-white/10 rounded-3xl" />
+              <div className="absolute inset-0 border border-neon-purple/20 dark:border-yellow-300/20 rounded-3xl" />
               
               <div className="relative z-10 flex flex-col items-center">
                 <h2 className="text-4xl md:text-5xl font-heading font-black mb-4">

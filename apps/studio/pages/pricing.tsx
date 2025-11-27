@@ -167,7 +167,7 @@ export default function PricingPage(): JSX.Element {
                   { q: 'What payment methods do you accept?', a: 'We accept all major credit cards, PayPal, and wire transfers for enterprise.' },
                   { q: 'Is there a free trial?', a: 'Yes! Free Tier includes 5 projects/month. No credit card required to start.' },
                 ].map((faq, idx) => (
-                  <div key={idx} className="p-4 rounded-xl border-2 border-neon-purple/30 dark:border-white/20 bg-card/50 dark:bg-card/30">
+                  <div key={idx} className="p-4 rounded-xl border-2 border-neon-purple/30 dark:border-yellow-300/30 bg-card/50 dark:bg-card/30">
                     <h3 className="font-heading font-bold text-foreground mb-2">{faq.q}</h3>
                     <p className="text-sm text-muted-foreground">{faq.a}</p>
                   </div>
@@ -177,7 +177,7 @@ export default function PricingPage(): JSX.Element {
 
             <section className="relative p-12 rounded-3xl overflow-hidden w-full text-center flex flex-col items-center mb-20">
               <div className="absolute inset-0 bg-gradient-to-br dark:from-neon-purple/20 dark:via-neon-blue/10 dark:to-neon-cyan/20 from-neon-purple/15 via-neon-blue/10 to-neon-cyan/15" />
-              <div className="absolute inset-0 border border-neon-purple/20 dark:border-white/10 rounded-3xl" />
+              <div className="absolute inset-0 border border-neon-purple/20 dark:border-yellow-300/20 rounded-3xl" />
               
               <div className="relative z-10 flex flex-col items-center">
                 <h2 className="text-4xl md:text-5xl font-heading font-black mb-4">
