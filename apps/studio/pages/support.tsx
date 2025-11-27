@@ -95,9 +95,17 @@ export default function SupportPage(): JSX.Element {
                 <span className="gradient-text">help you succeed</span>
               </h1>
               
-              <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
                 Get answers, documentation, and support from our team whenever you need it.
               </p>
+
+              <div className="w-full max-w-md">
+                <input 
+                  type="text" 
+                  placeholder="Search help articles..." 
+                  className="w-full px-4 py-3 rounded-xl border-2 border-neon-purple/30 bg-card/50 dark:bg-card/30 focus:outline-none focus:border-neon-purple"
+                />
+              </div>
             </section>
 
             <section className="mb-20">
@@ -126,13 +134,26 @@ export default function SupportPage(): JSX.Element {
             </section>
 
             <section className="mb-20">
-              <div className="mb-12">
+              <div className="mb-8">
                 <h2 className="text-4xl font-heading font-black text-foreground mb-4">
-                  Frequently Asked Questions
+                  Quick Answers
                 </h2>
-                <p className="text-muted-foreground">
-                  Quick answers to common questions about Ghost Agent
-                </p>
+                <p className="text-muted-foreground mb-6">Most popular questions</p>
+              </div>
+              <div className="grid gap-3 mb-12">
+                {[0, 1, 2, 3].map((idx) => (
+                  <div key={idx} className="p-4 rounded-xl border-2 border-yellow-300 dark:border-neon-purple bg-yellow-100/30 dark:bg-neon-purple/10 hover:border-yellow-400 dark:hover:border-neon-purple transition-all">
+                    <h3 className="font-heading font-bold text-foreground">{faqs[idx].question}</h3>
+                    <p className="text-sm text-muted-foreground mt-2">{faqs[idx].answer}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mb-12">
+                <h2 className="text-3xl font-heading font-black text-foreground mb-4">
+                  All Questions
+                </h2>
+                <p className="text-muted-foreground">Complete list of FAQs</p>
               </div>
 
               <div className="space-y-6">

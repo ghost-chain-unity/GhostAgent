@@ -4,6 +4,7 @@
  * @module pages/features
  */
 
+import { useState } from 'react';
 import {
   CpuChipIcon,
   BoltIcon,
@@ -12,15 +13,22 @@ import {
   CloudArrowUpIcon,
   SparklesIcon,
   CheckIcon,
+  StarIcon,
 } from '@heroicons/react/24/outline';
 import { Button } from '../components/ui/button';
 import { Navbar } from '../components/layout/navbar';
 import { GhostAgentFooter } from '../components/layout/footer';
-import { HologramLogo } from '../components/logo/hologram-logo';
 import { useSession, signIn } from 'next-auth/react';
 
 export default function FeaturesPage(): JSX.Element {
   const { data: session } = useSession();
+  const [selectedTab, setSelectedTab] = useState('all');
+
+  const testimonials = [
+    { name: 'Alex Chen', role: 'Full-Stack Developer', text: 'Ghost Agent cut my development time by 60%. Incredible tool!' },
+    { name: 'Sarah Williams', role: 'CTO', text: 'Generated production-ready code with tests and docs. Game changer.' },
+    { name: 'Marcus Johnson', role: 'Startup Founder', text: 'Built our MVP in 2 weeks instead of 2 months. Highly recommend!' },
+  ];
 
   const features = [
     {
@@ -100,7 +108,7 @@ export default function FeaturesPage(): JSX.Element {
             <section className="mb-20">
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {features.map((feature, idx) => (
-                  <div key={idx} className="p-8 rounded-2xl bg-card/50 dark:bg-card/30 backdrop-blur-sm border-2 border-neon-purple/20 dark:border-white/10 hover:border-neon-purple/50 dark:hover:border-white/20 transition-all">
+                  <div key={idx} className="p-8 rounded-2xl bg-card/50 dark:bg-card/30 backdrop-blur-sm border-2 border-neon-purple/20 dark:border-white/10 hover:border-neon-purple/50 dark:hover:border-white/20 transition-all transform hover:scale-105">
                     <div className="inline-flex p-3 rounded-xl bg-gradient-to-br from-neon-purple to-neon-blue mb-4">
                       <feature.icon className="h-6 w-6 text-white" />
                     </div>
@@ -118,6 +126,26 @@ export default function FeaturesPage(): JSX.Element {
                         </li>
                       ))}
                     </ul>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="mb-20">
+              <h2 className="text-4xl font-heading font-black text-foreground mb-12 text-center">
+                Trusted by <span className="gradient-text">developers worldwide</span>
+              </h2>
+              <div className="grid md:grid-cols-3 gap-8">
+                {testimonials.map((testimonial, idx) => (
+                  <div key={idx} className="p-6 rounded-2xl bg-card/50 dark:bg-card/30 backdrop-blur-sm border-2 border-neon-purple/20 dark:border-white/10">
+                    <div className="flex gap-1 mb-4">
+                      {[...Array(5)].map((_, i) => (
+                        <StarIcon key={i} className="h-4 w-4 text-yellow-400 fill-yellow-400" />
+                      ))}
+                    </div>
+                    <p className="text-muted-foreground mb-4 italic">"{testimonial.text}"</p>
+                    <div className="font-semibold text-foreground">{testimonial.name}</div>
+                    <div className="text-sm text-muted-foreground">{testimonial.role}</div>
                   </div>
                 ))}
               </div>

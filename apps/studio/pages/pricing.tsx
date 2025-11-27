@@ -4,6 +4,7 @@
  * @module pages/pricing
  */
 
+import { useState } from 'react';
 import { CheckIcon } from '@heroicons/react/24/outline';
 import { Button } from '../components/ui/button';
 import { Navbar } from '../components/layout/navbar';
@@ -12,6 +13,7 @@ import { useSession, signIn } from 'next-auth/react';
 
 export default function PricingPage(): JSX.Element {
   const { data: session } = useSession();
+  const [annual, setAnnual] = useState(false);
 
   const plans = [
     {
@@ -96,6 +98,17 @@ export default function PricingPage(): JSX.Element {
               </p>
             </section>
 
+            <section className="mb-12 flex justify-center items-center gap-4">
+              <span className={`font-semibold ${!annual ? 'text-foreground' : 'text-muted-foreground'}`}>Monthly</span>
+              <button 
+                onClick={() => setAnnual(!annual)} 
+                className="relative inline-flex h-8 w-14 items-center rounded-full border-2 border-black dark:border-white bg-yellow-300 dark:bg-neon-purple transition-all"
+              >
+                <span className={`inline-block h-6 w-6 transform rounded-full bg-black dark:bg-white transition ${annual ? 'translate-x-7' : 'translate-x-1'}`} />
+              </button>
+              <span className={`font-semibold ${annual ? 'text-foreground' : 'text-muted-foreground'}`}>Annual <span className="text-yellow-500">-20%</span></span>
+            </section>
+
             <section className="mb-20">
               <div className="grid md:grid-cols-3 gap-8">
                 {plans.map((plan, idx) => (
@@ -107,12 +120,15 @@ export default function PricingPage(): JSX.Element {
                         : 'bg-card/50 dark:bg-card/30 border-neon-purple/20 dark:border-white/10'
                     }`}
                   >
+                    {plan.highlighted && <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-yellow-300 dark:bg-neon-purple text-black dark:text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">Best Value</div>}
                     <h3 className="text-2xl font-heading font-bold text-foreground mb-2">
                       {plan.name}
                     </h3>
                     <div className="mb-4">
-                      <div className="text-4xl font-black text-foreground">{plan.price}</div>
-                      {plan.period && <div className="text-muted-foreground">{plan.period}</div>}
+                      <div className="text-4xl font-black text-foreground">
+                        {plan.price === '$0' ? '$0' : annual && plan.price !== 'Custom' ? `$${(parseInt(plan.price.slice(1)) * 12 * 0.8).toFixed(0)}/yr` : plan.price}
+                      </div>
+                      {plan.period && !annual && <div className="text-muted-foreground">{plan.period}</div>}
                       <p className="text-sm text-muted-foreground mt-2">{plan.description}</p>
                     </div>
 
@@ -133,6 +149,23 @@ export default function PricingPage(): JSX.Element {
                         </li>
                       ))}
                     </ul>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section className="mb-20">
+              <h2 className="text-4xl font-heading font-black text-foreground mb-8 text-center">Frequently Asked Questions</h2>
+              <div className="grid gap-4 max-w-2xl mx-auto">
+                {[
+                  { q: 'Can I switch plans anytime?', a: 'Yes! Switch or cancel your plan at any time. No long-term contracts required.' },
+                  { q: 'Do you offer discounts for annual billing?', a: 'Yes! Annual plans come with 20% discount compared to monthly billing.' },
+                  { q: 'What payment methods do you accept?', a: 'We accept all major credit cards, PayPal, and wire transfers for enterprise.' },
+                  { q: 'Is there a free trial?', a: 'Yes! Free Tier includes 5 projects/month. No credit card required to start.' },
+                ].map((faq, idx) => (
+                  <div key={idx} className="p-4 rounded-xl border-2 border-neon-purple/30 dark:border-white/20 bg-card/50 dark:bg-card/30">
+                    <h3 className="font-heading font-bold text-foreground mb-2">{faq.q}</h3>
+                    <p className="text-sm text-muted-foreground">{faq.a}</p>
                   </div>
                 ))}
               </div>

@@ -85,32 +85,37 @@ export default function ContactPage(): JSX.Element {
               </h1>
               
               <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                Have a question or feedback? We'd love to hear from you. Get in touch with our team.
+                We typically respond within 24 hours. Choose your preferred contact method below.
               </p>
             </section>
 
             <section className="grid md:grid-cols-2 gap-12 mb-20">
-              {/* Contact Form */}
+              {/* Quick Contact Options */}
+              <div className="space-y-4">
+                <h3 className="text-2xl font-heading font-bold text-foreground mb-4">Quick Contact</h3>
+                <a href="mailto:hello@ghostagent.dev" className="block p-6 rounded-xl border-4 border-black dark:border-white/40 bg-yellow-300 dark:bg-neon-purple hover:shadow-brutal-lg transition-all">
+                  <div className="font-heading font-bold text-black dark:text-white">📧 Email Support</div>
+                  <div className="text-sm text-black/70 dark:text-white/70 mt-2">hello@ghostagent.dev</div>
+                </a>
+                <a href="tel:+15551234567" className="block p-6 rounded-xl border-4 border-black dark:border-white/40 bg-yellow-300 dark:bg-neon-purple hover:shadow-brutal-lg transition-all">
+                  <div className="font-heading font-bold text-black dark:text-white">☎️ Call Us</div>
+                  <div className="text-sm text-black/70 dark:text-white/70 mt-2">+1 (555) 123-4567</div>
+                </a>
+                <div className="p-6 rounded-xl border-2 border-neon-purple/30 dark:border-white/20 bg-card/50 dark:bg-card/30">
+                  <div className="font-heading font-bold text-foreground">⏱️ Response Time</div>
+                  <div className="text-sm text-muted-foreground mt-2">Usually within 1 business day</div>
+                </div>
+              </div>
+
+              {/* Simplified Contact Form */}
               <div className="p-8 rounded-2xl bg-card/50 dark:bg-card/30 backdrop-blur-sm border-2 border-neon-purple/20 dark:border-white/10">
                 <h2 className="text-2xl font-heading font-bold text-foreground mb-6">
-                  Send us a message
+                  Send a message
                 </h2>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <label className="block text-sm font-semibold text-foreground mb-2">Name</label>
-                    <Input
-                      type="text"
-                      placeholder="Your name"
-                      value={formData.name}
-                      onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFormData({ ...formData, name: e.target.value })}
-                      required
-                      className="w-full"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-semibold text-foreground mb-2">Email</label>
+                    <label className="block text-sm font-semibold text-foreground mb-2">Email *</label>
                     <Input
                       type="email"
                       placeholder="you@example.com"
@@ -122,7 +127,7 @@ export default function ContactPage(): JSX.Element {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-semibold text-foreground mb-2">Subject</label>
+                    <label className="block text-sm font-semibold text-foreground mb-2">Subject *</label>
                     <Input
                       type="text"
                       placeholder="How can we help?"
@@ -134,14 +139,14 @@ export default function ContactPage(): JSX.Element {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-semibold text-foreground mb-2">Message</label>
+                    <label className="block text-sm font-semibold text-foreground mb-2">Message *</label>
                     <Textarea
-                      placeholder="Your message..."
+                      placeholder="Tell us more..."
                       value={formData.message}
                       onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setFormData({ ...formData, message: e.target.value })}
                       required
                       className="w-full"
-                      rows={5}
+                      rows={4}
                     />
                   </div>
 
@@ -151,7 +156,7 @@ export default function ContactPage(): JSX.Element {
 
                   {submitted && (
                     <div className="p-4 rounded-lg bg-neon-purple/20 border border-neon-purple text-neon-purple text-sm">
-                      ✓ Message sent successfully! We'll get back to you soon.
+                      ✓ Message sent! We'll respond shortly.
                     </div>
                   )}
                 </form>
