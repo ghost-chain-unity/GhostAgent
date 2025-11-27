@@ -5,7 +5,7 @@
  */
 
 import { useState } from 'react';
-import { EnvelopeIcon, PhoneIcon, MapPinIcon } from '@heroicons/react/24/outline';
+import { EnvelopeIcon, PhoneIcon, MapPinIcon, ClockIcon } from '@heroicons/react/24/outline';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Textarea } from '../components/ui/textarea';
@@ -108,8 +108,11 @@ export default function ContactPage(): JSX.Element {
                   <div className="text-sm text-neon-purple/70 dark:text-black/70">+1 (555) 123-4567</div>
                 </a>
                 <div className="p-6 rounded-xl border-2 border-neon-purple/30 dark:border-yellow-300/30 bg-card/50 dark:bg-card/30">
-                  <div className="font-heading font-bold text-foreground">⏱️ Response Time</div>
-                  <div className="text-sm text-muted-foreground mt-2">Usually within 1 business day</div>
+                  <div className="flex items-center gap-2 font-heading font-bold text-foreground mb-2">
+                    <ClockIcon className="h-5 w-5" />
+                    Response Time
+                  </div>
+                  <div className="text-sm text-muted-foreground">Usually within 1 business day</div>
                 </div>
               </div>
 
