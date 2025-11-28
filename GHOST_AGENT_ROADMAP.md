@@ -495,36 +495,44 @@
   - [x] Implement project sharing
   - [x] Add usage statistics
 
-### 2.8 Integration & E2E Testing 📋 PLANNING
-- [ ] End-to-End Test Scenarios (Playwright)
-  - [ ] Complete wizard flow (start → template → generation → download)
-  - [ ] GitHub OAuth → Project generation → Commit workflow
-  - [ ] Error recovery paths (timeout, validation, etc)
-  - [ ] Sandbox execution & result streaming
-  - [ ] IPFS upload & retrieval validation
-- [ ] Integration Tests
-  - [ ] Frontend validation ↔ Backend validation sync
-  - [ ] API response parsing & error handling
-  - [ ] Database state consistency checks
-  - [ ] Cache invalidation synchronization
-  - [ ] Session persistence across flows
-- [ ] Performance Testing
-  - [ ] Full wizard-to-download latency baseline
-  - [ ] Concurrent user load testing (10+, 100+, 1000+ concurrent)
-  - [ ] Memory/CPU usage profiling
-  - [ ] Long-running generation stability
-- [ ] Security Testing
-  - [ ] Permission boundaries (user isolation)
-  - [ ] Sensitive data handling (API keys, tokens)
-  - [ ] SQL injection prevention validation
-  - [ ] XSS prevention checks
-  - [ ] CSRF token validation
-- [ ] Data Consistency
-  - [ ] Project file integrity after upload
-  - [ ] GitHub commit integrity
-  - [ ] Database transaction rollback scenarios
-  - [ ] IPFS CID verification
-  - [ ] Cache consistency after invalidation
+### 2.8 Production Deployment & Configuration Fix 📋 GATE BEFORE MVP
+**Critical fixes required before Vercel + Railway deployment**
+
+- [ ] Backend Build & Runtime
+  - [ ] Fix package.json scripts (add TSX build, proper start command)
+  - [ ] Add environment variable validation on startup
+  - [ ] Remove hardcoded localhost defaults (DATABASE_URL, LLM_ENDPOINT, Dragonfly)
+  - [ ] Setup proper TypeScript compilation for production
+  - [ ] Add Dockerfile optimization (multi-stage build)
+- [ ] Frontend Environment Configuration
+  - [ ] Fix .env.example (remove hardcoded localhost URLs)
+  - [ ] Create dynamic API endpoint resolution (use NEXT_PUBLIC_AGENT_URL)
+  - [ ] Fix .env.local for development
+  - [ ] Add API client wrapper for dynamic endpoint configuration
+  - [ ] Verify CORS configuration matches production URLs
+- [ ] Next.js Configuration
+  - [ ] Fix next.config.js (remove dev-only allowedDevOrigins)
+  - [ ] Add proper Cache-Control headers for production
+  - [ ] Setup image optimization
+  - [ ] Add security headers (CSP, X-Frame-Options, etc)
+- [ ] Deployment Configuration
+  - [ ] Fix vercel.json (proper env variable references)
+  - [ ] Fix railway.toml (service config, environment setup)
+  - [ ] Add production database migrations
+  - [ ] Setup Dragonfly connection for production
+  - [ ] Configure IPFS/Pinata for production
+- [ ] Environment Validation & Testing
+  - [ ] Test backend with all required env vars
+  - [ ] Test frontend API calls to backend (CORS validation)
+  - [ ] Validate GitHub OAuth flow with production URLs
+  - [ ] Test Dragonfly connection
+  - [ ] Test IPFS upload/download with Pinata
+- [ ] Documentation & Deployment Guide
+  - [ ] Create Vercel deployment checklist
+  - [ ] Create Railway deployment checklist
+  - [ ] Document required environment variables (all services)
+  - [ ] Add troubleshooting guide
+  - [ ] Create post-deployment validation steps
 
 ---
 
