@@ -13,6 +13,30 @@ export const DEFAULT_RESOURCE_LIMITS: ResourceLimits = {
   maxOutputBytes: 1024 * 1024,
 };
 
+export const MAX_RESOURCE_LIMITS: ResourceLimits = {
+  cpuTimeMs: 30000,
+  memoryMb: 256,
+  timeoutMs: 60000,
+  maxOutputBytes: 5 * 1024 * 1024,
+};
+
+export const ALLOWED_RUNTIME_PATHS: Record<string, string[]> = {
+  node: ['/usr/bin/node', '/usr/local/bin/node', '/home/runner/.nix-profile/bin/node'],
+  python3: ['/usr/bin/python3', '/usr/local/bin/python3', '/home/runner/.nix-profile/bin/python3'],
+  go: ['/usr/bin/go', '/usr/local/go/bin/go', '/home/runner/.nix-profile/bin/go'],
+  cargo: ['/usr/bin/cargo', '/home/runner/.cargo/bin/cargo', '/home/runner/.nix-profile/bin/cargo'],
+  npx: ['/usr/bin/npx', '/usr/local/bin/npx', '/home/runner/.nix-profile/bin/npx'],
+};
+
+export function enforceResourceLimits(limits: Partial<ResourceLimits>): ResourceLimits {
+  return {
+    cpuTimeMs: Math.min(limits.cpuTimeMs ?? DEFAULT_RESOURCE_LIMITS.cpuTimeMs, MAX_RESOURCE_LIMITS.cpuTimeMs),
+    memoryMb: Math.min(limits.memoryMb ?? DEFAULT_RESOURCE_LIMITS.memoryMb, MAX_RESOURCE_LIMITS.memoryMb),
+    timeoutMs: Math.min(limits.timeoutMs ?? DEFAULT_RESOURCE_LIMITS.timeoutMs, MAX_RESOURCE_LIMITS.timeoutMs),
+    maxOutputBytes: Math.min(limits.maxOutputBytes ?? DEFAULT_RESOURCE_LIMITS.maxOutputBytes, MAX_RESOURCE_LIMITS.maxOutputBytes),
+  };
+}
+
 export const LANGUAGE_LIMITS: Record<SupportedLanguage, Partial<ResourceLimits>> = {
   javascript: {
     cpuTimeMs: 5000,
@@ -150,11 +174,10 @@ export const DANGEROUS_PATTERNS: Record<SupportedLanguage, RegExp[]> = {
 
 export const LANGUAGE_COMMANDS: Record<SupportedLanguage, { compile?: string[]; run: string[] }> = {
   javascript: {
-    run: ['node', '--no-warnings', '--max-old-space-size=64'],
+    run: ['node', '--no-warnings'],
   },
   typescript: {
-    compile: ['npx', 'tsc', '--outDir', './dist'],
-    run: ['node', '--no-warnings', '--max-old-space-size=128'],
+    run: ['node', '--no-warnings'],
   },
   python: {
     run: ['python3', '-u'],
@@ -168,6 +191,21 @@ export const LANGUAGE_COMMANDS: Record<SupportedLanguage, { compile?: string[]; 
     run: ['./target/release/main'],
   },
 };
+
+export const BLOCKED_ARGS: string[] = [
+  '-c', '-e', '--eval', '--exec', '-m', '--module',
+  '-i', '--interactive', '--import', '--require',
+  '-S', '--shell', '--login', '-',
+];
+
+export function sanitizeArgs(args: string[]): string[] {
+  return args.filter(arg => {
+    const lowerArg = arg.toLowerCase();
+    return !BLOCKED_ARGS.some(blocked => 
+      lowerArg === blocked || lowerArg.startsWith(blocked + '=')
+    );
+  });
+}
 
 export const LANGUAGE_FILE_EXTENSIONS: Record<SupportedLanguage, string> = {
   javascript: '.js',

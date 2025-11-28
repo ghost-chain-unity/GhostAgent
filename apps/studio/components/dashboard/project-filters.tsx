@@ -96,7 +96,7 @@ export function ProjectFilters({
             variant="brutal"
             placeholder="Search projects..."
             value={search}
-            onChange={(e) => onSearchChange(e.target.value)}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => onSearchChange(e.target.value)}
             className="pl-10"
           />
           {search && (

@@ -4,7 +4,19 @@
  */
 
 export * from './types.js';
-export * from './config.js';
+export {
+  DEFAULT_RESOURCE_LIMITS,
+  MAX_RESOURCE_LIMITS,
+  LANGUAGE_LIMITS,
+  LANGUAGE_COMMANDS,
+  LANGUAGE_FILE_EXTENSIONS,
+  DANGEROUS_PATTERNS,
+  ALLOWED_RUNTIME_PATHS,
+  DEFAULT_SANDBOX_CONFIG,
+  SandboxConfigSchema,
+  loadSandboxConfig,
+  enforceResourceLimits,
+} from './config.js';
 export * from './security-scanner.js';
 export * from './executor.js';
 export * from './job-queue.js';

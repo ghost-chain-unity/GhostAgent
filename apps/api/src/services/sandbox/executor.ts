@@ -21,8 +21,32 @@ import {
   LANGUAGE_COMMANDS,
   LANGUAGE_FILE_EXTENSIONS,
   loadSandboxConfig,
+  enforceResourceLimits,
+  ALLOWED_RUNTIME_PATHS,
+  sanitizeArgs,
 } from './config.js';
 import { securityScanner } from './security-scanner.js';
+
+const BLOCKED_ENV_VARS = [
+  'DATABASE_URL', 'PGPASSWORD', 'PGHOST', 'PGUSER', 'PGDATABASE',
+  'AWS_SECRET_ACCESS_KEY', 'AWS_ACCESS_KEY_ID',
+  'GITHUB_TOKEN', 'GH_TOKEN', 'GITHUB_APP_PRIVATE_KEY',
+  'API_KEY', 'SECRET_KEY', 'PRIVATE_KEY', 'PASSWORD',
+  'DRAGONFLY_URL', 'REDIS_URL', 'CACHE_URL',
+  'PINATA_API_KEY', 'PINATA_JWT', 'IPFS_API_KEY',
+  'PATH', 'LD_PRELOAD', 'LD_LIBRARY_PATH', 'DYLD_INSERT_LIBRARIES',
+  'DYLD_LIBRARY_PATH', 'DYLD_FRAMEWORK_PATH', 'SHELL', 'TERM',
+  'NODE_PATH', 'PYTHONPATH', 'GOPATH', 'CARGO_HOME', 'RUSTUP_HOME',
+];
+
+const ABSOLUTE_RUNTIME_PATHS: Record<string, string> = {
+  node: '/home/runner/.nix-profile/bin/node',
+  python3: '/home/runner/.nix-profile/bin/python3',
+  go: '/home/runner/.nix-profile/bin/go',
+  cargo: '/home/runner/.nix-profile/bin/cargo',
+  npx: '/home/runner/.nix-profile/bin/npx',
+  tsc: '/home/runner/.nix-profile/bin/npx',
+};
 
 export class CodeExecutor extends EventEmitter {
   private readonly config = loadSandboxConfig();
@@ -71,6 +95,8 @@ export class CodeExecutor extends EventEmitter {
     const sandboxDir = await this.createSandbox(request.id, sanitizedCode, request.language);
 
     try {
+      const sanitizedEnv = this.sanitizeEnv(request.env);
+
       const result = await this.executeInSandbox(
         request.id,
         sandboxDir,
@@ -78,7 +104,7 @@ export class CodeExecutor extends EventEmitter {
         limits,
         request.stdin,
         request.args,
-        request.env,
+        sanitizedEnv,
         logs
       );
 
@@ -93,11 +119,46 @@ export class CodeExecutor extends EventEmitter {
     customLimits?: Partial<ResourceLimits>
   ): ResourceLimits {
     const languageDefaults = LANGUAGE_LIMITS[language] || {};
-    return {
+    const merged = {
       ...DEFAULT_RESOURCE_LIMITS,
       ...languageDefaults,
       ...customLimits,
     };
+    return enforceResourceLimits(merged);
+  }
+
+  private sanitizeEnv(userEnv?: Record<string, string>): Record<string, string> {
+    if (!userEnv) return {};
+    const sanitized: Record<string, string> = {};
+    for (const [key, value] of Object.entries(userEnv)) {
+      const upperKey = key.toUpperCase();
+      const isBlocked = BLOCKED_ENV_VARS.some(blocked => 
+        upperKey.includes(blocked) || upperKey === blocked
+      );
+      if (!isBlocked && /^[A-Za-z_][A-Za-z0-9_]*$/.test(key)) {
+        sanitized[key] = String(value).substring(0, 1000);
+      }
+    }
+    return sanitized;
+  }
+
+  private resolveCommand(cmd: string, cwd?: string): string | null {
+    if (cmd.startsWith('./') || cmd.startsWith('../')) {
+      if (cwd) {
+        const resolvedPath = path.resolve(cwd, cmd);
+        if (resolvedPath.startsWith(this.config.tempDir)) {
+          return resolvedPath;
+        }
+      }
+      return null;
+    }
+    
+    const basename = path.basename(cmd);
+    const absolutePath = ABSOLUTE_RUNTIME_PATHS[basename];
+    if (!absolutePath) {
+      return null;
+    }
+    return absolutePath;
   }
 
   private async createSandbox(
@@ -180,11 +241,12 @@ path = "main.rs"
 
     const fileName = `main${LANGUAGE_FILE_EXTENSIONS[language]}`;
     let runCommand: string[];
+    const safeArgs = sanitizeArgs(args || []);
 
     if (language === 'go' || language === 'rust') {
-      runCommand = commandConfig.run;
+      runCommand = [...commandConfig.run, ...safeArgs];
     } else {
-      runCommand = [...commandConfig.run, fileName, ...(args || [])];
+      runCommand = [...commandConfig.run, fileName, ...safeArgs];
     }
 
     const result = await this.runProcess(
@@ -231,22 +293,37 @@ path = "main.rs"
     return new Promise((resolve) => {
       const [cmd, ...cmdArgs] = command;
       
+      const resolvedCmd = this.resolveCommand(cmd, cwd);
+      if (!resolvedCmd) {
+        this.emitLog(logs, 'system', `Command not allowed: ${cmd}`);
+        return resolve({
+          stdout: '',
+          stderr: `Security: Command "${cmd}" is not in the allowlist`,
+          exitCode: 1,
+          memoryUsed: null,
+          timedOut: false,
+        });
+      }
+      
+      const SAFE_PATH = '/home/runner/.nix-profile/bin:/usr/bin:/bin';
+      
       const processEnv: NodeJS.ProcessEnv = {
-        PATH: process.env.PATH,
+        PATH: SAFE_PATH,
         HOME: cwd,
         TMPDIR: cwd,
+        TMP: cwd,
+        TEMP: cwd,
         NODE_OPTIONS: `--max-old-space-size=${limits.memoryMb}`,
-        ...env,
+        LANG: 'en_US.UTF-8',
+        LC_ALL: 'en_US.UTF-8',
       };
 
       if (this.config.enableNetworkIsolation) {
-        delete processEnv.http_proxy;
-        delete processEnv.https_proxy;
-        delete processEnv.HTTP_PROXY;
-        delete processEnv.HTTPS_PROXY;
+        processEnv.NO_PROXY = '*';
+        processEnv.no_proxy = '*';
       }
 
-      const childProcess = spawn(cmd, cmdArgs, {
+      const childProcess = spawn(resolvedCmd, cmdArgs, {
         cwd,
         env: processEnv,
         stdio: ['pipe', 'pipe', 'pipe'],

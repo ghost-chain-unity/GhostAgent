@@ -18,20 +18,23 @@ import type {
   ExecutionJob,
 } from '../services/sandbox/types.js';
 
+const MAX_CODE_LENGTH = 50000;
+const MAX_TIMEOUT_MS = 60000;
+const MAX_MEMORY_MB = 256;
+
 const ExecuteSchema = z.object({
-  code: z.string().min(1).max(100000),
+  code: z.string().min(1).max(MAX_CODE_LENGTH),
   language: z.enum(['javascript', 'typescript', 'python', 'go', 'rust']),
-  stdin: z.string().optional(),
-  args: z.array(z.string()).optional(),
-  env: z.record(z.string()).optional(),
+  stdin: z.string().max(10000).optional(),
+  args: z.array(z.string().max(100)).max(10).optional(),
+  env: z.record(z.string().max(1000)).optional(),
   limits: z.object({
-    cpuTimeMs: z.number().int().min(1000).max(60000).optional(),
-    memoryMb: z.number().int().min(16).max(512).optional(),
-    timeoutMs: z.number().int().min(1000).max(120000).optional(),
-    maxOutputBytes: z.number().int().min(1024).max(10485760).optional(),
+    cpuTimeMs: z.number().int().min(1000).max(30000).optional(),
+    memoryMb: z.number().int().min(16).max(MAX_MEMORY_MB).optional(),
+    timeoutMs: z.number().int().min(1000).max(MAX_TIMEOUT_MS).optional(),
+    maxOutputBytes: z.number().int().min(1024).max(5242880).optional(),
   }).optional(),
   projectId: z.string().uuid().optional(),
-  priority: z.number().int().min(0).max(10).default(0),
 });
 
 const ScanSchema = z.object({
@@ -68,7 +71,6 @@ export async function sandboxRoutes(fastify: FastifyInstance): Promise<void> {
               },
             },
             projectId: { type: 'string', format: 'uuid' },
-            priority: { type: 'integer', minimum: 0, maximum: 10, default: 0 },
           },
         },
       },
@@ -82,10 +84,22 @@ export async function sandboxRoutes(fastify: FastifyInstance): Promise<void> {
         });
       }
 
-      const { code, language, stdin, args, env, limits, projectId, priority } = parsed.data;
+      const { code, language, stdin, args, env, limits, projectId } = parsed.data;
 
       const securityScan = securityScanner.scan(code, language as SupportedLanguage);
       
+      if (!securityScan.safe) {
+        return reply.status(400).send({
+          error: 'Code failed security scan',
+          issues: securityScan.issues.map(i => ({
+            severity: i.severity,
+            message: i.message,
+            line: i.line,
+          })),
+          score: securityScan.score,
+        });
+      }
+
       const userId = (request as any).user?.id;
       const ipAddress = request.ip;
       const userAgent = request.headers['user-agent'];
@@ -99,7 +113,7 @@ export async function sandboxRoutes(fastify: FastifyInstance): Promise<void> {
         limits,
         projectId,
         userId,
-      }, priority);
+      }, 0);
 
       await sandboxAuditLogger.logJobCreated(
         job.request,
