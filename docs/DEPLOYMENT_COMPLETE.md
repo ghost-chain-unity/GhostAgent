@@ -504,3 +504,40 @@ psql postgresql://ghost_user:password@host:5432/ghost_agent
 ---
 
 **🎉 Congratulations! Ghost Agent is now live in production!**
+
+---
+
+## 🔐 Secrets & Environment Variables
+
+This section was expanded into a dedicated guide. See [Secrets Setup Guide](./SECRETS_SETUP_GUIDE.md) for complete information on:
+
+- Generating secrets securely (NEXTAUTH_SECRET, JWT_SECRET, etc.)
+- Setting secrets in Railway, Vercel, and local environments
+- GitHub OAuth and GitHub App secrets setup
+- Third-party service secrets (HuggingFace, Pinata)
+- Secret rotation procedures
+- Security best practices
+- Emergency procedures
+
+### Quick Reference:
+
+**Generate Secrets:**
+```bash
+openssl rand -base64 32  # For NEXTAUTH_SECRET, JWT_SECRET, etc.
+```
+
+**Store Secrets:**
+- Railway: Dashboard → Service → Variables
+- Vercel: Dashboard → Settings → Environment Variables
+- Local: .env.local (never commit!)
+
+**Secrets Required:**
+- NEXTAUTH_SECRET (32+ chars)
+- JWT_SECRET (32+ chars)
+- GITHUB_CLIENT_SECRET (from GitHub OAuth App)
+- GITHUB_PRIVATE_KEY (from GitHub App)
+- GITHUB_WEBHOOK_SECRET (32+ chars)
+- HUGGING_FACE_HUB_TOKEN
+- IPFS_API_KEY & IPFS_API_SECRET
+
+**For complete secrets setup, see: [docs/SECRETS_SETUP_GUIDE.md](./SECRETS_SETUP_GUIDE.md)**
