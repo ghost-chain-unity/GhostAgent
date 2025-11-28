@@ -495,6 +495,37 @@
   - [x] Implement project sharing
   - [x] Add usage statistics
 
+### 2.8 Integration & E2E Testing 📋 PLANNING
+- [ ] End-to-End Test Scenarios (Playwright)
+  - [ ] Complete wizard flow (start → template → generation → download)
+  - [ ] GitHub OAuth → Project generation → Commit workflow
+  - [ ] Error recovery paths (timeout, validation, etc)
+  - [ ] Sandbox execution & result streaming
+  - [ ] IPFS upload & retrieval validation
+- [ ] Integration Tests
+  - [ ] Frontend validation ↔ Backend validation sync
+  - [ ] API response parsing & error handling
+  - [ ] Database state consistency checks
+  - [ ] Cache invalidation synchronization
+  - [ ] Session persistence across flows
+- [ ] Performance Testing
+  - [ ] Full wizard-to-download latency baseline
+  - [ ] Concurrent user load testing (10+, 100+, 1000+ concurrent)
+  - [ ] Memory/CPU usage profiling
+  - [ ] Long-running generation stability
+- [ ] Security Testing
+  - [ ] Permission boundaries (user isolation)
+  - [ ] Sensitive data handling (API keys, tokens)
+  - [ ] SQL injection prevention validation
+  - [ ] XSS prevention checks
+  - [ ] CSRF token validation
+- [ ] Data Consistency
+  - [ ] Project file integrity after upload
+  - [ ] GitHub commit integrity
+  - [ ] Database transaction rollback scenarios
+  - [ ] IPFS CID verification
+  - [ ] Cache consistency after invalidation
+
 ---
 
 ## 🎨 Phase 3: Advanced Features
