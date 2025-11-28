@@ -327,3 +327,29 @@ Your Ghost Agent instance is now live on:
 - **Frontend**: https://your-studio-domain.vercel.app
 - **Backend API**: https://api-production-xxxx.railway.app
 - **Health check**: https://api-production-xxxx.railway.app/api/v1/health
+
+---
+
+## 🤖 LLM & Text Generation Inference Setup
+
+This section was expanded into a dedicated guide. See [LLM Setup Guide](./LLM_SETUP_GUIDE.md) for complete information on:
+
+- Deploying TGI on Railway with GPU
+- Deploying TGI on Modal.com (serverless)
+- Local TGI setup for development
+- Cost analysis and optimization
+- Troubleshooting
+
+### Quick Links:
+- **Railway GPU**: Most reliable, ~$1,800-3,240/month
+- **Modal.com**: Cost-effective, $0.10-0.20/request
+- **Local**: Development only, just GPU cost
+
+### Critical Environment Variables:
+```bash
+LLM_ENDPOINT=https://your-tgi-endpoint.com
+HUGGING_FACE_HUB_TOKEN=hf_xxxxx
+MODEL_IDS=deepseek-coder-33b,qwen-32b,starcoder-7b
+```
+
+**For complete step-by-step LLM setup, see: [docs/LLM_SETUP_GUIDE.md](./LLM_SETUP_GUIDE.md)**
