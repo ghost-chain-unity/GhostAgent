@@ -144,11 +144,13 @@ export class SandboxExecutor {
       logger,
       onLimitExceeded: (type, usage) => {
         logger.warn({ jobId: processedJob.id, type, usage }, 'Resource limit exceeded');
+        const currentValue = type === 'memory_exceeded' ? usage.memoryMb : usage.cpuTimeMs;
+        const limitValue = type === 'memory_exceeded' ? limits.maxMemoryMb : limits.maxCpuTimeMs;
         this.securityPipeline.getAuditLogger().logResourceLimitExceeded(
           processedJob.id,
           type,
-          usage,
-          type === 'memory' ? limits.maxMemoryMb : limits.maxCpuTimeMs
+          currentValue,
+          limitValue
         );
       },
     }) : undefined;
@@ -222,7 +224,7 @@ export class SandboxExecutor {
           jobId: processedJob.id,
           timestamp: new Date().toISOString(),
           cpuTimeMs: context.resourceUsage.cpuTimeMs,
-          memoryMb: context.resourceUsage.currentMemoryMb,
+          memoryMb: context.resourceUsage.memoryMb,
           peakMemoryMb: context.resourceUsage.maxMemoryMb,
         });
       }
