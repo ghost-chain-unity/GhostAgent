@@ -24,10 +24,40 @@ import { githubRoutes } from './routes/github/index.js';
 import { storageRoutes } from './routes/storage.js';
 import { sandboxRoutes } from './routes/sandbox.js';
 
+/**
+ * Environment variable validation
+ * Ensures all critical configuration is available
+ */
+function validateEnvironment() {
+  const errors: string[] = [];
+  
+  // Check critical env vars
+  if (!process.env.DATABASE_URL) {
+    errors.push('DATABASE_URL is required (PostgreSQL connection string)');
+  }
+  if (!process.env.NEXTAUTH_SECRET) {
+    errors.push('NEXTAUTH_SECRET is recommended for production (session encryption)');
+  }
+  
+  if (errors.length > 0) {
+    const isProduction = process.env.NODE_ENV === 'production';
+    const errorMsg = `⚠️ Environment Configuration Issues:\n${errors.map(e => `  - ${e}`).join('\n')}`;
+    
+    if (isProduction) {
+      throw new Error(`🚨 CRITICAL: ${errorMsg}`);
+    } else {
+      console.warn(errorMsg);
+    }
+  }
+}
+
 const PORT = parseInt(process.env.PORT ?? '3001');
 const HOST = process.env.HOST ?? '0.0.0.0';
-const DATABASE_URL = process.env.DATABASE_URL ?? 'postgresql://localhost/ghost_agent';
+const DATABASE_URL = process.env.DATABASE_URL;
 const API_VERSION = 'v1';
+
+// Validate environment on startup
+validateEnvironment();
 
 async function start() {
   const app = Fastify({
@@ -50,10 +80,19 @@ async function start() {
 
     // Initialize database
     try {
+      if (!DATABASE_URL) {
+        throw new Error('DATABASE_URL environment variable is not set');
+      }
       initializeDb(DATABASE_URL);
       logger.info('✅ Database initialized');
     } catch (error) {
-      logger.warn('⚠️ Database connection failed - running in mock mode', error);
+      const isProduction = process.env.NODE_ENV === 'production';
+      if (isProduction) {
+        logger.error('🚨 CRITICAL: Database connection failed in production', error);
+        process.exit(1);
+      } else {
+        logger.warn('⚠️ Database connection failed - running in mock mode', error);
+      }
     }
 
     // Register routes with API versioning
