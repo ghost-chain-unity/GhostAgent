@@ -100,3 +100,38 @@ export type {
   GitHubInstallation as CacheGitHubInstallation,
   CachedToken,
 } from './cache/index.js';
+
+export * as sandbox from './sandbox/index.js';
+
+export {
+  securityScanner,
+  SecurityScanner,
+  codeExecutor,
+  CodeExecutor,
+  jobQueue,
+  JobQueue,
+  sandboxAuditLogger,
+  SandboxAuditLogger,
+  loadSandboxConfig,
+  DEFAULT_RESOURCE_LIMITS,
+  DEFAULT_SANDBOX_CONFIG,
+  LANGUAGE_LIMITS,
+  LANGUAGE_COMMANDS,
+  LANGUAGE_FILE_EXTENSIONS,
+  DANGEROUS_PATTERNS,
+} from './sandbox/index.js';
+
+export type {
+  SupportedLanguage,
+  ExecutionStatus,
+  ResourceLimits,
+  ExecutionRequest,
+  ExecutionResult,
+  ExecutionJob,
+  SandboxConfig,
+  SecurityScanResult,
+  SecurityIssue,
+  AuditLogEntry,
+  ExecutionLog,
+  JobQueueStats,
+} from './sandbox/index.js';

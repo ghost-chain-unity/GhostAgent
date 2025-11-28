@@ -22,6 +22,7 @@ import { webhookRoutes } from './routes/webhooks.js';
 import { cacheRoutes } from './routes/cache.js';
 import { githubRoutes } from './routes/github/index.js';
 import { storageRoutes } from './routes/storage.js';
+import { sandboxRoutes } from './routes/sandbox.js';
 
 const PORT = parseInt(process.env.PORT ?? '3001');
 const HOST = process.env.HOST ?? '0.0.0.0';
@@ -67,6 +68,7 @@ async function start() {
     await cacheRoutes(app);
     await githubRoutes(app);
     await app.register(storageRoutes, { prefix: '/api/v1/storage' });
+    await sandboxRoutes(app);
 
     // Add API info endpoint
     app.get('/api/info', async () => ({
