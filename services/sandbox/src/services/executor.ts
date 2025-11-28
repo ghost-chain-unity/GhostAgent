@@ -40,6 +40,13 @@ import {
   type SecurityCheckResult,
   throwIfBlocked,
 } from '../security/index.js';
+import {
+  ResultCache,
+  type CacheConfig,
+  type CachedResult,
+  type CacheStats,
+} from '../cache/index.js';
+import { LogStreamManager } from './log-stream.js';
 
 export interface ExecutorConfig {
   storageDir: string;
@@ -48,6 +55,9 @@ export interface ExecutorConfig {
   securityConfig?: SandboxSecurityConfig;
   enableSecurityFeatures?: boolean;
   securityPipelineConfig?: Partial<SecurityPipelineConfig>;
+  cacheConfig?: Partial<CacheConfig>;
+  enableCache?: boolean;
+  logStreamManager?: LogStreamManager;
 }
 
 export interface SecureExecutionContext extends ExecutionContext {
@@ -65,10 +75,15 @@ export class SandboxExecutor {
   private readonly network: NetworkIsolation;
   private readonly enableSecurity: boolean;
   private readonly securityPipeline: SecurityPipeline;
+  private readonly cache: ResultCache | null;
+  private readonly enableCache: boolean;
+  private readonly logStreamManager: LogStreamManager | null;
 
   constructor(config: ExecutorConfig) {
     this.config = config;
     this.enableSecurity = config.enableSecurityFeatures ?? true;
+    this.enableCache = config.enableCache ?? false;
+    this.logStreamManager = config.logStreamManager ?? null;
     this.securityConfig = config.securityConfig ?? loadSecurityConfig();
     
     this.filesystem = new SecureFilesystem({
@@ -97,6 +112,13 @@ export class SandboxExecutor {
       config.logger
     );
 
+    this.cache = this.enableCache
+      ? new ResultCache({
+          config: config.cacheConfig,
+          logger: config.logger,
+        })
+      : null;
+
     if (config.cleanupOnComplete) {
       this.filesystem.startCleanupScheduler();
     }
@@ -107,6 +129,27 @@ export class SandboxExecutor {
     const metrics: ExecutionMetrics = {
       startTime: now(),
     };
+
+    if (this.cache) {
+      const cached = this.cache.get(job.files, job.command, job.language, job.env);
+      if (cached) {
+        logger.info({
+          jobId: job.id,
+          cacheKey: cached.cacheMetadata.cacheKey,
+          hitCount: cached.cacheMetadata.hitCount,
+        }, 'Cache hit - returning cached result');
+
+        return {
+          ...cached.result,
+          id: job.id,
+          metrics: {
+            startTime: now(),
+            endTime: now(),
+            durationMs: 0,
+          },
+        };
+      }
+    }
 
     const securityCheckResult = await this.runSecurityChecks(job);
     
@@ -161,6 +204,11 @@ export class SandboxExecutor {
     const workspace = this.filesystem.createWorkspace(processedJob.id);
     
     this.securityPipeline.getAuditLogger().logSandboxCreated(processedJob.id, workspace.path);
+
+    if (this.logStreamManager) {
+      this.logStreamManager.createStream(processedJob.id);
+      this.logStreamManager.emit(processedJob.id, 'system', 'Execution started');
+    }
     
     const context: SecureExecutionContext = {
       job: { ...processedJob, workspaceDir: workspace.path },
@@ -217,6 +265,17 @@ export class SandboxExecutor {
         metrics,
       };
 
+      if (this.logStreamManager) {
+        this.logStreamManager.complete(processedJob.id, {
+          exitCode: finalResult.exitCode,
+          signal: finalResult.signal,
+          finalStats: {
+            totalLogs: this.logStreamManager.getBufferedLogs(processedJob.id).length,
+            durationMs: metrics.durationMs ?? 0,
+          },
+        });
+      }
+
       this.securityPipeline.getAuditLogger().logExecutionComplete(processedJob, finalResult);
 
       if (context.resourceUsage) {
@@ -229,12 +288,28 @@ export class SandboxExecutor {
         });
       }
 
+      if (this.cache && finalResult.status === 'completed') {
+        const cacheKey = this.cache.set(
+          finalResult,
+          job.files,
+          job.command,
+          job.language,
+          job.env
+        );
+        logger.debug({ jobId: job.id, cacheKey }, 'Result cached');
+      }
+
       return finalResult;
     } catch (error) {
       metrics.endTime = now();
       metrics.durationMs = elapsedMs(metrics.startTime);
 
       logger.error({ jobId: processedJob.id, error }, 'Job execution failed');
+
+      if (this.logStreamManager) {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        this.logStreamManager.error(processedJob.id, errorMessage);
+      }
 
       if (error instanceof Error) {
         this.securityPipeline.getAuditLogger().logExecutionError(processedJob, error);
@@ -397,6 +472,30 @@ export class SandboxExecutor {
       if (subprocess.pid && resourceLimiter) {
         context.childProcess = subprocess as unknown as ChildProcess;
         resourceLimiter.startMonitoring(subprocess as unknown as ChildProcess);
+      }
+
+      if (this.logStreamManager && subprocess.stdout) {
+        subprocess.stdout.on('data', (chunk: Buffer) => {
+          const content = chunk.toString('utf8');
+          const lines = content.split('\n');
+          for (const line of lines) {
+            if (line) {
+              this.logStreamManager?.emit(job.id, 'stdout', line);
+            }
+          }
+        });
+      }
+
+      if (this.logStreamManager && subprocess.stderr) {
+        subprocess.stderr.on('data', (chunk: Buffer) => {
+          const content = chunk.toString('utf8');
+          const lines = content.split('\n');
+          for (const line of lines) {
+            if (line) {
+              this.logStreamManager?.emit(job.id, 'stderr', line);
+            }
+          }
+        });
       }
 
       const result = await subprocess;
@@ -566,9 +665,43 @@ export class SandboxExecutor {
     return this.securityPipeline;
   }
 
+  getCache(): ResultCache | null {
+    return this.cache;
+  }
+
+  getLogStreamManager(): LogStreamManager | null {
+    return this.logStreamManager;
+  }
+
+  getCacheStats(): CacheStats | null {
+    return this.cache?.getStats() ?? null;
+  }
+
+  isCacheEnabled(): boolean {
+    return this.enableCache && this.cache !== null;
+  }
+
+  clearCache(): void {
+    this.cache?.clear();
+    this.config.logger.info('Execution result cache cleared');
+  }
+
+  pruneExpiredCache(): number {
+    if (!this.cache) {
+      return 0;
+    }
+    const pruned = this.cache.pruneExpired();
+    this.config.logger.debug({ pruned }, 'Pruned expired cache entries');
+    return pruned;
+  }
+
   shutdown(): void {
     this.filesystem.stopCleanupScheduler();
     this.filesystem.cleanupAllWorkspaces();
     this.securityPipeline.close();
+    if (this.cache) {
+      this.cache.clear();
+      this.config.logger.debug('Cache cleared during shutdown');
+    }
   }
 }

@@ -5,9 +5,11 @@ import path from 'path';
 import { pino } from 'pino';
 import { SandboxExecutor } from './services/executor.js';
 import { JobManager } from './services/job-manager.js';
+import { LogStreamManager } from './services/log-stream.js';
 import { registerHealthHandlers } from './handlers/health.js';
 import { registerRunHandler } from './handlers/run.js';
 import { registerJobsHandlers } from './handlers/jobs.js';
+import { registerLogsHandler } from './handlers/logs.js';
 
 const PORT = parseInt(process.env.PORT ?? '4002', 10);
 const HOST = process.env.HOST ?? '0.0.0.0';
@@ -53,10 +55,15 @@ async function main(): Promise<void> {
       credentials: true,
     });
 
+    const logStreamManager = new LogStreamManager({
+      logger,
+    });
+
     const executor = new SandboxExecutor({
       storageDir: STORAGE_DIR,
       cleanupOnComplete: CLEANUP_ON_COMPLETE,
       logger,
+      logStreamManager,
     });
 
     const jobManager = new JobManager({
@@ -69,6 +76,7 @@ async function main(): Promise<void> {
     registerHealthHandlers(app, jobManager);
     registerRunHandler(app, { jobManager, logger });
     registerJobsHandlers(app, { jobManager, logger });
+    registerLogsHandler(app, { jobManager, logStreamManager, logger });
 
     app.get('/', async () => ({
       name: 'Sandbox Runner',
@@ -96,6 +104,7 @@ async function main(): Promise<void> {
       logger.info({ signal }, 'Received shutdown signal');
       
       try {
+        logStreamManager.cleanup();
         jobManager.stopCleanup();
         await app.close();
         logger.info('Server closed gracefully');

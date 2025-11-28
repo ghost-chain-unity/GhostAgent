@@ -1,5 +1,5 @@
 export { SandboxExecutor, type ExecutorConfig } from './executor.js';
-export { JobManager, type JobManagerConfig, type JobManagerStats } from './job-manager.js';
+export { JobManager, type JobManagerConfig, type JobManagerStats, type AsyncJobSubmission } from './job-manager.js';
 export { 
   ResourceLimiter, 
   TimeoutManager, 
@@ -35,3 +35,21 @@ export {
   type DetectedFeatures,
   type DetectorOptions,
 } from './detector.js';
+export {
+  LogStreamManager,
+  type LogStreamManagerConfig,
+} from './log-stream.js';
+export {
+  type LogEntry,
+  type LogStreamConfig,
+  type LogStreamState,
+  type StreamSubscriber,
+  type LogType,
+  type SSEEventType,
+  type SSEMessage,
+  type LogEmitOptions,
+  type StreamCompleteData,
+  DEFAULT_LOG_STREAM_CONFIG,
+  formatSSEMessage,
+  createLogEntry,
+} from './log-types.js';
